@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/*
+ * Règles d'accessibilité globales — voir CLAUDE.md
+ */
+
+@layer base {
+  html {
+    color: var(--color-slate-900);
+    background-color: #fff;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Focus visible : 3px, blue-700 (#1d4ed8, 6.7:1 sur blanc), jamais supprimé */
+  :focus-visible {
+    outline: 3px solid var(--color-blue-700);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Le h1 reçoit le focus par programme après navigation : pas d'anneau pour ce cas */
+  h1[tabindex="-1"]:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Liens : soulignés par défaut (pas d'information par la couleur seule) */
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  /* Évite que le focus soit masqué par le header collant (WCAG 2.4.11) */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-blue-700);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Respect de prefers-reduced-motion : neutralise animations et transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

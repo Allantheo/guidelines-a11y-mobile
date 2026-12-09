@@ -1,0 +1,150 @@
+{
+  "slug": "zones-tactiles",
+  "title": "Zones tactiles",
+  "summary": "Dimensionner et espacer les cibles tactiles : **44 × 44 pt** sur iOS, **48 × 48 dp** sur Android, et ce qu'exigent les critères WCAG 2.2.",
+  "platforms": ["ios", "android", "wcag"],
+  "order": 1,
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "pourquoi",
+      "type": "text",
+      "title": "Pourquoi c'est important",
+      "paragraphs": [
+        "Une zone tactile (ou cible tactile, « touch target » en anglais) est la surface réellement réactive au toucher autour d'un élément interactif : bouton, lien, icône, case à cocher, onglet… Elle peut être plus grande que l'élément visible.",
+        "Des cibles trop petites ou trop rapprochées provoquent des erreurs de sélection et de la frustration. Elles pénalisent en premier lieu :"
+      ],
+      "list": [
+        "les personnes ayant des troubles moteurs (tremblements, Parkinson, dextérité réduite) ;",
+        "les personnes malvoyantes qui ont du mal à viser précisément ;",
+        "les personnes âgées et les utilisateurs aux doigts larges ;",
+        "tout le monde en situation de handicap temporaire ou situationnel : utilisation à une main, en marchant, dans les transports, avec des gants."
+      ]
+    },
+    {
+      "id": "comparatif",
+      "type": "table",
+      "title": "Tableau comparatif",
+      "caption": "Exigences de taille des zones tactiles selon iOS, Android et WCAG 2.2",
+      "columns": ["Critère", "iOS (Apple HIG)", "Android (Material Design)", "WCAG 2.2"],
+      "rows": [
+        [
+          "Taille minimale",
+          "**44 × 44 pt**",
+          "**48 × 48 dp**",
+          "**24 × 24 px CSS** (2.5.8, niveau AA)\n**44 × 44 px CSS** (2.5.5, niveau AAA)"
+        ],
+        [
+          "Unité",
+          "Point (pt), indépendant de la densité : 1 pt = 1 px @1x, 2 px @2x, 3 px @3x",
+          "Density-independent pixel (dp) : 1 dp = 1 px à 160 dpi (mdpi)",
+          "Pixel CSS (unité de référence, indépendante de la densité)"
+        ],
+        [
+          "Taille physique approximative",
+          "≈ 7 mm",
+          "≈ 7 à 9 mm",
+          "≈ 4 à 5 mm (AA) ; ≈ 7 à 9 mm (AAA)"
+        ],
+        [
+          "Espacement entre cibles",
+          "Pas de valeur chiffrée : prévoir un espacement suffisant pour éviter les erreurs de sélection",
+          "**8 dp minimum** entre deux cibles",
+          "Exception d'espacement de 2.5.8 : une cible plus petite que 24 px est acceptée si un cercle de 24 px de diamètre centré sur elle ne chevauche aucune autre cible"
+        ],
+        [
+          "Élément visuel vs zone tactile",
+          "Le visuel peut être plus petit si la zone réactive atteint 44 × 44 pt",
+          "Icône de 24 dp + marge interne (padding) pour atteindre 48 dp",
+          "La taille mesurée est celle de la zone réactive, pas du visuel"
+        ],
+        [
+          "Mise en œuvre",
+          "SwiftUI : `.frame(minWidth: 44, minHeight: 44)` + `.contentShape(Rectangle())`\nUIKit : surcharger `point(inside:with:)` ou agrandir le bouton",
+          "Compose : `Modifier.minimumInteractiveComponentSize()` (appliqué par défaut aux composants Material 3)\nViews : `android:minWidth` / `android:minHeight` = 48dp, ou `TouchDelegate`",
+          "Web / WebView : `min-width` et `min-height` sur l'élément interactif, ou `padding`"
+        ],
+        [
+          "Outils de vérification",
+          "Xcode Accessibility Inspector (audit « Hit Region »)",
+          "Accessibility Scanner, Android Lint, tests Espresso / Compose",
+          "Contrôle manuel, axe DevTools (règle `target-size`)"
+        ]
+      ]
+    },
+    {
+      "id": "do-dont",
+      "type": "dosdonts",
+      "title": "À faire / À éviter",
+      "do": [
+        "Concevoir chaque cible à **44 × 44 pt (iOS)** et **48 × 48 dp (Android)** minimum, même si l'icône est plus petite.",
+        "Étendre la zone réactive avec de la marge interne (padding) plutôt qu'en agrandissant le visuel.",
+        "Laisser au moins **8 dp / 8 pt** entre deux cibles adjacentes.",
+        "Rendre toute la ligne cliquable dans une liste (libellé + icône + chevron).",
+        "Prévoir des zones plus grandes pour les actions fréquentes ou critiques (validation, paiement, appel).",
+        "Placer les actions principales dans la zone accessible au pouce (bas de l'écran).",
+        "Vérifier les tailles avec Dynamic Type / taille de police agrandie : les cibles doivent grandir, jamais rétrécir."
+      ],
+      "dont": [
+        "Réduire la zone réactive à la taille de l'icône (ex. icône de 16 pt seule, sans marge).",
+        "Coller des icônes d'action les unes aux autres sans espacement (barre d'outils dense).",
+        "Utiliser des liens textuels minuscules comme seule manière de déclencher une action.",
+        "Placer une action destructive (supprimer) juste à côté d'une action fréquente.",
+        "Faire se chevaucher deux zones réactives : le toucher devient imprévisible.",
+        "Compter sur un geste de précision (pincer, glisser finement) sans alternative à simple toucher.",
+        "Livrer des maquettes où la zone tactile n'est pas documentée : le développeur reproduira la taille visuelle."
+      ]
+    },
+    {
+      "id": "checklist",
+      "type": "checklist",
+      "title": "Checklist de handoff UX",
+      "intro": "À valider par le designer avant de transmettre les maquettes. L'état des cases est conservé dans ce navigateur.",
+      "legend": "Points à vérifier sur les maquettes",
+      "items": [
+        "Chaque élément interactif a une zone tactile d'au moins **44 × 44 pt (iOS)** / **48 × 48 dp (Android)**.",
+        "Les zones tactiles sont **annotées** dans la maquette (calque ou composant dédié « hit area »), distinctes du visuel.",
+        "L'espacement entre cibles adjacentes est d'au moins **8 pt / 8 dp** et coté dans la spécification.",
+        "Aucune zone tactile ne se chevauche avec une autre.",
+        "Les composants de la librairie (boutons icône, chips, cases, switchs) intègrent la taille minimale par défaut.",
+        "Les états **focus**, pressé et désactivé sont dessinés, avec un contraste d'au moins 3:1.",
+        "Les tailles restent valides avec un texte agrandi (Dynamic Type iOS / taille de police Android à 200 %).",
+        "Les actions destructives sont éloignées des actions fréquentes ou demandent une confirmation.",
+        "Les gestes complexes (glisser, pincer) ont une alternative par simple toucher.",
+        "Les valeurs sont exprimées dans l'unité de la plateforme (pt pour iOS, dp pour Android), pas en pixels physiques."
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "references",
+      "title": "Sources",
+      "links": [
+        {
+          "label": "Apple Human Interface Guidelines — Accessibility",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+          "lang": "en"
+        },
+        {
+          "label": "Android Developers — Make apps more accessible (touch target size)",
+          "url": "https://developer.android.com/guide/topics/ui/accessibility/apps",
+          "lang": "en"
+        },
+        {
+          "label": "Material Design 3 — Accessibility basics",
+          "url": "https://m3.material.io/foundations/designing/structure",
+          "lang": "en"
+        },
+        {
+          "label": "WCAG 2.2 — Critère 2.5.8 Target Size (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+          "lang": "en"
+        },
+        {
+          "label": "WCAG 2.2 — Critère 2.5.5 Target Size (Enhanced)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
