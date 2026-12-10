@@ -44,7 +44,7 @@ export function Badge({ kind, children, srPrefix }) {
   const [glyph, cls] = BADGE[kind] ?? BADGE.level
   return (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-bold ${cls}`}
+      className={`relative inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold [overflow-wrap:anywhere] ${cls}`}
     >
       {glyph && <span aria-hidden="true">{glyph}</span>}
       {srPrefix && <span className="sr-only">{srPrefix} </span>}
@@ -188,7 +188,7 @@ export function Refs({ refs: all }) {
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-muted">
+            <p className="mt-1 text-xs text-muted [overflow-wrap:anywhere]">
               {t('label.section')} <span lang={quoteLang(r.file)}>{r.section}</span>
               {r.page ? ` · ${t('label.page', { page: r.page })}` : ''}
             </p>
@@ -207,7 +207,7 @@ export function Segmented({ legend, options, value, onChange, className = '', co
   const name = useId()
   return (
     <fieldset className={className}>
-      <legend className="eyebrow mb-2">{legend}</legend>
+      <legend className="eyebrow mb-2 normal-case">{legend}</legend>
       <div
         className={`grid gap-1 rounded-[1.4rem] border border-line-strong bg-cream p-1 ${cols ?? (options.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4')}`}
       >

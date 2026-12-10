@@ -1,12 +1,67 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { useHashTarget } from '../lib/useHashTarget.js'
+import { UiIcon } from './Icons.jsx'
 
 export default function Layout() {
   const { t, lang, setLang } = useI18n()
   const { pathname } = useLocation()
   const other = lang === 'en' ? 'fr' : 'en'
   useHashTarget()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef(null)
+  const headerRef = useRef(null)
+  const [stuck, setStuck] = useState(true)
+  /*
+   * The header is sticky while it fits on one row. When large text makes it wrap (taller than 5rem),
+   * it scrolls away with the page so it never covers a large part of a small screen.
+   * Its real height feeds --header-h, used by scroll-padding-top (anchors, focus: WCAG 2.4.11).
+   */
+  useLayoutEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const update = () => {
+      const rowEl = el.firstElementChild
+      /*
+       * Fit the one-row mobile header without ever clipping a control (large text, narrow screens):
+       * 1. hide the site name text (it stays the link's accessible name), 2. tighten the buttons,
+       * 3. as a last resort, let the row wrap. Same steps from md up (inline navigation instead of "Menu").
+       */
+      const steps = ['hideName', 'compact', 'wrap']
+      for (const s of steps) delete el.dataset[s]
+      if (rowEl) {
+        for (const s of steps) {
+          if (rowEl.scrollWidth <= rowEl.clientWidth) break
+          el.dataset[s] = ''
+        }
+      }
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+      const row = rowEl?.getBoundingClientRect().height ?? 0
+      const fits = row <= 5 * rem
+      setStuck(fits)
+      document.documentElement.style.setProperty('--header-h', fits ? `${Math.ceil(el.getBoundingClientRect().height)}px` : '0px')
+    }
+    update()
+    // Re-fit when the viewport changes or the text size changes (the logo box is sized in rem).
+    const ro = new ResizeObserver(update)
+    ro.observe(document.documentElement)
+    ro.observe(el.querySelector('[data-logo]'))
+    return () => ro.disconnect()
+  }, [lang])
+  // The mobile menu closes on navigation; Escape closes it and returns focus to its button.
+  useEffect(() => setMenuOpen(false), [pathname])
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        menuButton.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   // "Glossary" stays hidden until sourced glossary content exists.
   const items = [
@@ -34,48 +89,63 @@ export default function Layout() {
         </p>
       </section>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
-        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr] lg:px-8">
-          <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-extrabold no-underline">
-            <span aria-hidden="true" className="inline-flex size-7 items-center justify-center rounded-full border border-accent-edge bg-accent text-xs">
+      {/*
+        Sticky header, one row at every width (about 56 px on mobile). Below 768 px the main navigation
+        collapses behind a "Menu" disclosure button; the nav landmark is always present.
+      */}
+      <header ref={headerRef} className={`group/header ${stuck ? 'sticky top-0' : 'relative'} z-40 border-b border-line bg-cream/95 backdrop-blur`}>
+        <div className="mx-auto flex max-w-7xl items-center gap-1.5 px-4 py-1.5 group-data-[wrap]/header:flex-wrap group-data-[compact]/header:gap-1 sm:px-6 md:gap-x-4 md:py-0 lg:px-8">
+          <Link to="/" className="mr-auto inline-flex min-h-11 shrink-0 items-center gap-2 md:grow md:basis-0 text-sm font-extrabold no-underline">
+            <span data-logo aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-edge bg-accent text-xs">
               ✦
             </span>
-            <span className="max-sm:sr-only">{t('site.name')}</span>
+            <span className="whitespace-nowrap group-data-[hide-name]/header:sr-only">{t('site.name')}</span>
           </Link>
-          <nav aria-label={t('nav.main')} className="order-last col-span-2 md:order-none md:col-span-1">
-            <ul className="flex justify-center gap-6 sm:gap-8">
+          <nav aria-label={t('nav.main')} className="order-last shrink-0 md:order-none">
+            <button
+              ref={menuButton}
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="main-menu"
+              onClick={() => setMenuOpen((o) => !o)}
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong px-2.5 text-sm font-bold hover:border-ink group-data-[compact]/header:gap-1 group-data-[compact]/header:px-1.5 md:hidden"
+            >
+              <UiIcon name={menuOpen ? 'close' : 'menu'} className="size-5" strokeWidth={2.2} />
+              {t('nav.menu')}
+            </button>
+            <ul
+              id="main-menu"
+              className={`${menuOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col border-b border-line bg-cream px-4 pb-3 shadow-[0_12px_24px_-16px_rgb(28_26_23/0.35)] sm:px-6 md:static md:flex md:flex-row md:justify-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+            >
               {items.map((item) => (
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
                     end
-                    className={`relative inline-flex min-h-12 items-center text-sm font-semibold no-underline hover:text-ink ${item.active ? 'font-extrabold text-ink' : 'text-muted'}`}
+                    className={`relative flex min-h-12 items-center text-base font-semibold no-underline hover:text-ink md:inline-flex md:text-sm ${item.active ? 'font-extrabold text-ink' : 'text-muted'}`}
                   >
                     {item.label}
-                    {item.active && <span aria-hidden="true" className="accent-bar absolute inset-x-0 bottom-0 h-1 rounded-full" />}
+                    {item.active && (
+                      <span aria-hidden="true" className="accent-bar absolute bottom-2 left-0 h-1 w-8 rounded-full md:inset-x-0 md:bottom-0 md:w-auto" />
+                    )}
                   </NavLink>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="flex justify-end">
-            {/* The two-letter code is decorative and sits outside the button, so the button's only name is "English" / "Français". */}
-            <span className="relative inline-flex">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-xs font-extrabold uppercase text-muted"
-              >
+          <div className="flex shrink-0 justify-end md:grow md:basis-0">
+            {/* Mobile shows only the code ("EN"); the accessible name stays "English" / "Français", which contains it (2.5.3). */}
+            <button
+              type="button"
+              lang={other}
+              onClick={() => setLang(other)}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-transparent px-3 text-sm font-bold hover:border-ink group-data-[compact]/header:px-1.5 md:px-4"
+            >
+              <span aria-hidden="true" className="text-xs font-extrabold uppercase md:text-muted">
                 {other}
               </span>
-              <button
-                type="button"
-                lang={other}
-                onClick={() => setLang(other)}
-                className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-transparent pl-10 pr-4 text-sm font-bold hover:border-ink"
-              >
-                {t('lang.switch')}
-              </button>
-            </span>
+              <span className="max-md:sr-only">{t('lang.switch')}</span>
+            </button>
           </div>
         </div>
       </header>

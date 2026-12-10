@@ -28,6 +28,7 @@
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  --animate-chips-in: chips-in 180ms ease-out; /* used with motion-safe: only */
   --color-cream: #fbf8f1;
   --color-glow: #fbefc4;
   --color-ink: #1c1a17; /* text: >= 15:1 */
@@ -58,8 +59,31 @@
     background-color: var(--color-cream);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
-    /* Anchors and focus are never hidden under the sticky header (WCAG 2.4.11) */
-    scroll-padding-top: 6rem;
+    /* Anchors and focus are never hidden under the sticky header (WCAG 2.4.11): header height + a margin.
+       The header is sized in rem, so this stays right under text zoom. */
+    --header-h: 3.5rem; /* mobile: 0.75rem padding + 2.75rem controls */
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  @media (min-width: 48rem) {
+    html {
+      --header-h: 3rem; /* md+: 3rem navigation links */
+    }
+  }
+
+  /* Reflow (WCAG 1.4.10, 1.4.4): a word or code string longer than its column wraps instead of
+     widening the page, even with 200% text zoom on a phone. Headings also hyphenate (lang-aware). */
+  body {
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  blockquote,
+  code {
+    overflow-wrap: anywhere;
   }
 
   /* Visible focus: 3px blue-700, never removed */
@@ -104,6 +128,7 @@
   }
 
   .card {
+    min-width: 0; /* grid and flex items must never widen their track (WCAG 1.4.10) */
     background: #fff;
     border: 1px solid var(--color-line);
     border-radius: 1.5rem;
@@ -126,5 +151,17 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* "Show all" categories: a short fade-in when the row wraps (only under motion-safe:). */
+@keyframes chips-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -130,13 +130,13 @@ export function DoDontCard({ item, kind, id, compact = false, linkTo }) {
         </span>
         {t(isDo ? 'doDont.do' : 'doDont.dont')}
       </p>
-      <div className="mt-2 flex items-start gap-3">
+      <div className="mt-2 flex flex-wrap items-start gap-3">
         {!compact && (
           <span className="rounded-xl bg-white p-1.5">
             <Illustration name={item.illustration} />
           </span>
         )}
-        <div className="min-w-0 flex-1 text-sm text-ink">
+        <div className="min-w-0 flex-1 basis-[10rem] text-sm text-ink">
           {linkTo ? (
             <Link to={linkTo} className="underline decoration-line-strong underline-offset-4 hover:decoration-ink">
               <Value value={text} />
@@ -185,7 +185,7 @@ export function DoDontGrid({ data, compact = false, limit, linkBase }) {
   const n = limit ? donts.slice(0, limit) : donts
   return (
     <div className={`grid gap-3 ${compact ? '' : 'md:grid-cols-2'}`}>
-      <ul className="grid content-start gap-3">
+      <ul className="grid min-w-0 content-start gap-3">
         {d.map((r) => (
           <DoDontCard
             key={r.id}
@@ -197,7 +197,7 @@ export function DoDontGrid({ data, compact = false, limit, linkBase }) {
           />
         ))}
       </ul>
-      <ul className="grid content-start gap-3">
+      <ul className="grid min-w-0 content-start gap-3">
         {n.map((m) => (
           <DoDontCard
             key={m.id}
@@ -225,7 +225,7 @@ export function Essentials({ data, view, linkBase = '' }) {
   return (
     <ol className="grid gap-2">
       {items.map((e, i) => (
-        <li key={e.anchor} className="flex gap-3">
+        <li key={e.anchor} className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
           <span
             aria-hidden="true"
             className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-edge bg-accent text-xs font-extrabold"
@@ -234,7 +234,7 @@ export function Essentials({ data, view, linkBase = '' }) {
           </span>
           <Link
             to={`${linkBase}#${e.anchor}`}
-            className="pt-0.5 font-semibold underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+            className="min-w-0 grow basis-[9rem] pt-0.5 font-semibold [overflow-wrap:anywhere] underline decoration-line-strong underline-offset-4 hover:decoration-ink"
           >
             <Value value={forPlatform(e.item.designSummary.text, platform)} />
           </Link>
@@ -256,7 +256,7 @@ export function HearsBubble({ data }) {
   const c = spoken ? null : primaryCase(block)
   return (
     <div className="flex flex-wrap items-start gap-4">
-      <div className="inline-flex items-center gap-3 rounded-2xl border-2 border-ink bg-white px-4 py-3 font-bold shadow-sm">
+      <div className="inline-flex max-w-full items-center gap-3 rounded-2xl border-2 border-ink bg-white px-4 py-3 font-bold shadow-sm [overflow-wrap:anywhere]">
         <span className="inline-flex size-8 items-center justify-center rounded-lg bg-ink text-white">
           <UiIcon name="speaker" className="size-5" />
         </span>
@@ -302,18 +302,18 @@ export function TryIt({ demo }) {
   if (demo?.type !== 'button') return null
   return (
     <div className="card overflow-hidden">
-      <div className="flex flex-wrap items-center gap-2 border-b border-line bg-cream px-6 py-3 text-sm">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line bg-cream px-4 py-3 text-sm sm:px-6">
         <span className="rounded-full border border-ink bg-white px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide">
           {t('try.badge')}
         </span>
         <span className="text-muted">{t('try.note')}</span>
       </div>
-      <div className="flex flex-col items-center gap-4 px-6 py-10">
+      <div className="flex flex-col items-center gap-4 px-4 py-10 sm:px-6">
         <button
           ref={buttonRef}
           type="button"
           onClick={() => setCount((c) => c + 1)}
-          className="min-h-12 rounded-full border-2 border-ink bg-accent px-8 text-lg font-extrabold shadow-[0_4px_0_0_var(--color-ink)] hover:bg-accent-soft motion-safe:transition-transform motion-safe:active:translate-y-1 motion-safe:active:shadow-none"
+          className="min-h-12 max-w-full rounded-full border-2 border-ink bg-accent px-5 py-1 text-lg font-extrabold [overflow-wrap:anywhere] sm:px-8 shadow-[0_4px_0_0_var(--color-ink)] hover:bg-accent-soft motion-safe:transition-transform motion-safe:active:translate-y-1 motion-safe:active:shadow-none"
         >
           {loc(demo.label)}
         </button>

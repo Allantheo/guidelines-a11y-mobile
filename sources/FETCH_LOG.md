@@ -225,3 +225,10 @@ Content is otherwise unchanged.
 
 - Web searches (scoped exception, screen reader output) for VoiceOver's Canadian French wording of a button and its disabled state ("estompé" / "désactivé", Québec, français canadien): no relevant result. Nothing fetched or saved.
 - TalkBack Canadian French comes from `talkback-source/strings_compositor.fr-rCA.xml.md` (already saved).
+
+## Material "Show all" for carousels (2026-12-10)
+
+- Asked by the owner: find Material's recommendation to offer a "Show all" alternative to a carousel.
+- `https://m3.material.io/components/carousel/accessibility` — one WebFetch attempt: JavaScript page, no body text returned. Not saved. (SOURCES.md source 7 says not to fetch m3.material.io; the attempt returned nothing.)
+- `https://raw.githubusercontent.com/material-components/material-components-android/master/docs/components/Carousel.md` (HEAD 67afef0) — 200, no accessibility section and no "Show all" guidance. Not saved (not evidence; carousel is not in the component list).
+- Found only second-hand: `local/atomica11y_accessible_android.md` (Atomic A11y, Practitioner), carousel "Usage": "Material recommends adding a Show all button below the carousel, which opens a dedicated vertically-scrolling page of all carousel items."

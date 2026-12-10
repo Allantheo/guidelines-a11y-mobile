@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { catalogItems, categories, categoryLabel, lastUpdated, publishedItems } from '../lib/components.js'
@@ -34,6 +34,18 @@ export default function Catalog() {
   const [category, setCategory] = useState('all')
   const searchId = useId()
   const catId = useId()
+  const chipsId = useId()
+  const chipsRef = useRef(null)
+  // Mobile: the category row scrolls horizontally; "Show all" wraps it so every category is reachable
+  // without a swipe. Focus stays on the toggle button (no focus move).
+  const [showAll, setShowAll] = useState(false)
+  // Back to the scrolling row: bring the selected category into view (scrolls the row only, not the page).
+  useEffect(() => {
+    const ul = chipsRef.current
+    if (showAll || !ul) return
+    const chip = ul.querySelector('input:checked')?.closest('li')
+    if (chip) ul.scrollLeft = Math.max(0, chip.offsetLeft - ul.offsetLeft - 16)
+  }, [showAll, category])
   const updated = lastUpdated()
 
   const visible = useMemo(() => {
@@ -60,7 +72,7 @@ export default function Catalog() {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <div className="mt-8 grid gap-6 md:grid-cols-[min(14rem,32vw)_minmax(0,1fr)] lg:grid-cols-[min(15rem,26vw)_minmax(0,1fr)]">
         {/* Side menu */}
         <div className="min-w-0">
           <label htmlFor={searchId} className="sr-only">
@@ -78,15 +90,33 @@ export default function Catalog() {
             />
           </div>
 
-          <fieldset className="mt-6">
-            <legend className="eyebrow mb-3">{t('catalog.categories')}</legend>
-            <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:flex-col md:gap-1 md:overflow-visible md:px-0 md:pb-0">
+          <fieldset className="mt-6 min-w-0">
+            {/* Legend and toggle share one line: a floated legend is laid out like a normal box (still the group's label). */}
+            <legend className="eyebrow float-left mb-1 flex min-h-11 items-center normal-case md:mb-3 md:min-h-0">{t('catalog.categories')}</legend>
+            {/* Mobile only: from md up the categories are already a vertical list. */}
+            <button
+              type="button"
+              aria-expanded={showAll}
+              aria-controls={chipsId}
+              onClick={() => setShowAll((v) => !v)}
+              className="float-right mb-1 inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink md:hidden"
+            >
+              {t(showAll ? 'catalog.showLess' : 'catalog.showAll')}
+              <UiIcon name="chevron" className={`size-4 ${showAll ? '-rotate-90' : 'rotate-90'}`} strokeWidth={2.5} />
+            </button>
+            <ul
+              id={chipsId}
+              ref={chipsRef}
+              className={`clear-both flex gap-2 md:mx-0 md:flex-col md:gap-1 md:overflow-visible md:px-0 md:pb-0 ${
+                showAll ? 'flex-wrap motion-safe:animate-chips-in' : '-mx-4 overflow-x-auto px-4 pb-2'
+              }`}
+            >
               {[{ id: 'all', label: null }, ...categories].map((c) => {
                 const inCat = c.id === 'all' ? catalogItems : catalogItems.filter((i) => i.category === c.id)
                 const documented = inCat.filter((i) => i.data).length
                 return (
                   <li key={c.id} className="shrink-0">
-                    <label htmlFor={`${catId}-${c.id}`} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink hover:border-ink has-checked:border-accent-edge has-checked:bg-accent has-checked:font-extrabold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus md:border-transparent md:bg-transparent md:hover:bg-white">
+                    <label htmlFor={`${catId}-${c.id}`} className="relative flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink hover:border-ink has-checked:border-accent-edge has-checked:bg-accent has-checked:font-extrabold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus md:border-transparent md:bg-transparent md:hover:bg-white">
                       {/* No value attribute: the category key must never surface as the name. */}
                       <input
                         id={`${catId}-${c.id}`}
@@ -162,10 +192,10 @@ function TileBody({ item }) {
       <span aria-hidden="true" className={`inline-flex size-12 shrink-0 items-center justify-center rounded-2xl ${tileClass(item.category)}`}>
         <ComponentIcon name={item.icon} />
       </span>
-      <span className="flex min-w-0 flex-1 flex-col">
+      <span className="flex min-w-0 flex-1 basis-[9rem] flex-col">
         <span className="pr-8 text-lg font-extrabold leading-tight">{loc(item.name)}</span>
         <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <span className="eyebrow rounded-full border border-line-strong px-2 py-0.5 text-[0.7rem]">
+          <span className="eyebrow max-w-full rounded-full border border-line-strong px-2 py-0.5 text-[0.7rem] [overflow-wrap:anywhere]">
             {loc(categoryLabel(item.category))}
           </span>
           {!d && (
@@ -176,9 +206,9 @@ function TileBody({ item }) {
         </span>
         <span className="mt-2 block text-sm text-muted">{d ? loc(d.overview.tagline ?? d.overview.description) : t('catalog.notYet')}</span>
         {d && (
-          <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3 text-xs font-semibold text-muted">
+          <span className="mt-auto flex min-h-9 flex-wrap items-center gap-x-3 gap-y-1.5 pr-12 pt-3 text-xs font-semibold text-muted">
             <span>{tn('catalog.criteria', d.wcag.length)}</span>
-            <span className="flex gap-1">
+            <span className="flex flex-wrap gap-1">
               {platformsOf(d).map((p) => (
                 <span key={p} className="rounded-md border border-line-strong bg-cream px-1.5 py-0.5 font-bold text-ink">
                   {t(`platform.${p}`)}
@@ -201,7 +231,7 @@ function Tile({ item }) {
     <li className="flex">
       <Link
         to={`/components/${item.id}`}
-        className="card group relative flex w-full gap-4 p-5 pb-6 no-underline hover:border-ink"
+        className="card group relative flex w-full flex-wrap gap-4 p-5 pb-6 no-underline hover:border-ink"
       >
         <TileBody item={item} />
         <span
@@ -218,7 +248,7 @@ function Tile({ item }) {
 /** Not written yet: visible, not interactive, clearly marked. */
 function ComingSoon({ item }) {
   return (
-    <li className="relative flex gap-4 rounded-[1.5rem] border-2 border-dashed border-line-strong bg-white/60 p-5">
+    <li className="relative flex flex-wrap gap-4 rounded-[1.5rem] border-2 border-dashed border-line-strong bg-white/60 p-5">
       <TileBody item={item} />
     </li>
   )

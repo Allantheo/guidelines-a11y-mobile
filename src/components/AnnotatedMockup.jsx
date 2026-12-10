@@ -66,17 +66,13 @@ export default function AnnotatedMockup({ example, view }) {
     const stop = showFocus ? fo.stops.find((s) => s.element === element) : null
     return stop ? <FocusCircle stop={stop} active={active === `stop:${stop.n}`} onSelect={() => select(`stop:${stop.n}`, 'marker')} /> : null
   }
-  /** Property tags of one element: a row in the layout flow, just outside the element, never over content. */
-  const tags = (element, align = 'end') => {
+  /** Property tags of one element, as a compact cluster (rendered by El on the element's bottom-right corner). */
+  const tags = (element) => {
     const list = showProps ? props.filter((a) => a.anchor === element) : []
     if (!list.length) return null
-    return (
-      <span className={`mt-2 flex flex-wrap gap-1.5 ${align === 'end' ? 'justify-end' : 'justify-start'}`}>
-        {list.map((a) => (
-          <PropertyTag key={a.id} a={a} label={typeLabel(a)} active={active === `prop:${a.id}`} onSelect={() => select(`prop:${a.id}`, 'marker')} />
-        ))}
-      </span>
-    )
+    return list.map((a) => (
+      <PropertyTag key={a.id} a={a} label={typeLabel(a)} active={active === `prop:${a.id}`} onSelect={() => select(`prop:${a.id}`, 'marker')} />
+    ))
   }
 
   const mk = example.mockup
@@ -99,74 +95,65 @@ export default function AnnotatedMockup({ example, view }) {
 
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
         {/* Phone. The side gutters (px-9) hold the focus circles, so they never cover the screen's content. */}
-        <figure ref={phoneRef} className="mx-auto w-full max-w-[22rem] lg:sticky lg:top-24">
+        <figure ref={phoneRef} className="mx-auto w-full min-w-0 max-w-[22rem] lg:sticky lg:top-24">
           <figcaption className="sr-only">{t('example.screen')}</figcaption>
           <div className="flex min-h-[36rem] flex-col rounded-[2.5rem] border-[3px] border-ink bg-white px-9 pt-4 shadow-[0_20px_40px_-20px_rgb(28_26_23/0.35)]">
             <div aria-hidden="true" className="mx-auto h-3 w-20 rounded-full bg-ink" />
-            <div className="mt-4 flex items-center justify-between">
-              <El>
+            <div className="mt-4 flex items-start justify-between">
+              <El marker={circle('back')} tags={tags('back')}>
                 <span aria-hidden="true" className="inline-flex size-11 items-center justify-center">
                   <UiIcon name="back" className="size-6" />
                 </span>
-                {circle('back')}
               </El>
-              <El>
+              <El marker={circle('share')} tags={tags('share')}>
                 <span aria-hidden="true" className="inline-flex size-11 items-center justify-center rounded-full border-2 border-ink bg-white">
                   <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v7h14v-7" />
                   </svg>
                 </span>
-                {circle('share')}
               </El>
             </div>
-            {tags('share', 'end')}
-            <El className="mt-4 block">
-              <span aria-hidden="true" className="flex h-36 items-center justify-center rounded-3xl bg-tile-content">
+            <El block className="mt-4" marker={circle('image')} tags={tags('image')}>
+              <span aria-hidden="true" className="flex h-36 w-full items-center justify-center rounded-3xl bg-tile-content">
                 <svg viewBox="0 0 64 64" className="size-24" fill="#fff" stroke="#1C1A17" strokeWidth="2.5" strokeLinejoin="round">
                   <path d="M22 8h20l14 10-6 10-6-4v32H20V24l-6 4-6-10z" />
                   <path d="M26 8c2 5 10 5 12 0" fill="none" />
                 </svg>
               </span>
-              {circle('image')}
             </El>
-            <El className="mt-5 self-start">
+            <El className="mt-5 self-start" marker={circle('title')} tags={tags('title')}>
               <span aria-hidden="true" className="text-lg font-extrabold leading-7">
                 {loc(mk.product)}
               </span>
-              {circle('title')}
             </El>
-            <El className="mt-1 self-start">
+            <El className="mt-1 self-start" marker={circle('price')} tags={tags('price')}>
               <span aria-hidden="true" className="font-semibold leading-7 text-muted">
                 {loc(mk.price)}
               </span>
-              {circle('price')}
             </El>
-            <El className="mt-4 self-start">
+            <El className="mt-4 self-start" marker={circle('size-label')} tags={tags('size-label')}>
               <span aria-hidden="true" className="text-sm font-bold leading-7">
                 {loc(mk.sizeLabel)}
               </span>
-              {circle('size-label')}
             </El>
-            <div className="mt-2 flex gap-8">
+            {/* gap-10 (2.5rem) leaves room for each focus circle (1.5rem + 0.25rem) between two size buttons. */}
+            <div className="mt-2 flex flex-wrap items-start gap-x-10 gap-y-3 pl-0.5">
               {mk.sizes.map((s) => (
-                <El key={s}>
+                <El key={s} marker={circle(`size-${s.toLowerCase()}`)} tags={tags(`size-${s.toLowerCase()}`)}>
                   <span aria-hidden="true" className="inline-flex size-11 items-center justify-center rounded-xl border-2 border-line-strong text-sm font-bold">
                     {s}
                   </span>
-                  {circle(`size-${s.toLowerCase()}`)}
                 </El>
               ))}
             </div>
             <div className="min-h-8 flex-1" />
             {/* Bottom bar: full-width "Add to Cart" button, as on a real product page (shown disabled: no size chosen). */}
             <div className="-mx-9 rounded-b-[2.3rem] border-t border-line bg-white px-9 pb-6 pt-4">
-              <El className="block">
+              <El block marker={circle('add-to-cart')} tags={tags('add-to-cart')}>
                 <span aria-hidden="true" className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-line font-extrabold text-muted">
                   {loc(mk.addToCart)}
                 </span>
-                {circle('add-to-cart')}
               </El>
-              {tags('add-to-cart', 'start')}
             </div>
           </div>
         </figure>
@@ -201,7 +188,7 @@ export default function AnnotatedMockup({ example, view }) {
                       key={s.n}
                       id={anchors.focusStop(s.n)}
                       tabIndex={-1}
-                      className={`card flex flex-wrap items-center gap-3 px-4 py-3 ${on ? 'border-2 border-accent-edge shadow-[0_0_0_4px_var(--color-accent)]' : ''}`}
+                      className={`card grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 ${on ? 'border-2 border-accent-edge shadow-[0_0_0_4px_var(--color-accent)]' : ''}`}
                     >
                       <span
                         aria-hidden="true"
@@ -320,9 +307,22 @@ export default function AnnotatedMockup({ example, view }) {
   )
 }
 
-/** Wrapper of one mockup element: its markers are positioned against it. */
-function El({ children, className = '' }) {
-  return <span className={`relative inline-flex ${className}`}>{children}</span>
+/**
+ * One mockup element. The focus circle is positioned against the element itself (outside, top-left corner);
+ * the property tags form a compact cluster that overlaps the element's bottom-right edge and wraps,
+ * staying attached to the element at every width (it takes layout space, so it never covers other content).
+ * `block` makes the element fill the row (product photo, bottom "Add to Cart" button).
+ */
+function El({ children, marker, tags, block = false, className = '' }) {
+  return (
+    <span className={`relative flex max-w-full flex-col items-end ${block ? 'w-full' : 'w-fit'} ${className}`}>
+      <span className={`relative ${block ? 'flex w-full' : 'inline-flex'}`}>
+        {children}
+        {marker}
+      </span>
+      {tags && <span className="relative z-20 -mt-2.5 mr-1 flex max-w-[min(15rem,100%)] flex-wrap justify-end gap-1">{tags}</span>}
+    </span>
+  )
 }
 
 function FocusCircle({ stop, active, onSelect }) {
@@ -350,7 +350,7 @@ function PropertyTag({ a, label, active, onSelect }) {
       aria-pressed={active}
       aria-describedby={`ann-spec-${a.id}`}
       onClick={onSelect}
-      className={`inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-md border-2 border-white px-1.5 text-[0.7rem] font-extrabold text-white shadow-md motion-safe:transition-transform ${active ? 'ring-2 ring-accent-edge ring-offset-1 ring-offset-white' : ''}`}
+      className={`inline-flex min-h-6 max-w-full items-center gap-1 rounded-md border-2 border-white px-1.5 py-px text-left text-[0.7rem] font-extrabold leading-tight [overflow-wrap:anywhere] text-white shadow-md motion-safe:transition-transform ${active ? 'ring-2 ring-accent-edge ring-offset-1 ring-offset-white' : ''}`}
       style={{ backgroundColor: st.color }}
     >
       <span aria-hidden="true">{st.glyph}</span>

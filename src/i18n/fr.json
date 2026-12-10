@@ -218,5 +218,8 @@
   "region.fr-FR": "Français (France)",
   "region.prefix": "{region} :",
   "prelim.label": "Version préliminaire",
-  "prelim.text": "Les annonces des lecteurs d’écran sont des prédictions non testées sur appareil. Contenu en cours de validation."
+  "prelim.text": "Les annonces des lecteurs d’écran sont des prédictions non testées sur appareil. Contenu en cours de validation.",
+  "nav.menu": "Menu",
+  "catalog.showAll": "Tout afficher",
+  "catalog.showLess": "Afficher moins"
 }

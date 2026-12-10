@@ -218,5 +218,8 @@
   "region.fr-FR": "French (France)",
   "region.prefix": "{region}:",
   "prelim.label": "Preliminary version",
-  "prelim.text": "Screen reader announcements are predictions not tested on a device. Content under validation."
+  "prelim.text": "Screen reader announcements are predictions not tested on a device. Content under validation.",
+  "nav.menu": "Menu",
+  "catalog.showAll": "Show all",
+  "catalog.showLess": "Show less"
 }

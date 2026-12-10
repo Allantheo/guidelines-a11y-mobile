@@ -10,26 +10,26 @@ export default function Home() {
 
   return (
     <>
-      <div className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_70%_30%,var(--color-glow),transparent_70%)]"
-        />
+      {/* Only the decorative glow is clipped; the hero content is never cut off (WCAG 1.4.4, 1.4.10). */}
+      <div className="relative">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(60rem_30rem_at_70%_30%,var(--color-glow),transparent_70%)]" />
+        </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.1fr_1fr] md:py-20 lg:px-8">
-          <div>
-            <p className="eyebrow inline-flex items-center gap-2 text-ink">
-              <span className="inline-flex size-7 items-center justify-center rounded-full border border-accent-edge bg-accent">
+          <div className="@container min-w-0">
+            <p className="eyebrow inline-flex max-w-full items-center gap-2 text-ink">
+              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-edge bg-accent">
                 <UiIcon name="sparkle" className="size-4" />
               </span>
-              {t('hero.eyebrow')}
+              <span className="min-w-0 [overflow-wrap:anywhere]">{t('hero.eyebrow')}</span>
             </p>
             <h1
               ref={h1Ref}
               tabIndex={-1}
-              className="mt-6 text-[clamp(2.75rem,7vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]"
+              className="mt-6 text-[min(clamp(2.75rem,7vw,5.5rem),12vw,17cqi)] font-extrabold leading-[0.95] tracking-[-0.045em] [overflow-wrap:anywhere]"
             >
               {t('hero.titleBefore')}{' '}
-              <span className="relative inline-block whitespace-nowrap">
+              <span className="relative inline-block max-w-full sm:whitespace-nowrap">
                 <span className="relative z-10">{t('hero.titleHighlight')}</span>
                 <svg
                   aria-hidden="true"

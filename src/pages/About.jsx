@@ -49,15 +49,15 @@ export default function About() {
               ['notCovered', 'badge.notCovered', 'about.badges.notCovered'],
               ['notApplicable', 'badge.notApplicable', 'about.badges.notApplicable'],
             ].map(([kind, label, text]) => (
-              <div key={kind} className="grid gap-2 p-4 sm:grid-cols-[16rem_1fr]">
-                <dt>
+              <div key={kind} className="grid gap-2 p-4 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+                <dt className="min-w-0">
                   <Badge kind={kind}>{t(label)}</Badge>
                 </dt>
-                <dd className="text-sm">{t(text)}</dd>
+                <dd className="min-w-0 text-sm">{t(text)}</dd>
               </div>
             ))}
-            <div className="grid gap-2 p-4 sm:grid-cols-[16rem_1fr]">
-              <dt className="flex flex-wrap gap-1.5">
+            <div className="grid gap-2 p-4 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+              <dt className="flex min-w-0 flex-wrap gap-1.5">
                 <Badge kind="wcag-requirement">{t('badge.kind.wcag-requirement')}</Badge>
                 <Badge kind="platform-recommendation">{t('badge.kind.platform-recommendation')}</Badge>
                 <Badge kind="practitioner-threshold">{t('badge.kind.practitioner-threshold')}</Badge>
@@ -65,7 +65,7 @@ export default function About() {
                 <Badge kind="meets">{t('badge.compared.meets')}</Badge>
                 <Badge kind="exceeds">{t('badge.compared.exceeds')}</Badge>
               </dt>
-              <dd className="text-sm">{t('about.badges.kinds')}</dd>
+              <dd className="min-w-0 text-sm">{t('about.badges.kinds')}</dd>
             </div>
           </dl>
         </Section>
@@ -143,24 +143,52 @@ function Conflicts() {
   )
 }
 
-function Table({ caption, head, children }) {
+/*
+ * Data table that never needs a horizontal swipe: below 640 px each row becomes a stacked block, with
+ * the column name shown above each cell (aria-hidden: the restated header roles already give it).
+ * Changing the display of table elements drops their semantics in WebKit, so the native roles are
+ * restated: a justified exception to the "no redundant roles" rule (CLAUDE.md §10).
+ * rows: [{ key, cells: [{ content, header?: true, className? }] }]
+ */
+function Table({ caption, head, rows }) {
   const id = useId()
   return (
-    <div role="region" aria-labelledby={id} tabIndex={0} className="card overflow-x-auto">
-      <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-        <caption id={id} className="px-5 pt-4 text-left font-bold">
+    <div className="card relative">
+      <table role="table" aria-labelledby={id} className="block w-full border-collapse text-left text-sm sm:table">
+        <caption id={id} className="block px-4 pt-4 text-left font-bold sm:table-caption sm:px-5">
           {caption}
         </caption>
-        <thead>
-          <tr className="border-b border-line-strong">
+        <thead role="rowgroup" className="sr-only left-0 top-0 block sm:not-sr-only sm:table-header-group">
+          <tr role="row" className="border-b border-line-strong">
             {head.map((h) => (
-              <th key={h} scope="col" className="eyebrow p-4">
+              <th key={h} role="columnheader" scope="col" className="eyebrow p-4">
                 {h}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
+        <tbody role="rowgroup" className="block sm:table-row-group">
+          {rows.map((r) => (
+            <tr key={r.key} role="row" className="block border-b border-line px-4 py-3 align-top last:border-b-0 sm:table-row sm:p-0">
+              {r.cells.map((c, i) => {
+                const Cell = c.header ? 'th' : 'td'
+                return (
+                  <Cell
+                    key={i}
+                    role={c.header ? 'rowheader' : 'cell'}
+                    scope={c.header ? 'row' : undefined}
+                    className={`block py-1 [overflow-wrap:anywhere] sm:table-cell sm:p-4 ${c.className ?? ''}`}
+                  >
+                    <span aria-hidden="true" className="eyebrow mb-0.5 block font-bold sm:hidden">
+                      {head[i]}
+                    </span>
+                    {c.content}
+                  </Cell>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
       </table>
     </div>
   )
@@ -169,19 +197,20 @@ function Table({ caption, head, children }) {
 function Gaps() {
   const { t, loc } = useI18n()
   return (
-    <Table caption={t('about.gaps.caption')} head={[t('about.col.component'), t('about.col.point'), t('about.col.missing')]}>
-      {components.flatMap((c) =>
-        c.gaps.map((g, i) => (
-          <tr key={`${c.id}-${i}`} className="border-b border-line align-top last:border-b-0">
-            <td className="p-4 font-semibold">{loc(c.name)}</td>
-            <th scope="row" className="p-4 font-semibold">
-              {loc(g.fieldLabel)}
-            </th>
-            <td className="p-4">{loc(g.missing)}</td>
-          </tr>
-        )),
+    <Table
+      caption={t('about.gaps.caption')}
+      head={[t('about.col.component'), t('about.col.point'), t('about.col.missing')]}
+      rows={components.flatMap((c) =>
+        c.gaps.map((g, i) => ({
+          key: `${c.id}-${i}`,
+          cells: [
+            { content: loc(c.name), className: 'font-semibold' },
+            { content: loc(g.fieldLabel), header: true, className: 'font-semibold' },
+            { content: loc(g.missing) },
+          ],
+        })),
       )}
-    </Table>
+    />
   )
 }
 
@@ -192,19 +221,20 @@ function NotApplicableTable() {
     return t('about.naPoint', { field: t(`${FIELD_KEY[n.section]}.${n.field}`), platform: where })
   }
   return (
-    <Table caption={t('about.na.caption')} head={[t('about.col.component'), t('about.col.point'), t('about.col.justification')]}>
-      {components.flatMap((c) =>
-        collectNotApplicable(c).map((n, i) => (
-          <tr key={`${c.id}-${i}`} className="border-b border-line align-top last:border-b-0">
-            <td className="p-4 font-semibold">{loc(c.name)}</td>
-            <th scope="row" className="p-4 font-semibold">
-              {label(n)}
-            </th>
-            <td className="p-4">{loc(n.value.justification)}</td>
-          </tr>
-        )),
+    <Table
+      caption={t('about.na.caption')}
+      head={[t('about.col.component'), t('about.col.point'), t('about.col.justification')]}
+      rows={components.flatMap((c) =>
+        collectNotApplicable(c).map((n, i) => ({
+          key: `${c.id}-${i}`,
+          cells: [
+            { content: loc(c.name), className: 'font-semibold' },
+            { content: label(n), header: true, className: 'font-semibold' },
+            { content: loc(n.value.justification) },
+          ],
+        })),
       )}
-    </Table>
+    />
   )
 }
 
@@ -221,18 +251,17 @@ function SourcesTable() {
   const order = Object.fromEntries(AUTHORITIES.map((a, i) => [a, i]))
   const rows = [...byFile.values()].sort((a, b) => order[a.authority] - order[b.authority] || a.file.localeCompare(b.file))
   return (
-    <Table caption={t('about.sources.caption')} head={[t('about.col.file'), t('about.col.authority'), t('about.col.count')]}>
-      {rows.map((r) => (
-        <tr key={r.file} className="border-b border-line last:border-b-0">
-          <th scope="row" className="p-4 font-normal">
-            <code className="break-all font-mono text-xs">{r.file}</code>
-          </th>
-          <td className="p-4">
-            <AuthorityBadge authority={r.authority} />
-          </td>
-          <td className="p-4">{r.count}</td>
-        </tr>
-      ))}
-    </Table>
+    <Table
+      caption={t('about.sources.caption')}
+      head={[t('about.col.file'), t('about.col.authority'), t('about.col.count')]}
+      rows={rows.map((r) => ({
+        key: r.file,
+        cells: [
+          { content: <code className="break-all font-mono text-xs">{r.file}</code>, header: true, className: 'font-normal' },
+          { content: <AuthorityBadge authority={r.authority} /> },
+          { content: r.count },
+        ],
+      }))}
+    />
   )
 }

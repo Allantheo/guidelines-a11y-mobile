@@ -138,7 +138,7 @@ function ComponentContent({ data }) {
             <span aria-hidden="true">·</span>
             <span>{loc(data.category.label)}</span>
           </p>
-          <div className="mt-4 flex items-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center gap-4">
             <span className={`inline-flex size-16 shrink-0 items-center justify-center rounded-3xl ${tileClass(data.category.id)}`}>
               <ComponentIcon name={data.icon} className="size-8" />
             </span>
@@ -170,9 +170,28 @@ function ComponentContent({ data }) {
           </output>
         </div>
 
+        {/* Table of contents: a collapsed disclosure below 768 px (content starts sooner), pills above. Only one list is displayed at a time. */}
         <nav aria-label={t('toc.label')} className="mt-6">
-          <p className="eyebrow mb-2">{t('toc.label')}</p>
-          <ul className="flex flex-wrap gap-2">
+          <details className="group rounded-2xl border border-line-strong bg-white md:hidden">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 font-bold [&::-webkit-details-marker]:hidden">
+              {t('toc.label')}
+              <UiIcon name="chevron" className="size-4 transition-transform group-open:rotate-90" strokeWidth={2.5} />
+            </summary>
+            <ul className="border-t border-line px-2 py-2">
+              {visible.map((s) => (
+                <li key={s.id}>
+                  <Link
+                    to={{ hash: `#${s.id}` }}
+                    className="flex min-h-11 items-center rounded-xl px-2 text-sm font-semibold no-underline hover:bg-cream"
+                  >
+                    {t(`section.${s.key}`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+          <p className="eyebrow mb-2 hidden md:block">{t('toc.label')}</p>
+          <ul className="hidden flex-wrap gap-2 md:flex">
             {visible.map((s) => (
               <li key={s.id}>
                 <Link
@@ -203,7 +222,7 @@ function SectionBody({ id, data, view, platform }) {
   switch (id) {
     case 'overview':
       return (
-        <div className="card p-6">
+        <div className="card p-4 sm:p-6">
           <h3 className="eyebrow">{t('overview.native')}</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {data.overview[platform].map((s, i) => (
@@ -217,7 +236,7 @@ function SectionBody({ id, data, view, platform }) {
       )
     case 'essentials':
       return (
-        <div className="rounded-[1.5rem] border-2 border-accent-edge bg-glow p-6">
+        <div className="rounded-[1.5rem] border-2 border-accent-edge bg-glow p-4 sm:p-6">
           <Essentials data={data} view={view} />
         </div>
       )
@@ -227,7 +246,7 @@ function SectionBody({ id, data, view, platform }) {
       return <TryIt demo={data.demo} />
     case 'hears':
       return (
-        <div className="card p-6">
+        <div className="card p-4 sm:p-6">
           <HearsBubble data={data} />
         </div>
       )
@@ -261,7 +280,7 @@ function SectionBody({ id, data, view, platform }) {
           {data.responsibility
             .filter((r) => inView(r.audience, view))
             .map((r) => (
-              <div key={r.id} id={anchors.responsibility(r.id)} tabIndex={-1} className="card p-6">
+              <div key={r.id} id={anchors.responsibility(r.id)} tabIndex={-1} className="card p-4 sm:p-6">
                 <h3 className="text-lg font-extrabold">{loc(r.aspect)}</h3>
                 <dl className="mt-3 space-y-3 text-sm">
                   <div>
@@ -293,7 +312,7 @@ function SectionBody({ id, data, view, platform }) {
       return (
         <ul className="grid gap-3">
           {visibleMistakes(data, view, platform).map((m) => (
-            <li key={m.id} id={anchors.mistake(m.id)} tabIndex={-1} className="card flex gap-4 p-5">
+            <li key={m.id} id={anchors.mistake(m.id)} tabIndex={-1} className="card flex gap-3 p-4 sm:gap-4 sm:p-5">
               <span
                 aria-hidden="true"
                 className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-danger bg-danger-soft text-sm font-extrabold text-danger"
@@ -313,7 +332,7 @@ function SectionBody({ id, data, view, platform }) {
       )
     case 'testing':
       return (
-        <div className="card p-6">
+        <div className="card p-4 sm:p-6">
           <h3 className="text-lg font-extrabold">{t('testing.with', { sr: t(`sr.${sr}`) })}</h3>
           <ol className="mt-4 space-y-3">
             {data.testing[sr]
@@ -326,7 +345,7 @@ function SectionBody({ id, data, view, platform }) {
                   >
                     {i + 1}
                   </span>
-                  <span className="pt-0.5">
+                  <span className="min-w-0 pt-0.5 [overflow-wrap:anywhere]">
                     <Value value={step.text} />
                   </span>
                 </li>
@@ -381,10 +400,13 @@ function ReviewList({ data }) {
               <Link
                 to={{ hash: `#${it.anchor}` }}
                 onClick={() => it.platform && setPlatform(it.platform)}
-                className="inline-flex min-h-11 items-center font-semibold underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+                className="inline-flex min-h-11 max-w-full items-center font-semibold underline decoration-line-strong underline-offset-4 hover:decoration-ink"
               >
-                {label(it)}
-                {it.platform && !it.label.section && <span className="ml-1 font-normal text-muted">({t(`platform.${it.platform}`)})</span>}
+                {/* One flex item, so the label and the platform wrap together like normal text. */}
+                <span className="min-w-0">
+                  {label(it)}
+                  {it.platform && !it.label.section && <span className="ml-1 font-normal text-muted">({t(`platform.${it.platform}`)})</span>}
+                </span>
               </Link>
             </li>
           ))}
@@ -414,7 +436,7 @@ function Fields({ block, fields, anchor, view }) {
   const { t } = useI18n()
   const shown = fields.filter((f) => inView(block.audience?.[f], view))
   return (
-    <div className="card p-6">
+    <div className="card p-4 sm:p-6">
       <dl>
         {shown.map((f) => (
           <FieldRow
@@ -442,7 +464,7 @@ function Criterion({ c, platform, view }) {
   const design = view === 'design'
   const rows = (c.thresholds ?? []).filter((r) => (r.platform === 'all' || r.platform === platform) && inView(r.audience, view))
   return (
-    <div className="card p-6">
+    <div className="card min-w-0 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h3 id={anchors.wcag(c.sc)} tabIndex={-1} className="text-xl font-extrabold">
           <span className="mr-2 text-muted">{c.sc}</span>
@@ -464,32 +486,44 @@ function Criterion({ c, platform, view }) {
       <Flags node={c} />
 
       {rows.length > 0 && (
-        <div role="region" aria-labelledby={tableId} tabIndex={0} className="mt-5 overflow-x-auto rounded-2xl border border-line">
-          <table className="w-full min-w-[38rem] border-collapse text-left text-sm">
-            <caption id={tableId} className="px-4 pt-3 text-left font-bold">
+        /*
+         * Below 640 px the table reflows into stacked rows (WCAG 1.4.10). Changing the display of table
+         * elements drops their table semantics in some browsers (WebKit), so the native roles are restated:
+         * a justified exception to the "no redundant roles" rule (CLAUDE.md §10).
+         */
+        <div className="relative mt-5 rounded-2xl border border-line">
+          <table role="table" aria-labelledby={tableId} className="block w-full border-collapse text-left text-sm sm:table">
+            <caption id={tableId} className="block px-3 pt-3 text-left font-bold sm:table-caption sm:px-4">
               {t('wcag.thresholds', { sc: c.sc, platform: t(`platform.${platform}`) })}
             </caption>
-            <thead>
-              <tr className="border-b border-line-strong">
-                <th scope="col" className="eyebrow p-3">
+            <thead role="rowgroup" className="sr-only left-0 top-0 block sm:not-sr-only sm:table-header-group">
+              <tr role="row" className="border-b border-line-strong">
+                <th role="columnheader" scope="col" className="eyebrow p-3">
                   {t('wcag.col.kind')}
                 </th>
-                <th scope="col" className="eyebrow p-3">
+                <th role="columnheader" scope="col" className="eyebrow p-3">
                   {t('wcag.col.value')}
                 </th>
-                <th scope="col" className="eyebrow p-3">
+                <th role="columnheader" scope="col" className="eyebrow p-3">
                   {t('wcag.col.compared')}
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup" className="block sm:table-row-group">
               {rows.map((r, i) => (
-                <tr key={i} className={`border-b border-line align-top last:border-b-0 ${r.kind === 'wcag-requirement' ? 'bg-glow/50' : ''}`}>
-                  <th scope="row" className="p-3 font-normal">
+                <tr
+                  role="row"
+                  key={i}
+                  className={`block border-b border-line px-3 py-2 align-top last:border-b-0 sm:table-row sm:p-0 ${r.kind === 'wcag-requirement' ? 'bg-glow/50' : ''}`}
+                >
+                  <th role="rowheader" scope="row" className="block py-1 font-normal sm:table-cell sm:p-3">
                     <Badge kind={r.kind}>{t(`badge.kind.${r.kind}`)}</Badge>
                     <span className="mt-1 block text-xs text-muted">{t(`platform.${r.platform}`)}</span>
                   </th>
-                  <td className="p-3">
+                  <td role="cell" className="block py-1 [overflow-wrap:anywhere] sm:table-cell sm:p-3">
+                    <span aria-hidden="true" className="eyebrow mb-1 block sm:hidden">
+                      {t('wcag.col.value')}
+                    </span>
                     <DesignText
                       design={design}
                       summary={r.designSummary}
@@ -507,7 +541,12 @@ function Criterion({ c, platform, view }) {
                     />
                     <Flags node={r} />
                   </td>
-                  <td className="p-3">
+                  <td role="cell" className="block py-1 sm:table-cell sm:p-3">
+                    {r.comparedToWcag && (
+                      <span aria-hidden="true" className="eyebrow mb-1 block sm:hidden">
+                        {t('wcag.col.compared')}
+                      </span>
+                    )}
                     {r.comparedToWcag && <Badge kind={r.comparedToWcag}>{t(`badge.compared.${r.comparedToWcag}`)}</Badge>}
                   </td>
                 </tr>
