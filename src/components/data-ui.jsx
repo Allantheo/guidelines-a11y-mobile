@@ -1,0 +1,326 @@
+import { createContext, useContext, useId } from 'react'
+import { Link } from 'react-router'
+import { useI18n } from '../i18n/I18nProvider.jsx'
+import { usePlatform } from '../lib/platform.jsx'
+import {
+  componentName,
+  forPlatform,
+  getComponent,
+  isNotApplicable,
+  isNotCovered,
+  practitionerOnly,
+  quoteLang,
+} from '../lib/components.js'
+import { UiIcon } from './Icons.jsx'
+
+/** Conflicts of the component being displayed, so items can show their explanation. */
+export const ConflictsContext = createContext([])
+
+/*
+ * Badges: own text AND own glyph, never colour alone (CLAUDE.md §5–6).
+ * Text is ink / danger / ok on white or light tints: all >= 5.6:1.
+ */
+const BADGE = {
+  W3C: ['◆', 'border-line-strong bg-white text-ink'],
+  Platform: ['■', 'border-line-strong bg-white text-ink'],
+  Practitioner: ['▲', 'border-accent-edge bg-accent-soft text-ink'],
+  Observed: ['●', 'border-ok bg-ok-soft text-ink'],
+  Interpreted: ['≈', 'border-dashed border-ink bg-white text-ink'],
+  conflict: ['⚠', 'border-danger bg-danger-soft text-danger'],
+  needsReview: ['?', 'border-accent-edge bg-white text-ink'],
+  notCovered: ['∅', 'border-dashed border-line-strong bg-cream text-ink'],
+  notApplicable: ['–', 'border-line-strong bg-white text-ink'],
+  practitionerOnly: ['▲', 'border-accent-edge bg-accent-soft text-ink'],
+  'wcag-requirement': ['◆', 'border-ink bg-white text-ink'],
+  'platform-recommendation': ['■', 'border-line-strong bg-white text-ink'],
+  'practitioner-threshold': ['▲', 'border-accent-edge bg-accent-soft text-ink'],
+  below: ['↓', 'border-danger bg-danger-soft text-danger'],
+  meets: ['=', 'border-ok bg-ok-soft text-ok'],
+  exceeds: ['↑', 'border-ok bg-ok-soft text-ok'],
+  level: ['', 'border-ink bg-white text-ink'],
+}
+
+export function Badge({ kind, children, srPrefix }) {
+  const [glyph, cls] = BADGE[kind] ?? BADGE.level
+  return (
+    <span
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-bold ${cls}`}
+    >
+      {glyph && <span aria-hidden="true">{glyph}</span>}
+      {srPrefix && <span className="sr-only">{srPrefix} </span>}
+      {children}
+    </span>
+  )
+}
+
+export function AuthorityBadge({ authority }) {
+  const { t } = useI18n()
+  return (
+    <Badge kind={authority} srPrefix={t('badge.authorityPrefix')}>
+      {t(`badge.${authority}`)}
+    </Badge>
+  )
+}
+
+/** needsReview, practitioner-only and conflict flags for one item. */
+export function Flags({ node, refs, conflictIds }) {
+  const { t } = useI18n()
+  const r = refs ?? node?.refs
+  const ids = conflictIds ?? node?.conflictIds ?? []
+  const items = []
+  if (node?.needsReview) items.push(<Badge key="r" kind="needsReview">{t('badge.needsReview')}</Badge>)
+  if (practitionerOnly(r)) items.push(<Badge key="p" kind="practitionerOnly">{t('badge.practitionerOnly')}</Badge>)
+  if (!items.length && !ids.length) return null
+  return (
+    <span className="mt-2 flex flex-wrap items-start gap-1.5">
+      {items}
+      {ids.map((id) => (
+        <ConflictPanel key={id} id={id} />
+      ))}
+    </span>
+  )
+}
+
+/** Small ⚠ badge; the explanation sits in a collapsed panel. */
+export function ConflictPanel({ id }) {
+  const { t, loc } = useI18n()
+  const conflict = useContext(ConflictsContext).find((c) => c.id === id)
+  if (!conflict) return null
+  return (
+    <details className="group w-full">
+      <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-full border border-danger bg-danger-soft px-2 py-0.5 text-xs font-bold text-danger">
+        <span aria-hidden="true">⚠</span>
+        {t('badge.conflictExplain')}
+        <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
+      </summary>
+      <div className="mt-2 rounded-2xl border border-danger/40 bg-white p-4 text-sm">
+        <p className="font-bold">{loc(conflict.fieldLabel)}</p>
+        <ol className="mt-2 space-y-3">
+          {conflict.claims.map((cl, i) => (
+            <li key={i}>
+              <p>
+                <span className="font-semibold">{t('conflict.claim', { n: i + 1 })}</span> — {loc(cl.text)}
+              </p>
+              <Refs refs={cl.refs} />
+            </li>
+          ))}
+        </ol>
+        {conflict.note && (
+          <p className="mt-3 text-muted">
+            <span className="font-semibold text-ink">{t('label.note')}</span> {loc(conflict.note)}
+          </p>
+        )}
+      </div>
+    </details>
+  )
+}
+
+/** One data value: localized text, platform split, code, NOT COVERED or NOT_APPLICABLE. */
+export function Value({ value, code = false }) {
+  const { t, loc } = useI18n()
+  const { platform } = usePlatform()
+  const v = forPlatform(value, platform)
+  if (v === undefined || v === null) return null
+  if (isNotCovered(v)) return <Badge kind="notCovered">{t('badge.notCovered')}</Badge>
+  if (isNotApplicable(v)) return <NotApplicable value={v} />
+  if (typeof v === 'object') {
+    const l = loc(v)
+    return isRegional(l) ? <RegionalText value={l} /> : <>{l}</>
+  }
+  if (code)
+    return (
+      <code className="break-words rounded-md bg-cream px-1.5 py-0.5 font-mono text-[0.85em] text-ink">{v}</code>
+    )
+  return <span>{v}</span>
+}
+
+function NotApplicable({ value }) {
+  const { t, loc } = useI18n()
+  return (
+    <span className="block">
+      <Badge kind="notApplicable">{t('badge.notApplicable')}</Badge>{' '}
+      <span>{loc(value.justification)}</span> <span className="text-muted">{t('na.decidedBy')}</span>
+      {value.seeAlso?.length > 0 && (
+        <span className="mt-1 block text-muted">
+          {t('na.seeAlso')}{' '}
+          {value.seeAlso.map((id, i) => (
+            <span key={id}>
+              {i > 0 && ', '}
+              {getComponent(id) ? (
+                <Link to={`/components/${id}`} className="font-semibold text-ink underline">
+                  {loc(componentName(id))}
+                </Link>
+              ) : (
+                <>
+                  {loc(componentName(id)) ?? id} {t('na.comingSoon')}
+                </>
+              )}
+            </span>
+          ))}
+        </span>
+      )}
+    </span>
+  )
+}
+
+/** Discreet, collapsed list of sources. Quotes keep their own language. */
+export function Refs({ refs: all }) {
+  const { tn, t } = useI18n()
+  const { platform } = usePlatform()
+  // A ref tagged with a platform is hidden on the other platform.
+  const refs = all?.filter((r) => !r.platform || r.platform === platform)
+  if (!refs?.length) return null
+  return (
+    <details className="group mt-2">
+      <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink">
+        <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
+        {tn('refs.summary', refs.length)}
+      </summary>
+      <ul className="mt-2 space-y-3 rounded-2xl bg-cream p-3 text-sm">
+        {refs.map((r, i) => (
+          <li key={i}>
+            <div className="flex flex-wrap items-center gap-2">
+              <AuthorityBadge authority={r.authority} />
+              <code className="break-all font-mono text-xs text-muted">{r.file}</code>
+              {r.locale && (
+                <span className="rounded-full border border-line-strong bg-white px-2 py-0.5 text-xs font-bold text-ink">
+                  {t(`region.${r.locale}`)}
+                </span>
+              )}
+            </div>
+            <p className="mt-1 text-xs text-muted">
+              {t('label.section')} <span lang={quoteLang(r.file)}>{r.section}</span>
+              {r.page ? ` · ${t('label.page', { page: r.page })}` : ''}
+            </p>
+            <blockquote lang={quoteLang(r.file)} className="mt-1 border-l-2 border-accent-edge pl-3">
+              {r.quote}
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
+/** Segmented control: a native radio group (CLAUDE.md §10). */
+export function Segmented({ legend, options, value, onChange, className = '', cols }) {
+  const name = useId()
+  return (
+    <fieldset className={className}>
+      <legend className="eyebrow mb-2">{legend}</legend>
+      <div
+        className={`grid gap-1 rounded-[1.4rem] border border-line-strong bg-cream p-1 ${cols ?? (options.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4')}`}
+      >
+        {options.map((o) => (
+          <label
+            key={o.value}
+            htmlFor={`${name}-${o.value}`}
+            className="relative flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border-2 border-transparent px-3 text-sm font-semibold text-muted has-checked:border-accent-edge has-checked:bg-white has-checked:font-extrabold has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+          >
+            {/* No value attribute: the raw key ("dev", "ios"…) must never surface as the name; the name is the visible label. */}
+            <input
+              id={`${name}-${o.value}`}
+              type="radio"
+              name={name}
+              checked={value === o.value}
+              onChange={() => onChange(o.value)}
+              className="peer sr-only"
+            />
+            <UiIcon name="check" className="hidden size-4 shrink-0 peer-checked:block" strokeWidth={3} />
+            {o.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+/** iOS / Android switch. */
+export function PlatformSwitch({ className = '' }) {
+  const { t } = useI18n()
+  const { platform, setPlatform } = usePlatform()
+  return (
+    <Segmented
+      className={className}
+      legend={t('platform.legend')}
+      value={platform}
+      onChange={setPlatform}
+      options={['ios', 'android'].map((p) => ({ value: p, label: t(`platform.${p}`) }))}
+    />
+  )
+}
+
+/**
+ * Design view text: the plain-language summary first, the full sourced text in a "Details" disclosure.
+ * Elsewhere: the full text only. `full` is what the other views show (value + flags + sources).
+ */
+export function DesignText({ summary, design, full, className = '' }) {
+  const { t } = useI18n()
+  if (!design || !summary) return <div className={className}>{full}</div>
+  return (
+    <div className={className}>
+      <p className="text-ink">
+        <Value value={summary.text} />
+      </p>
+      <details className="group mt-2">
+        <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink">
+          <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
+          {t('details')}
+        </summary>
+        <div className="mt-2 rounded-2xl border border-line bg-white p-3 text-sm">{full}</div>
+      </details>
+    </div>
+  )
+}
+
+/** A labelled row: icon, label, value, flags and its own sources. */
+export function FieldRow({ icon, label, value, refs, conflictIds, node, code, id, summary, design, children }) {
+  return (
+    <div id={id} tabIndex={id ? -1 : undefined} className="border-t border-line py-4 first:border-t-0 first:pt-0">
+      <dt className="flex items-center gap-3 text-sm font-bold">
+        {icon && (
+          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-cream text-ink">
+            <UiIcon name={icon} />
+          </span>
+        )}
+        {label}
+      </dt>
+      <dd className={`mt-1 min-w-0 text-ink ${icon ? 'pl-12' : ''}`}>
+        <DesignText
+          design={design}
+          summary={summary}
+          full={
+            children ?? (
+              <>
+                <Value value={value} code={code} />
+                <Refs refs={refs} />
+              </>
+            )
+          }
+        />
+        <Flags node={node} refs={refs ?? []} conflictIds={conflictIds ?? []} />
+      </dd>
+    </div>
+  )
+}
+
+/* Regional variants (CLAUDE.md §4 bilingual): in spoken output, "fr" may hold { "fr-CA", "fr-FR" } when they differ. */
+export const REGIONS = ['fr-CA', 'fr-FR']
+export const isRegional = (v) => !!v && typeof v === 'object' && REGIONS.every((r) => typeof v[r] === 'string')
+/** Picks one region from a value that may or may not be split. */
+export const pickRegion = (v, region) => (isRegional(v) ? v[region] : v)
+
+/** Both French variants, each labelled, each with its own lang attribute. */
+export function RegionalText({ value }) {
+  const { t } = useI18n()
+  return (
+    <span className="mt-1 block space-y-1">
+      {REGIONS.map((r) => (
+        <span key={r} className="block">
+          <span className="font-bold">{t('region.prefix', { region: t(`region.${r}`) })} </span>
+          <span lang={r}>{value[r]}</span>
+        </span>
+      ))}
+    </span>
+  )
+}

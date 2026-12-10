@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Guidelines d'accessibilité mobile pour iOS, Android et WCAG 2.2 : fiches pratiques pour designers et développeurs." />
-    <title>Guidelines a11y mobile</title>
+    <meta name="description" content="Mobile accessibility, component by component: WCAG 2.2, VoiceOver and TalkBack, with sources. / L'accessibilité mobile, composant par composant." />
+    <title>Mobile a11y guide</title>
+    <script>
+      try {
+        var l = localStorage.getItem('lang') || (navigator.language || '').slice(0, 2)
+        document.documentElement.lang = l === 'fr' ? 'fr' : 'en'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

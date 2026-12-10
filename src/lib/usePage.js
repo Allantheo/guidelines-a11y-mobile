@@ -1,27 +1,35 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
-
-const SITE = 'Guidelines a11y mobile'
+import { useI18n } from '../i18n/I18nProvider.jsx'
 
 /**
- * Met à jour document.title et, après une navigation côté client,
- * déplace le focus sur le <h1> (tabIndex=-1) pour que les lecteurs d'écran
- * annoncent la nouvelle page. Au premier chargement (location.key === 'default'),
- * le focus n'est pas déplacé.
+ * Sets document.title ("<Page title> — <site name>") and moves focus to the <h1>
+ * (tabIndex=-1) after a client-side navigation or a language switch, so screen readers
+ * announce the new page. No focus move on first load (location.key === 'default').
  */
 export function usePage(title) {
   const headingRef = useRef(null)
   const location = useLocation()
+  const { t, lang } = useI18n()
+  const firstLang = useRef(lang)
 
   useEffect(() => {
-    document.title = title ? `${title} — ${SITE}` : SITE
-  }, [title])
+    const site = t('site.name')
+    document.title = title ? `${title} — ${site}` : site
+  }, [title, t])
 
   useEffect(() => {
     if (location.key !== 'default' && !location.hash) {
       headingRef.current?.focus()
     }
   }, [location.key, location.hash])
+
+  useEffect(() => {
+    if (lang !== firstLang.current) {
+      firstLang.current = lang
+      headingRef.current?.focus()
+    }
+  }, [lang])
 
   return headingRef
 }

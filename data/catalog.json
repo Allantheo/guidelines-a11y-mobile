@@ -1,0 +1,139 @@
+{
+  "_comment": "Catalog structure (not accessibility content): category taxonomy and the priority list from CLAUDE.md §3. A component with a file in data/components/ is published; the others are shown as 'coming soon' with their name only.",
+  "categories": [
+    {
+      "id": "actions",
+      "label": {
+        "en": "Actions",
+        "fr": "Actions"
+      }
+    },
+    {
+      "id": "forms",
+      "label": {
+        "en": "Forms",
+        "fr": "Formulaires"
+      }
+    },
+    {
+      "id": "navigation",
+      "label": {
+        "en": "Navigation",
+        "fr": "Navigation"
+      }
+    },
+    {
+      "id": "selection",
+      "label": {
+        "en": "Selection",
+        "fr": "Sélection"
+      }
+    },
+    {
+      "id": "feedback",
+      "label": {
+        "en": "Feedback",
+        "fr": "Feedback"
+      }
+    },
+    {
+      "id": "content",
+      "label": {
+        "en": "Content",
+        "fr": "Contenu"
+      }
+    }
+  ],
+  "components": [
+    {
+      "id": "button",
+      "name": {
+        "en": "Button",
+        "fr": "Bouton"
+      },
+      "category": "actions",
+      "icon": "button"
+    },
+    {
+      "id": "text-field",
+      "name": {
+        "en": "Text field",
+        "fr": "Champ de saisie"
+      },
+      "category": "forms",
+      "icon": "text-field"
+    },
+    {
+      "id": "toggle",
+      "name": {
+        "en": "Toggle",
+        "fr": "Interrupteur"
+      },
+      "category": "selection",
+      "icon": "toggle"
+    },
+    {
+      "id": "tab-bar",
+      "name": {
+        "en": "Tab bar",
+        "fr": "Barre d’onglets"
+      },
+      "category": "navigation",
+      "icon": "tab-bar"
+    },
+    {
+      "id": "modal",
+      "name": {
+        "en": "Modal",
+        "fr": "Fenêtre modale"
+      },
+      "category": "feedback",
+      "icon": "modal"
+    },
+    {
+      "id": "list",
+      "name": {
+        "en": "List",
+        "fr": "Liste"
+      },
+      "category": "content",
+      "icon": "list"
+    },
+    {
+      "id": "image",
+      "name": {
+        "en": "Image",
+        "fr": "Image"
+      },
+      "category": "content",
+      "icon": "image"
+    },
+    {
+      "id": "header",
+      "name": {
+        "en": "Heading",
+        "fr": "En-tête"
+      },
+      "category": "content",
+      "icon": "header"
+    },
+    {
+      "id": "progress-indicator",
+      "name": {
+        "en": "Progress indicator",
+        "fr": "Indicateur de progression"
+      },
+      "category": "feedback",
+      "icon": "progress-indicator"
+    },
+    {
+      "id": "toast",
+      "name": {
+        "en": "Toast",
+        "fr": "Toast"
+      },
+      "category": "feedback",
+      "icon": "toast"
+    }
+  ]
+}

@@ -1,3 +1,8 @@
 node_modules
 dist
 .DS_Store
+
+# Third-party source copies (not redistributed): every folder under sources/
+# except observed/. SOURCES.md, INDEX.md, FETCH_LOG.md and MANUAL_TODO.md stay tracked.
+sources/*/
+!sources/observed/
