@@ -1,0 +1,219 @@
+{
+  "sc": "2.5.8",
+  "slug": "target-size-minimum",
+  "principle": "2",
+  "level": "AA",
+  "title": {
+    "en": "Target Size (Minimum)",
+    "fr": "Taille de la cible (minimum)"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.5.8 Target Size (Minimum)",
+      "page": "",
+      "quote": "Success Criterion 2.5.8 Target Size (Minimum)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.5.8 Target Size (Minimum)",
+      "page": "",
+      "quote": "(Level AA)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 2.5.8 Taille de la cible (minimum)",
+      "page": "",
+      "quote": "Critère de succès 2.5.8 Taille de la cible (minimum)",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#target-size-minimum",
+  "intent": {
+    "text": {
+      "en": "Targets can be activated easily without accidentally activating an adjacent target. Targets are at least 24 by 24 CSS pixels; an undersized target can still pass if a 24 CSS pixel circle centered on it does not intersect another target or another such circle. Five exceptions apply: spacing, equivalent, inline, user agent control and essential. It helps people with hand tremors, spasticity or quadriplegia, and makes touchscreen interfaces easier to use. For important controls, aim for the stricter 2.5.5 (44 by 44).",
+      "fr": "Les cibles peuvent être activées facilement sans activer par accident une cible voisine. Les cibles mesurent au moins 24 × 24 pixels CSS ; une cible plus petite peut quand même satisfaire le critère si un cercle de 24 pixels CSS centré sur elle ne croise aucune autre cible ni aucun autre cercle de ce type. Cinq exceptions s’appliquent : espacement, équivalent, en ligne, contrôle par l’agent utilisateur et essentiel. Cela aide les personnes qui ont des tremblements des mains, une spasticité ou une quadriplégie, et rend les interfaces tactiles plus faciles à utiliser. Pour les contrôles importants, visez le critère plus strict 2.5.5 (44 × 44)."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "help ensure targets can be easily activated without accidentally activating an adjacent target",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Intent > Exceptions",
+        "page": "",
+        "quote": "The requirement is for targets to be at least 24 by 24 CSS pixels in size.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Intent > Exceptions",
+        "page": "",
+        "quote": "There are five exceptions:",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Intent > Exceptions",
+        "page": "",
+        "quote": "if a 24 CSS pixel diameter circle is centered on the bounding box of each",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Intent > Exceptions",
+        "page": "",
+        "quote": "the circles do not intersect another target or the circle for another undersized target",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Disabilities addressed by this requirement include hand tremors, spasticity, and quadriplegia.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Meeting this requirement also ensures that touchscreen interfaces are easier to use.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "For important links/controls, consider aiming for the stricter 2.5.5 Target Size (Enhanced).",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People who use a mobile device where the touchscreen is the main mode of interaction.",
+        "fr": "Les personnes qui utilisent un appareil mobile dont l’écran tactile est le principal mode d’interaction."
+      },
+      {
+        "en": "People with mobility impairments such as hand tremors, using mouse, stylus or touch.",
+        "fr": "Les personnes ayant un handicap moteur comme des tremblements des mains, qu’elles utilisent une souris, un stylet ou le tactile."
+      },
+      {
+        "en": "People using a device where they are exposed to shaking, such as on public transportation.",
+        "fr": "Les personnes qui utilisent un appareil dans un environnement agité, comme les transports en commun."
+      },
+      {
+        "en": "Mouse users who have difficulty with fine motor movements.",
+        "fr": "Les utilisateurs de souris pour qui les mouvements fins sont difficiles."
+      },
+      {
+        "en": "People who use a device with one hand.",
+        "fr": "Les personnes qui utilisent un appareil d’une seule main."
+      },
+      {
+        "en": "People with large fingers, or who use only part of a finger or a knuckle.",
+        "fr": "Les personnes aux doigts larges, ou qui n’utilisent qu’une partie du doigt ou une articulation."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People who use a mobile device where the touchscreen is the primary mode of interaction;",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People using mouse, stylus or touch input who have mobility impairments such as hand tremors;",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People using a device in environments where they are exposed to shaking such as public transportation;",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Mouse users who have difficulty with fine motor movements;",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People who access a device using one hand;",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-minimum.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People with large fingers, or who are operating the device with only a part of their finger or knuckle.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: the criterion applies directly as written, replacing “user agent” with “user agent or other platform software”. Apps do not use CSS pixels: WCAG2ICT says to use the platform’s density-independent unit, points (pt) on iOS and density-independent pixels (dp) on Android, so the minimum is 24 by 24 pt or dp.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : le critère s’applique tel qu’il est rédigé, en remplaçant « agent utilisateur » par « agent utilisateur ou autre logiciel de plateforme ». Les applications n’utilisent pas de pixels CSS : WCAG2ICT indique d’utiliser l’unité indépendante de la densité de la plateforme, le point (pt) sur iOS et le pixel indépendant de la densité (dp) sur Android ; le minimum est donc de 24 × 24 pt ou dp."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 2.5.8 Target Size (Minimum) (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.5.8 Target Size (Minimum) to Non-Web Documents and Software:",
+        "page": "",
+        "quote": "replacing \"user agent\" with \"user agent or other platform software\"",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying “CSS pixel” to Non-Web Documents and Software",
+        "page": "",
+        "quote": "use platform-defined density-independent pixel measurements which approximate the CSS reference pixel",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying “CSS pixel” to Non-Web Documents and Software",
+        "page": "",
+        "quote": "points (pt) for iOS and macOS, density-independent pixels (dp) for Android",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

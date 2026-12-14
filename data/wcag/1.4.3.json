@@ -1,0 +1,143 @@
+{
+  "sc": "1.4.3",
+  "slug": "contrast-minimum",
+  "principle": "1",
+  "level": "AA",
+  "title": {
+    "en": "Contrast (Minimum)",
+    "fr": "Contraste (minimum)"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 1.4.3 Contrast (Minimum)",
+      "page": "",
+      "quote": "Success Criterion 1.4.3 Contrast (Minimum)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 1.4.3 Contrast (Minimum)",
+      "page": "",
+      "quote": "(Level AA)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 1.4.3 Contraste (minimum)",
+      "page": "",
+      "quote": "Critère de succès 1.4.3 Contraste (minimum)",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+  "intent": {
+    "text": {
+      "en": "Text has a contrast ratio of at least 4.5:1 with its background (3:1 for large-scale text), so that people with moderately low vision or impaired contrast perception can read it without contrast-enhancing assistive technology. Larger text with wider strokes is easier to read at lower contrast, hence the lower ratio. The ratios are thresholds and are not rounded: 4.499:1 does not meet 4.5:1. Components that are not available for user interaction, such as a disabled control, have no contrast requirement.",
+      "fr": "Le texte a un rapport de contraste d’au moins 4,5:1 avec son arrière-plan (3:1 pour le texte en gros caractères), pour que les personnes ayant une basse vision modérée ou une perception réduite des contrastes puissent le lire sans technologie d’assistance qui renforce le contraste. Un texte plus grand, aux traits plus épais, se lit plus facilement avec moins de contraste, d’où un rapport plus bas. Les rapports sont des seuils et ne s’arrondissent pas : 4,499:1 ne satisfait pas 4,5:1. Les composants qui ne sont pas disponibles pour l’interaction, comme un contrôle désactivé, n’ont pas d’exigence de contraste."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 1.4.3 Contrast (Minimum)",
+        "page": "",
+        "quote": "has a contrast ratio of at least 4.5:1, except for the following:",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 1.4.3 Contrast (Minimum)",
+        "page": "",
+        "quote": "Large-scale text and images of large-scale text have a contrast ratio of at least 3:1;",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/contrast-minimum.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "provide enough contrast between text and its background, so that it can be read by people with moderately low vision or impaired contrast perception",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/contrast-minimum.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Text that is larger and has wider character strokes is easier to read at lower contrast.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/contrast-minimum.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "the computed values should not be rounded (e.g., 4.499:1 would not meet the 4.5:1 threshold)",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/contrast-minimum.md",
+        "section": "Intent > Inactive User Interface Components",
+        "page": "",
+        "quote": "User Interface Components that are not available for user interaction (e.g., a disabled control in HTML) are not required to meet contrast requirements.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People with low vision, who often have difficulty reading text that does not contrast with its background, especially when a color vision deficiency lowers the contrast further.",
+        "fr": "Les personnes ayant une basse vision, qui ont souvent du mal à lire un texte peu contrasté avec son arrière-plan, surtout quand un trouble de la vision des couleurs réduit encore le contraste."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/contrast-minimum.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People with low vision often have difficulty reading text that does not contrast with its background.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/contrast-minimum.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "This can be exacerbated if the person has a color vision deficiency that lowers the contrast even further.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: the criterion applies directly as written.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : le critère s’applique tel qu’il est rédigé."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 1.4.3 Contrast (Minimum) (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 1.4.3 Contrast Minimum to Non-Web Documents and Software",
+        "page": "",
+        "quote": "This applies directly as written, and as described in Intent from Understanding Success Criterion 1.4.3.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

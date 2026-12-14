@@ -1,0 +1,164 @@
+{
+  "sc": "4.1.2",
+  "slug": "name-role-value",
+  "principle": "4",
+  "level": "A",
+  "title": {
+    "en": "Name, Role, Value",
+    "fr": "Nom, rôle et valeur"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 4.1.2 Name, Role, Value",
+      "page": "",
+      "quote": "Success Criterion 4.1.2 Name, Role, Value",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 4.1.2 Name, Role, Value",
+      "page": "",
+      "quote": "(Level A)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 4.1.2 Nom, rôle et valeur",
+      "page": "",
+      "quote": "Critère de succès 4.1.2 Nom, rôle et valeur",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#name-role-value",
+  "intent": {
+    "text": {
+      "en": "Assistive technologies can gather information about user interface controls, activate or set them, and keep up to date on their status. Standard controls used according to specification meet this; custom controls, or elements given a different role or function than usual, need additional work. A particularly important state is whether a control has focus; others include selected, expanded or collapsed. Every component has a programmatically determinable name, which may be visible or not.",
+      "fr": "Les technologies d’assistance peuvent obtenir des informations sur les contrôles de l’interface, les activer ou les régler, et suivre l’évolution de leur état. Les contrôles standard utilisés conformément à leur spécification le permettent ; les contrôles personnalisés, ou les éléments à qui l’on donne un rôle ou une fonction inhabituels, demandent un travail supplémentaire. Un état particulièrement important est le fait qu’un contrôle ait le focus ; d’autres sont sélectionné, développé ou réduit. Chaque composant a un nom déterminable par programmation, qui peut être visible ou non."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/name-role-value.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "ensure that Assistive Technologies (AT) can gather appropriate information about, activate (or set) and keep up to date on the status of user interface controls",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/name-role-value.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "If the user interface elements are used according to specification the conditions of this provision will be met.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/name-role-value.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "If custom controls are created, however, or interface elements are programmed (in code or script) to have a different role and/or function than usual",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/name-role-value.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "A particularly important state of a user interface control is whether or not it has focus.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/name-role-value.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "whether or not a checkbox or radio button has been selected, or whether a collapsible tree view or accordion is expanded or collapsed",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/name-role-value.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "requires a programmatically determinable name for all user interface components. Names may be visible or invisible.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People who use assistive technology such as screen readers, screen magnifiers or speech recognition software, which can work with every component that exposes its role, state and value.",
+        "fr": "Les personnes qui utilisent une technologie d’assistance comme un lecteur d’écran, une loupe d’écran ou un logiciel de reconnaissance vocale, qui fonctionne avec chaque composant exposant son rôle, son état et sa valeur."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/name-role-value.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Providing role, state, and value information on all user interface components",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/name-role-value.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "enables compatibility with assistive technology, such as screen readers, screen magnifiers, and speech recognition software",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: the criterion applies directly as written. It is primarily for developers who create or use custom components: standard user interface components on most accessibility-supported platforms already meet it when used according to specification. Best practice is to use the platform’s accessibility services, which often go further, for example with a list of the available actions for a component.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : le critère s’applique tel qu’il est rédigé. Il s’adresse surtout aux développeurs qui créent ou utilisent des composants personnalisés : les composants standard de la plupart des plateformes prenant en charge l’accessibilité le satisfont déjà quand ils sont utilisés conformément à leur spécification. La bonne pratique est d’utiliser les services d’accessibilité de la plateforme, qui vont souvent plus loin, par exemple avec la liste des actions disponibles pour un composant."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 4.1.2 Name, Role, Value (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 4.1.2 Name, Role, Value to Non-Web Documents and Software",
+        "page": "",
+        "quote": "This success criterion is primarily for software developers who develop or use custom user interface components.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 4.1.2 Name, Role, Value to Non-Web Documents and Software",
+        "page": "",
+        "quote": "Standard user interface components on most accessibility-supported platforms already satisfy this success criterion when used according to specification.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 4.1.2 Name, Role, Value to Non-Web Documents and Software",
+        "page": "",
+        "quote": "it is usually best practice for software user interfaces to use the accessibility services of platform software",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 4.1.2 Name, Role, Value to Non-Web Documents and Software",
+        "page": "",
+        "quote": "a list of the available actions for a given user interface component",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

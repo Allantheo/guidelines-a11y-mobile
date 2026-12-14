@@ -1,0 +1,143 @@
+{
+  "sc": "1.4.11",
+  "slug": "non-text-contrast",
+  "principle": "1",
+  "level": "AA",
+  "title": {
+    "en": "Non-text Contrast",
+    "fr": "Contraste du contenu non textuel"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 1.4.11 Non-text Contrast",
+      "page": "",
+      "quote": "Success Criterion 1.4.11 Non-text Contrast",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 1.4.11 Non-text Contrast",
+      "page": "",
+      "quote": "(Level AA)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 1.4.11 Contraste du contenu non textuel",
+      "page": "",
+      "quote": "Critère de succès 1.4.11 Contraste du contenu non textuel",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#non-text-contrast",
+  "intent": {
+    "text": {
+      "en": "Controls and meaningful graphics are distinguishable by people with moderately low vision. The visual information needed to identify a control, and its states such as selected or focused, has a contrast ratio of at least 3:1 with the adjacent colors. A visible boundary of the hit area is not required when the control has visible content, such as text or an icon. Inactive components are exempt.",
+      "fr": "Les contrôles et les graphiques porteurs de sens sont discernables par les personnes ayant une basse vision modérée. L’information visuelle nécessaire pour identifier un contrôle, et ses états comme sélectionné ou ayant le focus, a un rapport de contraste d’au moins 3:1 avec les couleurs adjacentes. Une limite visible de la zone d’interaction n’est pas exigée quand le contrôle a un contenu visible, comme un texte ou une icône. Les composants inactifs sont exemptés."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/non-text-contrast.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "ensure that user interface components (i.e., controls) and meaningful graphics are distinguishable by people with moderately low vision",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-contrast.md",
+        "section": "Intent > User Interface Components",
+        "page": "",
+        "quote": "any visual information necessary to indicate state, such as whether a component is selected or focused",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-contrast.md",
+        "section": "Intent > User Interface Components",
+        "page": "",
+        "quote": "must have a minimum 3:1 contrast ratio with the adjacent colors",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-contrast.md",
+        "section": "Intent > Boundaries",
+        "page": "",
+        "quote": "This success criterion does not require that controls have a visual boundary indicating the hit area.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-contrast.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Note that this requirement does not apply to inactive user interface components.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People with low vision, who often have difficulty perceiving graphics with insufficient contrast, especially when a color vision deficiency lowers the contrast further.",
+        "fr": "Les personnes ayant une basse vision, qui ont souvent du mal à percevoir des graphiques peu contrastés, surtout quand un trouble de la vision des couleurs réduit encore le contraste."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/non-text-contrast.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People with low vision often have difficulty perceiving graphics that have insufficient contrast.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-contrast.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "This can be exacerbated if the person has a color vision deficiency that lowers the contrast even further.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: the criterion applies directly as written, replacing “user agent” with “user agent or other platform software”: a control whose appearance is determined by the platform and not modified by the author is exempt. Setting a control’s visual style, such as a color or border, to differ from the platform default is a modification by the author.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : le critère s’applique tel qu’il est rédigé, en remplaçant « agent utilisateur » par « agent utilisateur ou autre logiciel de plateforme » : un contrôle dont l’apparence est déterminée par la plateforme et n’est pas modifiée par l’auteur est exempté. Donner à un contrôle un style visuel, comme une couleur ou une bordure, différent du style par défaut de la plateforme est une modification par l’auteur."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 1.4.11 Non-text Contrast (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 1.4.11 Non-text Contrast to Non-Web Documents and Software",
+        "page": "",
+        "quote": "replacing \"user agent\" with \"user agent or other platform software\"",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 1.4.11 Non-text Contrast to Non-Web Documents and Software",
+        "page": "",
+        "quote": "content that sets the visual style of a control, such as a color or border, to differ from the default style",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

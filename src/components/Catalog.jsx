@@ -115,8 +115,8 @@ export default function Catalog() {
                 const inCat = c.id === 'all' ? catalogItems : catalogItems.filter((i) => i.category === c.id)
                 const documented = inCat.filter((i) => i.data).length
                 return (
-                  <li key={c.id} className="shrink-0">
-                    <label htmlFor={`${catId}-${c.id}`} className="relative flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink hover:border-ink has-checked:border-accent-edge has-checked:bg-accent has-checked:font-extrabold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus md:border-transparent md:bg-transparent md:hover:bg-white">
+                  <li key={c.id} className="min-w-0 max-w-full shrink-0">
+                    <label htmlFor={`${catId}-${c.id}`} className="relative flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink hover:border-ink has-checked:border-accent-edge has-checked:bg-accent has-checked:font-extrabold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus md:border-transparent md:bg-transparent md:hover:bg-white">
                       {/* No value attribute: the category key must never surface as the name. */}
                       <input
                         id={`${catId}-${c.id}`}
@@ -127,7 +127,7 @@ export default function Catalog() {
                         className="peer sr-only"
                       />
                       <UiIcon name="check" className="hidden size-4 peer-checked:block" strokeWidth={3} />
-                      <span className="flex-1 whitespace-nowrap">{c.id === 'all' ? t('catalog.all') : loc(c.label)}</span>
+                      <span className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${showAll ? '' : 'whitespace-nowrap'}`}>{c.id === 'all' ? t('catalog.all') : loc(c.label)}</span>
                       <span aria-hidden="true" className="rounded-full bg-white/80 px-2 text-xs font-bold text-ink">
                         {documented}/{inCat.length}
                       </span>
@@ -176,7 +176,7 @@ function HelpCard({ className }) {
         {t('catalog.help.title')}
       </h3>
       <p className="mt-1 text-sm text-muted">{t('catalog.help.text')}</p>
-      <Link to="/about" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-bold underline">
+      <Link to="/about" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-bold underline max-w-full [overflow-wrap:anywhere]">
         {t('catalog.help.link')}
         <UiIcon name="arrow" className="size-4" />
       </Link>

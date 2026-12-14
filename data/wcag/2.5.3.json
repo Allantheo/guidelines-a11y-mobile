@@ -1,0 +1,140 @@
+{
+  "sc": "2.5.3",
+  "slug": "label-in-name",
+  "principle": "2",
+  "level": "A",
+  "title": {
+    "en": "Label in Name",
+    "fr": "Étiquette dans le nom"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.5.3 Label in Name",
+      "page": "",
+      "quote": "Success Criterion 2.5.3 Label in Name",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.5.3 Label in Name",
+      "page": "",
+      "quote": "(Level A)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 2.5.3 Étiquette dans le nom",
+      "page": "",
+      "quote": "Critère de succès 2.5.3 Étiquette dans le nom",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#label-in-name",
+  "intent": {
+    "text": {
+      "en": "The words that visually label a component are also the words of its programmatic name. Speech-input users can then activate controls by speaking their visible labels, and screen reader users hear what they see. A best practice is to put the label text at the start of the name. The criterion does not apply when a component has no visible text label, and differences in capitalization and punctuation do not matter.",
+      "fr": "Les mots qui étiquettent visuellement un composant sont aussi les mots de son nom programmatique. Les utilisateurs de la commande vocale peuvent alors activer les contrôles en prononçant leurs étiquettes visibles, et les utilisateurs de lecteur d’écran entendent ce qu’ils voient. Une bonne pratique est de placer le texte de l’étiquette au début du nom. Le critère ne s’applique pas quand un composant n’a pas d’étiquette textuelle visible, et les différences de majuscules et de ponctuation n’ont pas d’importance."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/label-in-name.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "ensure that the words which visually label a component are also the words associated with the component programmatically",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/label-in-name.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "can navigate by speaking the visible text labels of components",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/label-in-name.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "will also have a better experience if the text they hear matches the text they see on the screen",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 2.5.3 Label in Name",
+        "page": "",
+        "quote": "A best practice is to have the text of the label at the start of the name.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/label-in-name.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "where a visible text label does not exist for a component, this success criterion does not apply to that component",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/label-in-name.md",
+        "section": "Intent > Punctuation and capitalization",
+        "page": "",
+        "quote": "differences in capitalization and punctuation are not relevant when evaluating this criterion",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "Speech-input users, who can activate controls directly with fewer surprising changes of focus.",
+        "fr": "Les utilisateurs de la commande vocale, qui peuvent activer les contrôles directement, avec moins de changements de focus inattendus."
+      },
+      {
+        "en": "Text-to-speech users, who hear labels that match the visible text.",
+        "fr": "Les utilisateurs de synthèse vocale, qui entendent des étiquettes identiques au texte visible."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/label-in-name.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Speech-input users can directly activate controls on a page with fewer surprising changes of focus.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/label-in-name.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Text-to-speech users will have a better experience because the labels that they hear match the visible text labels that they see on the screen.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2mobile",
+    "text": {
+      "en": "WCAG2Mobile: the criterion applies directly as written.",
+      "fr": "WCAG2Mobile : le critère s’applique tel qu’il est rédigé."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 2.5.3 Label in Name (mobile guidance, after the WCAG2ICT block)",
+        "page": "",
+        "quote": "This applies directly as written, and as described in Intent from Understanding Success Criterion 2.5.3.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

@@ -94,11 +94,11 @@ export default function AnnotatedMockup({ example, view }) {
       </output>
 
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        {/* Phone. The side gutters (px-9) hold the focus circles, so they never cover the screen's content. */}
+        {/* Phone. The side gutters (--gut: 2.25rem, narrower on small screens) hold the focus circles, so they never cover the screen's content. */}
         <figure ref={phoneRef} className="mx-auto w-full min-w-0 max-w-[22rem] lg:sticky lg:top-24">
           <figcaption className="sr-only">{t('example.screen')}</figcaption>
-          <div className="flex min-h-[36rem] flex-col rounded-[2.5rem] border-[3px] border-ink bg-white px-9 pt-4 shadow-[0_20px_40px_-20px_rgb(28_26_23/0.35)]">
-            <div aria-hidden="true" className="mx-auto h-3 w-20 rounded-full bg-ink" />
+          <div className="flex min-h-[36rem] flex-col rounded-[2.5rem] border-[3px] border-ink bg-white px-[var(--gut)] pt-4 [--gut:min(2.25rem,6vw)] shadow-[0_20px_40px_-20px_rgb(28_26_23/0.35)]">
+            <div aria-hidden="true" className="mx-auto h-3 w-20 max-w-full rounded-full bg-ink" />
             <div className="mt-4 flex items-start justify-between">
               <El marker={circle('back')} tags={tags('back')}>
                 <span aria-hidden="true" className="inline-flex size-11 items-center justify-center">
@@ -148,7 +148,7 @@ export default function AnnotatedMockup({ example, view }) {
             </div>
             <div className="min-h-8 flex-1" />
             {/* Bottom bar: full-width "Add to Cart" button, as on a real product page (shown disabled: no size chosen). */}
-            <div className="-mx-9 rounded-b-[2.3rem] border-t border-line bg-white px-9 pb-6 pt-4">
+            <div className="mx-[calc(var(--gut)*-1)] rounded-b-[2.3rem] border-t border-line bg-white px-[var(--gut)] pb-6 pt-4">
               <El block marker={circle('add-to-cart')} tags={tags('add-to-cart')}>
                 <span aria-hidden="true" className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-line font-extrabold text-muted">
                   {loc(mk.addToCart)}
@@ -188,7 +188,7 @@ export default function AnnotatedMockup({ example, view }) {
                       key={s.n}
                       id={anchors.focusStop(s.n)}
                       tabIndex={-1}
-                      className={`card grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 ${on ? 'border-2 border-accent-edge shadow-[0_0_0_4px_var(--color-accent)]' : ''}`}
+                      className={`card flex flex-wrap items-center gap-3 px-4 py-3 ${on ? 'border-2 border-accent-edge shadow-[0_0_0_4px_var(--color-accent)]' : ''}`}
                     >
                       <span
                         aria-hidden="true"
@@ -196,7 +196,7 @@ export default function AnnotatedMockup({ example, view }) {
                       >
                         {s.n}
                       </span>
-                      <span className="min-w-0 flex-1">
+                      <span className="min-w-0 flex-1 basis-[8rem]">
                         <span className="sr-only">{t('example.stop', { n: s.n, target: '' })}</span>
                         <span className="font-bold">{loc(s.target)}</span>
                         <span id={`stop-desc-${s.n}`} className="block text-sm text-muted">
@@ -265,7 +265,7 @@ export default function AnnotatedMockup({ example, view }) {
                       </p>
                       {design && a.designSummary ? (
                         <details className="group mt-2">
-                          <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink">
+                          <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink max-w-full [overflow-wrap:anywhere]">
                             <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
                             {t('details')}
                           </summary>

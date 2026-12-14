@@ -1,27 +1,15 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useMemo, useState } from 'react'
 
-const KEY = 'audience'
-const VIEWS = ['design', 'dev', 'qa', 'all']
+const VIEWS = ['summary', 'design', 'dev', 'qa', 'all']
 const ViewContext = createContext(null)
 
-/** Audience view of component pages (Design / Development / QA / All), kept between visits. Default: All. */
+/**
+ * Audience view of component pages (Summary / Design / Development / QA / All).
+ * Not kept between visits: every component page opens on Summary (the page resets it on mount;
+ * a deep link to a section outside the summary opens All instead).
+ */
 export function ViewProvider({ children }) {
-  const [view, setView] = useState(() => {
-    try {
-      const v = localStorage.getItem(KEY)
-      if (VIEWS.includes(v)) return v
-    } catch {
-      /* storage unavailable */
-    }
-    return 'all'
-  })
-  useEffect(() => {
-    try {
-      localStorage.setItem(KEY, view)
-    } catch {
-      /* ignore */
-    }
-  }, [view])
+  const [view, setView] = useState('summary')
   const value = useMemo(() => ({ view, setView }), [view])
   return <ViewContext.Provider value={value}>{children}</ViewContext.Provider>
 }

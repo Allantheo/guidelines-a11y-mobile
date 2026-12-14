@@ -209,6 +209,13 @@ Spoken: "…"
 
 ---
 
+## 18. w3c-understanding-wcag22 — Understanding WCAG 2.2
+
+- Authority: W3C (informative W3C document)
+- URL: https://www.w3.org/WAI/WCAG22/Understanding/
+- Scope: only the Understanding page of each criterion used by a published component (one file per page, `<slug>.md`). Not the index page, techniques or failures. Added 2026-12-13 with the 14 criteria used by `button`.
+- Use: the "Intent" and "Benefits" of each criterion on the WCAG criterion pages. English only: no French translation of Understanding is in the sources, so every French text drawn from it is Claude's translation, marked as such in the data and the UI.
+
 ## Research sources — screen reader output
 
 Scoped exception (CLAUDE.md §2): screen reader output only. Saved in `./sources/research/` (git-ignored). Retrieved 2026-12-10.

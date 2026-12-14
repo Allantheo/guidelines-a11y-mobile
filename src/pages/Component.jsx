@@ -12,11 +12,14 @@ import { AnnouncementBody, AnnouncementList, AnnouncementStatus } from '../compo
 import AnnotatedMockup from '../components/AnnotatedMockup.jsx'
 import { ComponentIcon, UiIcon } from '../components/Icons.jsx'
 import { formatDate, tileClass } from '../components/Catalog.jsx'
+import { criterionPath, getCriterion } from '../lib/wcag.js'
 import NotFound from './NotFound.jsx'
 
 const NAV_FIELDS = ['reach', 'activate', 'focusOrder', 'focusOnAppear', 'focusOnDismiss', 'customActions']
 const SR_FIELDS = ['name', 'role', 'state', 'value', 'hint', 'exampleAnnouncement', 'onStateChange']
 const designish = (v) => v === 'design' || v === 'all'
+/** Sections of the Summary view, in display order. */
+const SUMMARY_ORDER = ['try', 'essentials', 'hears', 'key-criteria']
 const criterionVisible = (c, v) => inView(c.audience, v) || (c.thresholds ?? []).some((t) => inView(t.audience, v))
 const visibleMistakes = (d, v, p) =>
   d.commonMistakes.filter((m) => (!m.platforms || m.platforms.includes(p)) && inView(m.audience, v))
@@ -28,7 +31,7 @@ const visibleMistakes = (d, v, p) =>
 const SECTIONS = [
   // Native components are developer information: shown in Development and All only.
   { id: 'overview', key: 'overview', show: (d, v) => v === 'dev' || v === 'all' },
-  { id: 'essentials', key: 'essentials', show: (d, v) => designish(v) && d.essentials?.length > 0 },
+  { id: 'essentials', key: 'essentials', show: (d, v) => (designish(v) || v === 'summary') && d.essentials?.length > 0 },
   {
     id: 'do-dont',
     key: 'doDont',
@@ -38,7 +41,7 @@ const SECTIONS = [
       return designish(v) && dos.length + donts.length > 0
     },
   },
-  { id: 'try', key: 'try', show: (d, v) => designish(v) && Boolean(d.demo) },
+  { id: 'try', key: 'try', show: (d, v) => (designish(v) || v === 'summary') && Boolean(d.demo) },
   { id: 'hears', key: 'hears', reader: true, show: (d, v) => v !== 'dev' },
   {
     id: 'example',
@@ -67,7 +70,13 @@ const SECTIONS = [
   },
   { id: 'mistakes', key: 'commonMistakes', platform: true, show: (d, v, p) => v !== 'design' && visibleMistakes(d, v, p).length > 0 },
   { id: 'testing', key: 'testing', reader: true, show: (d, v, p) => d.testing[SCREEN_READER[p]].some((s) => inView(s.audience, v)) },
+  // Summary only: number, title and level of the key criteria, each linked to the full criterion.
+  { id: 'key-criteria', key: 'keyCriteria', show: (d, v) => v === 'summary' && d.keyCriteria?.length > 0 },
 ]
+const sectionsFor = (d, v, p) =>
+  v === 'summary'
+    ? SUMMARY_ORDER.map((id) => SECTIONS.find((s) => s.id === id)).filter((s) => s.show(d, v, p))
+    : SECTIONS.filter((s) => s.show(d, v, p))
 
 export default function ComponentPage() {
   const { id } = useParams()
@@ -88,12 +97,22 @@ function ComponentContent({ data }) {
   const { hash, key } = useLocation()
   const [announce, setAnnounce] = useState('')
   const [pending, setPending] = useState(null)
+  const [ready, setReady] = useState(false)
+  const [focusView, setFocusView] = useState(false)
   const sr = SCREEN_READER[platform]
-  const visible = SECTIONS.filter((s) => s.show(data, view, platform))
+  const visible = sectionsFor(data, view, platform)
 
-  // A link to an item hidden by the current view switches to "All", then lands on the item.
+  // Every component page opens on Summary (the page is keyed by component id, so this runs on each open).
   useLayoutEffect(() => {
-    if (!hash) return
+    setView('summary')
+    setReady(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // A link to an item hidden by the current view (for example a deep link to a section outside
+  // the summary) switches to "All", then lands on the item.
+  useLayoutEffect(() => {
+    if (!ready || !hash) return
     const target = decodeURIComponent(hash.slice(1))
     if (resolveHashAlias(target) !== target) return // old id: redirected by useHashTarget first
     if (document.getElementById(target)) return
@@ -104,7 +123,7 @@ function ComponentContent({ data }) {
       setPending(target)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hash, key])
+  }, [hash, key, ready])
   useLayoutEffect(() => {
     if (pending) {
       goToTarget(pending)
@@ -115,9 +134,20 @@ function ComponentContent({ data }) {
   // Focus stays on the selected radio; the new content is announced through a live region.
   const changeView = (v) => {
     setView(v)
-    const n = SECTIONS.filter((s) => s.show(data, v, platform)).length
+    const n = sectionsFor(data, v, platform).length
     setAnnounce(tn('view.announce', n, { view: t(`view.${v}`) }))
   }
+  // "View the full reference": the button disappears with the Summary, so focus moves to the first section heading of All.
+  const showFull = () => {
+    changeView('all')
+    setFocusView(true)
+  }
+  useLayoutEffect(() => {
+    if (!focusView) return
+    const first = sectionsFor(data, 'all', platform)[0]
+    if (first) goToTarget(first.id)
+    setFocusView(false)
+  }, [focusView, view])
   const suffix = (s) => (s.reader ? t(`sr.${sr}`) : s.platform ? t(`platform.${platform}`) : null)
 
   return (
@@ -205,11 +235,28 @@ function ComponentContent({ data }) {
           </ul>
         </nav>
 
+        {view === 'summary' && data.overview.tagline && (
+          <p className="mt-12 max-w-3xl text-2xl font-bold [overflow-wrap:anywhere]">{loc(data.overview.tagline)}</p>
+        )}
+
         {visible.map((s) => (
           <Section key={s.id} id={s.id} title={t(`section.${s.key}`)} suffix={suffix(s)}>
             <SectionBody id={s.id} data={data} view={view} platform={platform} />
           </Section>
         ))}
+
+        {view === 'summary' && (
+          <div className="mt-16">
+            <button
+              type="button"
+              onClick={showFull}
+              className="inline-flex min-h-14 max-w-full items-center gap-2 rounded-full border-2 border-ink bg-accent px-6 text-lg font-extrabold text-ink shadow-sm hover:bg-accent-soft [overflow-wrap:anywhere]"
+            >
+              {t('summary.full')}
+              <UiIcon name="chevron" className="size-5 shrink-0" strokeWidth={2.5} />
+            </button>
+          </div>
+        )}
       </article>
     </div>
   )
@@ -226,7 +273,7 @@ function SectionBody({ id, data, view, platform }) {
           <h3 className="eyebrow">{t('overview.native')}</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {data.overview[platform].map((s, i) => (
-              <li key={i} className="rounded-full bg-cream px-3 py-1.5 text-sm font-semibold">
+              <li key={i} className="min-w-0 max-w-full rounded-full bg-cream px-3 py-1.5 text-sm font-semibold [overflow-wrap:anywhere]">
                 <Value value={s} />
               </li>
             ))}
@@ -249,6 +296,29 @@ function SectionBody({ id, data, view, platform }) {
         <div className="card p-4 sm:p-6">
           <HearsBubble data={data} />
         </div>
+      )
+    case 'key-criteria':
+      return (
+        <ul className="grid gap-2">
+          {data.keyCriteria.map((k) => {
+            const c = data.wcag.find((w) => w.sc === k.sc)
+            if (!c) return null
+            return (
+              <li key={k.sc}>
+                <Link
+                  to={{ hash: `#${anchors.wcag(k.sc)}` }}
+                  className="card flex min-h-11 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 no-underline hover:border-ink"
+                >
+                  <span className="min-w-0 grow basis-[10rem] [overflow-wrap:anywhere]">
+                    <span className="font-extrabold text-muted">{c.sc}</span>{' '}
+                    <span className="font-bold underline decoration-line-strong underline-offset-4">{loc(c.title)}</span>
+                  </span>
+                  <Badge kind="level">{t('wcag.level', { level: c.level })}</Badge>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
       )
     case 'example':
       return <AnnotatedMockup example={data.annotatedExample} view={view} />
@@ -387,7 +457,7 @@ function ReviewList({ data }) {
   }
   return (
     <details className="group mt-3">
-      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-accent-edge bg-white px-3 text-sm font-bold text-ink">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-accent-edge bg-white px-3 text-sm font-bold text-ink max-w-full [overflow-wrap:anywhere]">
         <span aria-hidden="true">?</span>
         {tn('review.summary', items.length)}
         <UiIcon name="chevron" className="size-4 transition-transform group-open:rotate-90" strokeWidth={2.5} />
@@ -466,9 +536,19 @@ function Criterion({ c, platform, view }) {
   return (
     <div className="card min-w-0 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <h3 id={anchors.wcag(c.sc)} tabIndex={-1} className="text-xl font-extrabold">
-          <span className="mr-2 text-muted">{c.sc}</span>
-          {loc(c.title)}
+        <h3 id={anchors.wcag(c.sc)} tabIndex={-1} className="min-w-0 text-xl font-extrabold [overflow-wrap:anywhere]">
+          {getCriterion(c.sc) ? (
+            // The criterion's general page (intent, benefits, mobile); this card keeps the component-specific text.
+            <Link to={criterionPath(c.sc)} className="underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+              <span className="mr-1 text-muted">{c.sc}</span>{' '}
+              {loc(c.title)}
+            </Link>
+          ) : (
+            <>
+              <span className="mr-1 text-muted">{c.sc}</span>{' '}
+              {loc(c.title)}
+            </>
+          )}
         </h3>
         <Badge kind="level">{t('wcag.level', { level: c.level })}</Badge>
       </div>

@@ -38,6 +38,7 @@ const BADGE = {
   meets: ['=', 'border-ok bg-ok-soft text-ok'],
   exceeds: ['↑', 'border-ok bg-ok-soft text-ok'],
   level: ['', 'border-ink bg-white text-ink'],
+  translated: ['⇄', 'border-line-strong bg-white text-ink'],
 }
 
 export function Badge({ kind, children, srPrefix }) {
@@ -88,7 +89,7 @@ export function ConflictPanel({ id }) {
   if (!conflict) return null
   return (
     <details className="group w-full">
-      <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-full border border-danger bg-danger-soft px-2 py-0.5 text-xs font-bold text-danger">
+      <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-full border border-danger bg-danger-soft px-2 py-0.5 text-xs font-bold text-danger max-w-full [overflow-wrap:anywhere]">
         <span aria-hidden="true">⚠</span>
         {t('badge.conflictExplain')}
         <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
@@ -172,7 +173,7 @@ export function Refs({ refs: all }) {
   if (!refs?.length) return null
   return (
     <details className="group mt-2">
-      <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink">
+      <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink max-w-full [overflow-wrap:anywhere]">
         <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
         {tn('refs.summary', refs.length)}
       </summary>
@@ -209,13 +210,14 @@ export function Segmented({ legend, options, value, onChange, className = '', co
     <fieldset className={className}>
       <legend className="eyebrow mb-2 normal-case">{legend}</legend>
       <div
-        className={`grid gap-1 rounded-[1.4rem] border border-line-strong bg-cream p-1 ${cols ?? (options.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4')}`}
+        // More than two options: a wrapping row, so they stay on one line whenever they fit (and wrap at large text sizes).
+        className={`gap-1 rounded-[1.4rem] border border-line-strong bg-cream p-1 ${cols ? `grid ${cols}` : options.length === 2 ? 'grid grid-cols-2' : 'flex flex-wrap'}`}
       >
         {options.map((o) => (
           <label
             key={o.value}
             htmlFor={`${name}-${o.value}`}
-            className="relative flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border-2 border-transparent px-3 text-sm font-semibold text-muted has-checked:border-accent-edge has-checked:bg-white has-checked:font-extrabold has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+            className="relative flex min-h-11 min-w-0 grow cursor-pointer items-center justify-center gap-1.5 rounded-full border-2 border-transparent px-3 text-center text-sm [overflow-wrap:anywhere] font-semibold text-muted has-checked:border-accent-edge has-checked:bg-white has-checked:font-extrabold has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
           >
             {/* No value attribute: the raw key ("dev", "ios"…) must never surface as the name; the name is the visible label. */}
             <input
@@ -263,7 +265,7 @@ export function DesignText({ summary, design, full, className = '' }) {
         <Value value={summary.text} />
       </p>
       <details className="group mt-2">
-        <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink">
+        <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink max-w-full [overflow-wrap:anywhere]">
           <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
           {t('details')}
         </summary>
@@ -277,7 +279,7 @@ export function DesignText({ summary, design, full, className = '' }) {
 export function FieldRow({ icon, label, value, refs, conflictIds, node, code, id, summary, design, children }) {
   return (
     <div id={id} tabIndex={id ? -1 : undefined} className="border-t border-line py-4 first:border-t-0 first:pt-0">
-      <dt className="flex items-center gap-3 text-sm font-bold">
+      <dt className="flex min-w-0 items-center gap-3 text-sm font-bold [overflow-wrap:anywhere]">
         {icon && (
           <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-cream text-ink">
             <UiIcon name={icon} />

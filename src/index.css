@@ -70,15 +70,24 @@
     }
   }
 
+  /* iOS Dynamic Type: the root size follows the OS text size setting; rem sizes scale with it.
+     The shorthand resets family and line-height, so restore ours. */
+  @supports (font: -apple-system-body) {
+    html {
+      font: -apple-system-body;
+      font-family: var(--font-sans);
+      line-height: 1.5;
+    }
+  }
+
   /* Reflow (WCAG 1.4.10, 1.4.4): a word or code string longer than its column wraps instead of
-     widening the page, even with 200% text zoom on a phone. Headings also hyphenate (lang-aware). */
+     widening the page, even with 200% text zoom on a phone. */
   body {
     overflow-wrap: break-word;
   }
   h1,
   h2,
   h3 {
-    hyphens: auto;
     overflow-wrap: anywhere;
   }
   blockquote,

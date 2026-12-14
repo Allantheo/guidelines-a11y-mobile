@@ -13,7 +13,7 @@ in full and every quote is checked word for word (CLAUDE.md §8.3).
 Language is the **actual language of the body text**, checked from the content (served `lang` attribute, word
 counts), never from the file name.
 
-## Online sources (0–17)
+## Online sources (0–18)
 
 All retrieved 2026-12-09. Each file starts with a header giving its title, URL or repository and commit, original path,
 language and retrieval date.
@@ -37,6 +37,7 @@ language and retrieval date.
 | 15 | `orange-guidelines/` | Orange Digital Accessibility Guidelines, repo `Orange-OpenSource/a11y-guidelines` @ `053aca9` (2026-12-04) | Practitioner | **EN and FR** (separate trees) | 42 EN + 43 FR | `src/{en,fr}/mobile/` → `orange-guidelines/{en,fr}/`: iOS (design, development, test, audit, checklists, VoiceOver) and Android (design, development, test, audit, checklists, TalkBack) | Supersedes `local/orange_a11y_{ios,android}.txt` (2026-08-07). WWDC notes, images, Flutter and the copy of La Va11ydette JSON were skipped. iOS is one long page per area (`development.md` ≈ 4 700 lines); Android is split by topic. |
 | 16 | `observed/` | Device test notes by the project owner | Observed | — | 0 | — | Empty. Until notes are added, every `exampleAnnouncement` / `onStateChange` is `NOT COVERED BY SOURCES`. |
 | 17 | `talkback-source/` | Google TalkBack source, repo `google/talkback` @ `229212f` (commit date 2026-03-23, `TfPu_release_16_2`), retrieved 2026-12-10 | Platform (Android AT, source code) | Code + EN / FR / fr-CA strings | 17 | Role.java; compositor role description, node description, hints, content-change rule; gesture mapping; `donottranslate.xml` (defaults); `strings_compositor.xml` (values, values-fr, values-fr-rCA) | Screen reader output only (CLAUDE.md §2 exception). Covers: button (role, disabled, hint words, order), and role words for checkbox, switch, edit box, image, list, tab, progress bar, seek bar. fr and fr-rCA differ (e.g. hint wording, "Sans libellé" vs "Sans étiquette"). May lag behind device TalkBack. |
+| 18 | `w3c-understanding-wcag22/` | Understanding WCAG 2.2 (W3C), retrieved 2026-12-13 | W3C | EN | 14 | The Understanding page of each criterion used by `button`: non-text-content, use-of-color, contrast-minimum, resize-text, non-text-contrast, keyboard, focus-order, headings-and-labels, focus-visible, pointer-cancellation, label-in-name, target-size-enhanced, target-size-minimum, name-role-value | Used for the WCAG criterion pages (Intent, Benefits). English only: the French WCAG 2.2 translation links to these pages as “(en anglais)”. Intent and Benefits of all 14 pages were read in full on 2026-12-13. |
 | R | `research/` | Research sources — screen reader output (see SOURCES.md table), retrieved 2026-12-10 | Platform (Apple Tech Talk) / Practitioner | EN + FR | 5 | Apple Tech Talk 111433 transcript; Apple Developer Forums 770219 and 736723 (WebFetch extracts); Fabernovel 2017 (FR, native iOS); DISIC screen reader guide (FR, VoiceOver macOS, web) | Covers: button announcements (VoiceOver order, "dimmed" / "estompé"). |
 
 ## Local corpus (source 9, `./sources/local/`, kept out of Git)

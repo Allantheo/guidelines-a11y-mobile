@@ -49,7 +49,7 @@ When I don't say the mode, pick the lightest one that fits and tell me which one
 ## 11. Current project setup
 
 - Stack: React 19 + Vite + Tailwind CSS v4 (`@tailwindcss/vite`) + React Router, plain JavaScript (JSX, no TypeScript).
-- UI: `src/components/` (Layout with top navigation, badges and source disclosures, catalog, illustrations), `src/pages/` (Home with catalog, Component, About / Methodology), `src/lib/` (data loading, page title and focus, anchor scrolling), `src/i18n/` (en / fr). Font: Manrope, self-hosted in `public/fonts/` (SIL OFL). Design reference: `docs/design/reference.png`.
+- UI: `src/components/` (Layout with top navigation, badges and source disclosures, catalog, illustrations), `src/pages/` (Home with catalog, Component, WCAG criteria list and criterion pages, About / Methodology), `src/lib/` (data loading, page title and focus, anchor scrolling), `src/i18n/` (en / fr). Font: Manrope, self-hosted in `public/fonts/` (SIL OFL). Design reference: `docs/design/reference.png`.
 - Legacy fiches were removed; `/fiches/zones-tactiles` redirects to the button page, criterion 2.5.8.
 
 ## 8. Workflow

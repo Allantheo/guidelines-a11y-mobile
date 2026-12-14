@@ -1,0 +1,110 @@
+[
+  {
+    "n": "1",
+    "title": {
+      "en": "Perceivable",
+      "fr": "Perceptible"
+    },
+    "description": {
+      "en": "Information and user interface components must be presentable to users in ways they can perceive.",
+      "fr": "L’information et les composants de l’interface utilisateur doivent être présentés à l’utilisateur de façon à ce qu’il puisse les percevoir."
+    },
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "1. Perceivable",
+        "page": "",
+        "quote": "Information and user interface components must be presentable to users in ways they can perceive.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "1. Perceptible",
+        "page": "",
+        "quote": "L’information et les composants de l’interface utilisateur doivent être présentés à l’utilisateur de façon à ce qu’il puisse les percevoir.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  {
+    "n": "2",
+    "title": {
+      "en": "Operable",
+      "fr": "Utilisable"
+    },
+    "description": {
+      "en": "User interface components and navigation must be operable.",
+      "fr": "Les composants de l’interface utilisateur et de navigation doivent être utilisables."
+    },
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "2. Operable",
+        "page": "",
+        "quote": "User interface components and navigation must be operable.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "2. Utilisable",
+        "page": "",
+        "quote": "Les composants de l’interface utilisateur et de navigation doivent être utilisables.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  {
+    "n": "3",
+    "title": {
+      "en": "Understandable",
+      "fr": "Compréhensible"
+    },
+    "description": {
+      "en": "Information and the operation of the user interface must be understandable.",
+      "fr": "Les informations et l’utilisation de l’interface utilisateur doivent être compréhensibles."
+    },
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "3. Understandable",
+        "page": "",
+        "quote": "Information and the operation of the user interface must be understandable.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "3. Compréhensible",
+        "page": "",
+        "quote": "Les informations et l’utilisation de l’interface utilisateur doivent être compréhensibles.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  {
+    "n": "4",
+    "title": {
+      "en": "Robust",
+      "fr": "Robuste"
+    },
+    "description": {
+      "en": "Content must be robust enough that it can be interpreted by a wide variety of user agents, including assistive technologies.",
+      "fr": "Le contenu doit être suffisamment robuste pour être interprété de manière fiable par une large variété d’agents utilisateurs, y compris les technologies d’assistance."
+    },
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "4. Robust",
+        "page": "",
+        "quote": "Content must be robust enough that it can be interpreted by a wide variety of user agents, including assistive technologies.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "4. Robuste",
+        "page": "",
+        "quote": "Le contenu doit être suffisamment robuste pour être interprété de manière fiable par une large variété d’agents utilisateurs, y compris les technologies d’assistance.",
+        "authority": "W3C"
+      }
+    ]
+  }
+]

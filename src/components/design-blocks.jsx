@@ -119,12 +119,12 @@ export function DoDontCard({ item, kind, id, compact = false, linkTo }) {
     <li
       id={id}
       tabIndex={id ? -1 : undefined}
-      className={`rounded-2xl border-2 ${isDo ? 'border-ok bg-ok-soft' : 'border-danger bg-danger-soft'} ${compact ? 'p-3' : 'p-4'}`}
+      className={`min-w-0 rounded-2xl border-2 ${isDo ? 'border-ok bg-ok-soft' : 'border-danger bg-danger-soft'} ${compact ? 'p-3' : 'p-4'}`}
     >
-      <p className={`flex items-center gap-1.5 text-sm font-extrabold ${isDo ? 'text-ok' : 'text-danger'}`}>
+      <p className={`flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-extrabold ${isDo ? 'text-ok' : 'text-danger'}`}>
         <span
           aria-hidden="true"
-          className={`inline-flex size-5 items-center justify-center rounded-full text-xs text-white ${isDo ? 'bg-ok' : 'bg-danger'}`}
+          className={`inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs text-white ${isDo ? 'bg-ok' : 'bg-danger'}`}
         >
           {isDo ? '✓' : '✕'}
         </span>
@@ -136,7 +136,7 @@ export function DoDontCard({ item, kind, id, compact = false, linkTo }) {
             <Illustration name={item.illustration} />
           </span>
         )}
-        <div className="min-w-0 flex-1 basis-[10rem] text-sm text-ink">
+        <div className="min-w-0 max-w-full flex-1 basis-[10rem] text-sm text-ink [overflow-wrap:anywhere]">
           {linkTo ? (
             <Link to={linkTo} className="underline decoration-line-strong underline-offset-4 hover:decoration-ink">
               <Value value={text} />

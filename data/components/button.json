@@ -100,6 +100,48 @@
     "wcag:2.5.3",
     "wcag:1.4.1"
   ],
+  "keyCriteria": [
+    {
+      "sc": "4.1.2",
+      "reason": {
+        "en": "Applies to every button: its name, role and states must be exposed to assistive technologies.",
+        "fr": "S’applique à chaque bouton : son nom, son rôle et ses états doivent être exposés aux technologies d’assistance."
+      },
+      "decidedBy": "claude"
+    },
+    {
+      "sc": "2.5.8",
+      "reason": {
+        "en": "Applies to every button: it sets the AA minimum size of the touch target.",
+        "fr": "S’applique à chaque bouton : il fixe la taille minimale AA de la zone tactile."
+      },
+      "decidedBy": "claude"
+    },
+    {
+      "sc": "2.5.3",
+      "reason": {
+        "en": "Applies to every button with a visible text label: the accessible name must contain that text.",
+        "fr": "S’applique à chaque bouton avec un libellé visible : le nom accessible doit contenir ce texte."
+      },
+      "decidedBy": "claude"
+    },
+    {
+      "sc": "1.1.1",
+      "reason": {
+        "en": "Covers icon-only buttons, which need a name that describes their purpose.",
+        "fr": "Couvre les boutons composés uniquement d’une icône, qui doivent avoir un nom décrivant leur fonction."
+      },
+      "decidedBy": "claude"
+    },
+    {
+      "sc": "1.4.3",
+      "reason": {
+        "en": "Applies to every button with a text label: it sets the minimum contrast of that text.",
+        "fr": "S’applique à chaque bouton avec un libellé : il fixe le contraste minimal de ce texte."
+      },
+      "decidedBy": "claude"
+    }
+  ],
   "demo": {
     "type": "button",
     "label": {

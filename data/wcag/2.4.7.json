@@ -1,0 +1,133 @@
+{
+  "sc": "2.4.7",
+  "slug": "focus-visible",
+  "principle": "2",
+  "level": "AA",
+  "title": {
+    "en": "Focus Visible",
+    "fr": "Visibilité du focus"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.4.7 Focus Visible",
+      "page": "",
+      "quote": "Success Criterion 2.4.7 Focus Visible",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.4.7 Focus Visible",
+      "page": "",
+      "quote": "(Level AA)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 2.4.7 Visibilité du focus",
+      "page": "",
+      "quote": "Critère de succès 2.4.7 Visibilité du focus",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#focus-visible",
+  "intent": {
+    "text": {
+      "en": "A person can see which element has the keyboard focus. Authors provide at least one mode of operation where focus is visible, and the indicator is not time-limited: while keyboard focus is shown, it remains visible. A focus indicator is usually non-text content, such as a border or outline, so it is also subject to 1.4.11 Non-text Contrast.",
+      "fr": "Une personne peut voir quel élément a le focus clavier. Les auteurs fournissent au moins un mode de fonctionnement où le focus est visible, et l’indicateur n’est pas limité dans le temps : tant que le focus clavier est affiché, il reste visible. Un indicateur de focus est généralement un contenu non textuel, comme une bordure ou un contour : il est donc aussi soumis au critère 1.4.11 Contraste du contenu non textuel."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/focus-visible.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "The purpose of this success criterion is to help a person know which element has the keyboard focus.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-visible.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Authors are responsible for providing at least one mode of operation where the focus is visible.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-visible.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "The focus indicator must not be time limited: when the keyboard focus is shown, it must remain visible.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-visible.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "that means that they are also subject to Success Criterion 1.4.11 Non-text Contrast (Level AA)",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "Anyone who relies on the keyboard, who can see where keyboard operations will act.",
+        "fr": "Toute personne qui dépend du clavier, qui peut voir où les actions au clavier vont s’appliquer."
+      },
+      {
+        "en": "People with attention, short-term memory or executive function limitations, who can find where the focus is.",
+        "fr": "Les personnes ayant des limitations de l’attention, de la mémoire à court terme ou des fonctions exécutives, qui peuvent trouver où se trouve le focus."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/focus-visible.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "This success criterion helps anyone who relies on the keyboard to operate the page",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-visible.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People with attention limitations, short term memory limitations, or limitations in executive processes benefit by being able to discover where the focus is located.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: the criterion applies directly as written.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : le critère s’applique tel qu’il est rédigé."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 2.4.7 Focus Visible (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.4.7 Focus Visible to Non-Web Documents and Software",
+        "page": "",
+        "quote": "This applies directly as written, and as described in Intent from Understanding Success Criterion 2.4.7.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

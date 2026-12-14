@@ -1,0 +1,179 @@
+{
+  "sc": "2.1.1",
+  "slug": "keyboard",
+  "principle": "2",
+  "level": "A",
+  "title": {
+    "en": "Keyboard",
+    "fr": "Clavier"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.1.1 Keyboard",
+      "page": "",
+      "quote": "Success Criterion 2.1.1 Keyboard",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.1.1 Keyboard",
+      "page": "",
+      "quote": "(Level A)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 2.1.1 Clavier",
+      "page": "",
+      "quote": "Critère de succès 2.1.1 Clavier",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#keyboard",
+  "intent": {
+    "text": {
+      "en": "Wherever possible, content can be operated through a keyboard or keyboard interface, so that an alternate keyboard can be used. It is then operable by people with no vision, and by people who use keyboard emulators such as speech input, sip-and-puff software, on-screen keyboards or scanning software. A separate mode of operation for keyboard users also meets the criterion.",
+      "fr": "Autant que possible, le contenu peut être utilisé avec un clavier ou une interface clavier, pour qu’un clavier alternatif puisse servir. Il est alors utilisable par des personnes sans vision, et par des personnes qui utilisent des émulateurs de clavier comme la saisie vocale, un logiciel à commande par le souffle, un clavier à l’écran ou un logiciel de balayage. Un mode de fonctionnement distinct pour les utilisateurs du clavier satisfait aussi le critère."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/keyboard.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "ensure that, wherever possible, content can be operated through a keyboard or keyboard interface (so an alternate keyboard can be used)",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/keyboard.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "it is operable by people with no vision",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/keyboard.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Keyboard emulators include speech input software, sip-and-puff software, on-screen keyboards, scanning software and a variety of assistive technologies and alternate keyboards.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/keyboard.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "if a web application implements a separate mode of operation for keyboard interface users, it will not fail the success criterion",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People who are blind, who cannot use devices such as mice that require eye-hand coordination.",
+        "fr": "Les personnes aveugles, qui ne peuvent pas utiliser d’appareils comme la souris, qui demandent une coordination œil-main."
+      },
+      {
+        "en": "People with low vision, who may have trouble finding or tracking a pointer on screen.",
+        "fr": "Les personnes ayant une basse vision, qui peuvent avoir du mal à trouver ou à suivre un pointeur à l’écran."
+      },
+      {
+        "en": "Some people with hand tremors, who find a mouse very difficult and usually use a keyboard.",
+        "fr": "Certaines personnes qui ont des tremblements des mains, pour qui la souris est très difficile et qui utilisent généralement un clavier."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/keyboard.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People who are blind (who cannot use devices such as mice that require eye-hand coordination)",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/keyboard.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People with low vision (who may have trouble finding or tracking a pointer indicator on screen)",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/keyboard.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Some people with hand tremors find using a mouse very difficult and therefore usually use a keyboard",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: where the software runs on a platform that provides a device-independent keyboard interface service, the criterion applies directly as written. The keyboard interface is not a physical device: it is the platform service that provides the software with keystrokes from any keyboard or keyboard substitute, and the criterion is satisfied when the app is fully operable through it. Including an on-screen keyboard is allowed but does not by itself satisfy the criterion, because it does not allow keyboard alternatives. The app does not need to support a keyboard directly if the platform provides no keyboard interface.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : quand le logiciel s’exécute sur une plateforme qui fournit un service d’interface clavier indépendant du périphérique, le critère s’applique tel qu’il est rédigé. L’interface clavier n’est pas un appareil physique : c’est le service de la plateforme qui transmet au logiciel les frappes de n’importe quel clavier ou substitut de clavier, et le critère est satisfait quand l’application est entièrement utilisable par ce service. Inclure un clavier à l’écran est possible, mais ne satisfait pas à lui seul le critère, car il ne permet pas d’utiliser des alternatives au clavier. L’application n’a pas besoin de prendre en charge un clavier directement si la plateforme ne fournit pas d’interface clavier."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 2.1.1 Keyboard (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.1.1 Keyboard to Non-Web Software",
+        "page": "",
+        "quote": "non-web software that can be run on a software platform that provides a device-independent keyboard interface service, this applies directly as written",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.1.1 Keyboard to Non-Web Software",
+        "page": "",
+        "quote": "Keyboard interface does not refer to a physical device but to the service of platform software",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.1.1 Keyboard to Non-Web Software",
+        "page": "",
+        "quote": "provides the software with keystrokes from any keyboard or keyboard substitute",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.1.1 Keyboard to Non-Web Software",
+        "page": "",
+        "quote": "the non-web software functionality is made fully operable through the service, then this success criterion would be satisfied",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.1.1 Keyboard to Non-Web Software",
+        "page": "",
+        "quote": "does not satisfy this requirement since it does not allow for the use of keyboard alternatives",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.1.1 Keyboard to Non-Web Software",
+        "page": "",
+        "quote": "does not imply that non-web software always needs to directly support a keyboard or “keyboard interface” if one is not provided by the platform software",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

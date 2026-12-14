@@ -1,0 +1,200 @@
+{
+  "sc": "2.5.5",
+  "slug": "target-size-enhanced",
+  "principle": "2",
+  "level": "AAA",
+  "title": {
+    "en": "Target Size (Enhanced)",
+    "fr": "Taille de la cible (amélioré)"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.5.5 Target Size (Enhanced)",
+      "page": "",
+      "quote": "Success Criterion 2.5.5 Target Size (Enhanced)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.5.5 Target Size (Enhanced)",
+      "page": "",
+      "quote": "(Level AAA)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 2.5.5 Taille de la cible (amélioré)",
+      "page": "",
+      "quote": "Critère de succès 2.5.5 Taille de la cible (amélioré)",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#target-size-enhanced",
+  "intent": {
+    "text": {
+      "en": "Helps users who have trouble activating a small target because of hand tremors, limited dexterity or other reasons: targets are at least 44 by 44 CSS pixels. Touch is particularly problematic, as a finger is larger than a mouse pointer and hides the exact spot being touched. Exceptions cover equivalent targets, inline targets in text, targets whose size the author has not modified, and sizes that are essential.",
+      "fr": "Aide les utilisateurs qui ont du mal à activer une petite cible à cause de tremblements des mains, d’une dextérité limitée ou pour d’autres raisons : les cibles mesurent au moins 44 × 44 pixels CSS. Le tactile est particulièrement problématique, car un doigt est plus gros qu’un pointeur de souris et cache l’endroit exact touché. Les exceptions couvrent les cibles équivalentes, les cibles dans un texte, les cibles dont l’auteur n’a pas modifié la taille, et les tailles essentielles."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "help users who may have trouble activating a small target because of hand tremors, limited dexterity, or other reasons",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Touch is particularly problematic as it is an input mechanism with coarse precision.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "A finger is larger than a mouse pointer, and generally obstructs the user's view of the precise location on the screen that is being touched/activated.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "only one of the targets need to meet the target size of 44 by 44 CSS pixels",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "The success criterion does not apply to inline targets in sentences or blocks of text.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "If the size of the target is not modified by the author through CSS or other size properties",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "If the target is required to be a particular target size and cannot be provided in another way",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People who use a mobile device where a touchscreen is the main mode of interaction.",
+        "fr": "Les personnes qui utilisent un appareil mobile dont l’écran tactile est le principal mode d’interaction."
+      },
+      {
+        "en": "People with mobility impairments, such as hand tremors.",
+        "fr": "Les personnes ayant un handicap moteur, comme des tremblements des mains."
+      },
+      {
+        "en": "People using a device where they are exposed to shaking, such as on public transportation.",
+        "fr": "Les personnes qui utilisent un appareil dans un environnement agité, comme les transports en commun."
+      },
+      {
+        "en": "People who find fine motor movements difficult.",
+        "fr": "Les personnes pour qui les mouvements fins sont difficiles."
+      },
+      {
+        "en": "People who use a device with one hand.",
+        "fr": "Les personnes qui utilisent un appareil d’une seule main."
+      },
+      {
+        "en": "People with large fingers, or who use only part of a finger or a knuckle.",
+        "fr": "Les personnes aux doigts larges, ou qui n’utilisent qu’une partie du doigt ou une articulation."
+      },
+      {
+        "en": "People with low vision, who may see the target better.",
+        "fr": "Les personnes ayant une basse vision, qui peuvent mieux voir la cible."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Users who use a mobile device where a touchscreen is the primary mode of interaction",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Users with mobility impairments, such as hand tremors",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Users who use a mobile device in environments where they are exposed to shaking such as public transportation",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Users who find fine motor movements difficult",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Users who access a device using one hand",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Users with large fingers, or who are operating the device with only a part of their finger or knuckle",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/target-size-enhanced.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Users who have low vision may better see the target",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": null,
+    "text": "NOT COVERED BY SOURCES",
+    "refs": []
+  },
+  "gaps": [
+    {
+      "field": "mobile",
+      "fieldLabel": {
+        "en": "On mobile",
+        "fr": "Sur mobile"
+      },
+      "missing": {
+        "en": "Level AAA is not covered by WCAG2Mobile or WCAG2ICT, so no source gives mobile guidance for this criterion.",
+        "fr": "Le niveau AAA n’est couvert ni par WCAG2Mobile ni par WCAG2ICT : aucune source ne donne de recommandation mobile pour ce critère."
+      }
+    }
+  ],
+  "needsReview": false
+}

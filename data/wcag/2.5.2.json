@@ -1,0 +1,186 @@
+{
+  "sc": "2.5.2",
+  "slug": "pointer-cancellation",
+  "principle": "2",
+  "level": "A",
+  "title": {
+    "en": "Pointer Cancellation",
+    "fr": "Annulation de l’action du pointeur"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.5.2 Pointer Cancellation",
+      "page": "",
+      "quote": "Success Criterion 2.5.2 Pointer Cancellation",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.5.2 Pointer Cancellation",
+      "page": "",
+      "quote": "(Level A)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 2.5.2 Annulation de l’action du pointeur",
+      "page": "",
+      "quote": "Critère de succès 2.5.2 Annulation de l’action du pointeur",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#pointer-cancellation",
+  "intent": {
+    "text": {
+      "en": "Users can more easily prevent accidental or erroneous pointer input. The most accessible way is to activate on the up-event: when a finger touches a target, activation happens only when the finger is lifted while still within the target, so users can cancel by moving their finger away before releasing. Completing a function on the down-event is allowed only when it is essential, as in keyboard emulation or an on-screen piano.",
+      "fr": "Les utilisateurs peuvent plus facilement éviter une saisie au pointeur accidentelle ou erronée. Le moyen le plus accessible est d’activer à l’événement de relâchement : quand un doigt touche une cible, l’activation n’a lieu que lorsque le doigt est levé alors qu’il est encore dans la cible, et l’utilisateur peut donc annuler en éloignant son doigt avant de le relâcher. Achever une fonction à l’événement d’appui n’est permis que si c’est essentiel, comme pour l’émulation d’un clavier ou un piano à l’écran."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "make it easier for users to prevent accidental or erroneous pointer input",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Intent > Up-Event activation or completion",
+        "page": "",
+        "quote": "The most accessible way to incorporate pointer cancellation is to make activation occur on the up-event.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Intent > Up-Event activation or completion",
+        "page": "",
+        "quote": "the up-event activation only occurs when the finger is lifted while still being within the target boundary",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Intent > Up-Event Abort or Undo",
+        "page": "",
+        "quote": "they can cancel the action by moving their pointer or finger away from the target before releasing",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Intent > Down-Event",
+        "page": "",
+        "quote": "Completing the function on the down-event is only permitted when it is essential that the up-event not be used.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Intent > Down-Event",
+        "page": "",
+        "quote": "The most prevalent essential down-event activation occurs in keyboard emulation.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Intent > Down-Event",
+        "page": "",
+        "quote": "playing an on-screen piano keyboard",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "All users, who can more easily recover from hitting the wrong target.",
+        "fr": "Tous les utilisateurs, qui peuvent plus facilement se rattraper après avoir touché la mauvaise cible."
+      },
+      {
+        "en": "People with visual, cognitive or motor disabilities, as accidental activation becomes less likely.",
+        "fr": "Les personnes ayant un handicap visuel, cognitif ou moteur, car une activation accidentelle devient moins probable."
+      },
+      {
+        "en": "People who cannot detect changes of context, who are less likely to become disoriented.",
+        "fr": "Les personnes qui ne perçoivent pas les changements de contexte, qui risquent moins d’être désorientées."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Makes it easier for all users to recover from hitting the wrong target.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Helps people with visual disabilities, cognitive limitations, and motor impairments by reducing the chance that a control will be accidentally activated",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/pointer-cancellation.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Individuals who are unable to detect changes of context are less likely to become disoriented while navigating a site.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: the criterion applies directly as written, with “user agent” read as “underlying platform software”. It applies to non-web software that interprets pointer actions, not to actions required to operate the platform or assistive technology. Functions that emulate a keyboard or numeric keypad key press are considered essential. Each layer (app, assistive technology, operating system) is responsible for its own pointer actions only.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : le critère s’applique tel qu’il est rédigé, « agent utilisateur » étant lu comme « logiciel de plateforme sous-jacent ». Il s’applique aux logiciels non web qui interprètent les actions du pointeur, pas aux actions nécessaires pour utiliser la plateforme ou la technologie d’assistance. Les fonctions qui émulent l’appui sur une touche de clavier ou de pavé numérique sont considérées comme essentielles. Chaque couche (application, technologie d’assistance, système d’exploitation) n’est responsable que de ses propres actions du pointeur."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 2.5.2 Pointer Cancellation (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.5.2 Pointer Cancellation to Non-Web Documents and Software",
+        "page": "",
+        "quote": "\"user agent\" with \"underlying platform software\"",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.5.2 Pointer Cancellation to Non-Web Documents and Software",
+        "page": "",
+        "quote": "This requirement applies to non-web software that interprets pointer actions",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.5.2 Pointer Cancellation to Non-Web Documents and Software",
+        "page": "",
+        "quote": "Functions that emulate a keyboard or numeric keypad key press are considered essential.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.5.2 Pointer Cancellation to Non-Web Documents and Software",
+        "page": "",
+        "quote": "Each layer is responsible for its own pointer actions only, not for those in an underlying layer.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

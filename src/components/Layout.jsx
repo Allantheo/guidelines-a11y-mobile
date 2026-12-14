@@ -66,6 +66,7 @@ export default function Layout() {
   // "Glossary" stays hidden until sourced glossary content exists.
   const items = [
     { to: '/', label: t('nav.components'), active: pathname === '/' || pathname.startsWith('/components/') },
+    { to: '/wcag', label: t('nav.wcag'), active: pathname.startsWith('/wcag') },
     { to: '/about', label: t('nav.about'), active: pathname.startsWith('/about') },
   ]
 
@@ -95,11 +96,11 @@ export default function Layout() {
       */}
       <header ref={headerRef} className={`group/header ${stuck ? 'sticky top-0' : 'relative'} z-40 border-b border-line bg-cream/95 backdrop-blur`}>
         <div className="mx-auto flex max-w-7xl items-center gap-1.5 px-4 py-1.5 group-data-[wrap]/header:flex-wrap group-data-[compact]/header:gap-1 sm:px-6 md:gap-x-4 md:py-0 lg:px-8">
-          <Link to="/" className="mr-auto inline-flex min-h-11 shrink-0 items-center gap-2 md:grow md:basis-0 text-sm font-extrabold no-underline">
+          <Link to="/" className="mr-auto inline-flex min-h-11 min-w-0 max-w-full shrink-0 items-center gap-2 md:grow md:basis-0 text-sm font-extrabold no-underline">
             <span data-logo aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-edge bg-accent text-xs">
               ✦
             </span>
-            <span className="whitespace-nowrap group-data-[hide-name]/header:sr-only">{t('site.name')}</span>
+            <span className="min-w-0 [overflow-wrap:anywhere] group-data-[hide-name]/header:sr-only">{t('site.name')}</span>
           </Link>
           <nav aria-label={t('nav.main')} className="order-last shrink-0 md:order-none">
             <button
@@ -108,7 +109,7 @@ export default function Layout() {
               aria-expanded={menuOpen}
               aria-controls="main-menu"
               onClick={() => setMenuOpen((o) => !o)}
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong px-2.5 text-sm font-bold hover:border-ink group-data-[compact]/header:gap-1 group-data-[compact]/header:px-1.5 md:hidden"
+              className="inline-flex min-h-11 max-w-full shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong px-2.5 text-sm font-bold hover:border-ink group-data-[compact]/header:gap-1 group-data-[compact]/header:px-1.5 md:hidden"
             >
               <UiIcon name={menuOpen ? 'close' : 'menu'} className="size-5" strokeWidth={2.2} />
               {t('nav.menu')}

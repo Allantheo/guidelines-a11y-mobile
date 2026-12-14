@@ -1,0 +1,169 @@
+{
+  "sc": "2.4.3",
+  "slug": "focus-order",
+  "principle": "2",
+  "level": "A",
+  "title": {
+    "en": "Focus Order",
+    "fr": "Parcours du focus"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.4.3 Focus Order",
+      "page": "",
+      "quote": "Success Criterion 2.4.3 Focus Order",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.4.3 Focus Order",
+      "page": "",
+      "quote": "(Level A)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 2.4.3 Parcours du focus",
+      "page": "",
+      "quote": "Critère de succès 2.4.3 Parcours du focus",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#focus-order",
+  "intent": {
+    "text": {
+      "en": "When users navigate sequentially, they meet content in an order consistent with its meaning, which lets them form a consistent mental model. Focus order does not need to follow the visual layout, as long as it preserves meaning and operability. A screen reader user follows the programmatic reading order and a sighted keyboard user the visual presentation: the order must make sense to both.",
+      "fr": "Quand les utilisateurs naviguent de façon séquentielle, ils rencontrent le contenu dans un ordre cohérent avec son sens, ce qui leur permet de s’en faire une représentation cohérente. L’ordre du focus n’a pas besoin de suivre la mise en page visuelle, tant qu’il préserve le sens et l’utilisation. Un utilisateur de lecteur d’écran suit l’ordre de lecture programmatique, et un utilisateur voyant du clavier la présentation visuelle : l’ordre doit avoir du sens pour les deux."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/focus-order.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "when users navigate sequentially through content, they encounter information in an order that is consistent with the meaning of the content",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-order.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "This reduces confusion by letting users form a consistent mental model of the content.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-order.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Focus order does not necessarily need to follow the visual presentation or layout.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-order.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "a screen reader user interacts with the programmatically determined reading order, while a sighted keyboard user interacts with the visual presentation",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-order.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Care should be taken so that the focus order makes sense to both of these sets of users",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People with mobility impairments who rely on keyboard access.",
+        "fr": "Les personnes ayant un handicap moteur qui dépendent de l’accès au clavier."
+      },
+      {
+        "en": "People with disabilities that make reading difficult, who can become disoriented when focus goes somewhere unexpected.",
+        "fr": "Les personnes dont le handicap rend la lecture difficile, qui peuvent être désorientées quand le focus va à un endroit inattendu."
+      },
+      {
+        "en": "People with visual impairments, who can become disoriented in the same way.",
+        "fr": "Les personnes ayant une déficience visuelle, qui peuvent être désorientées de la même façon."
+      },
+      {
+        "en": "People using a screen magnifier at high magnification, who see only a small part of the screen.",
+        "fr": "Les personnes qui utilisent une loupe d’écran à fort grossissement, qui ne voient qu’une petite partie de l’écran."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/focus-order.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People with mobility impairments who must rely on keyboard access for operating a page benefit from a logical, usable focus order.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-order.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People with disabilities that make reading difficult can become disoriented when tabbing takes focus someplace unexpected.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-order.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People with visual impairments can become disoriented when tabbing takes focus someplace unexpected",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/focus-order.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Only a small portion of the page may be visible to an individual using a screen magnifier at a high level of magnification.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: the criterion applies directly as written, replacing “a web page” with “non-web documents or software”: if the software can be navigated sequentially and the order affects meaning or operation, focusable components receive focus in an order that preserves meaning and operability.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : le critère s’applique tel qu’il est rédigé, en remplaçant « une page web » par « des documents ou logiciels non web » : si le logiciel peut être parcouru de façon séquentielle et que l’ordre affecte le sens ou l’utilisation, les composants qui peuvent recevoir le focus le reçoivent dans un ordre qui préserve le sens et l’utilisation."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 2.4.3 Focus Order (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.4.3 Focus Order to Non-Web Documents and Software",
+        "page": "",
+        "quote": "replacing “a web page” with “non-web documents or software”",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.4.3 Focus Order to Non-Web Documents and Software",
+        "page": "",
+        "quote": "focusable components receive focus in an order that preserves meaning and operability",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

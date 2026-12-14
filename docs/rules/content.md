@@ -52,7 +52,7 @@ Each component entry covers:
 
 Audience views and design blocks (rendered from the same data; they never add facts):
 
-9. **Audience views**: every displayable item is tagged for one or more audiences: `design` (what it looks like, sizes, contrast, label wording, visible states, focus order, do / don't), `dev` (APIs, code, traits / semantics, system vs developer responsibility), `qa` (test steps, expected screen reader behavior). Component pages offer the views Design / Development / QA / All (default All); a view shows only the items tagged for it, and the table of contents lists only the sections it shows.
+9. **Audience views**: every displayable item is tagged for one or more audiences: `design` (what it looks like, sizes, contrast, label wording, visible states, focus order, do / don't), `dev` (APIs, code, traits / semantics, system vs developer responsibility), `qa` (test steps, expected screen reader behavior). Component pages offer the views Summary / Design / Development / QA / All; a view shows only the items tagged for it, and the table of contents lists only the sections it shows. Summary is always the view a component page opens on (a deep link to a section outside the summary opens All at that section); it shows the tagline, Try the component, The essentials, What the user hears (the primary focus case, current platform), the key criteria (number, title, level, each linked to the full criterion in All) and a button to the full reference.
 10. **Tagline**: one line (about 60 characters) rewritten from the sourced overview description, without adding facts. Used on catalog cards and the catalog preview; the component page keeps the full description.
 11. **Design summary**: every item tagged `design` has a plain-language rewrite for designers. It must not add any fact and carries exactly the same refs as its item. The Design view shows it first, with the full sourced text in a "Details" disclosure.
 12. **The essentials**: 3 to 5 pointers to design items; the UI shows their design summaries, each linked to its item.
@@ -126,6 +126,7 @@ Every non-empty text field must have at least one ref in its parent object. A fi
 - `"designSummary": { "text": <localized value, or { "ios", "android" } of localized values>, "refs": [...] }` on every item tagged `design`, and only on those. Its `refs` are identical to its item's `refs` (for a navigation or screen reader field: the block's refs whose `fields` include that field). In those blocks: `"designSummary": { "<field>": { "text", "refs" } }`. The checker fails if a design summary is missing, has no refs, or has refs that differ from its parent.
 - Stable ids: `responsibility[]` and `commonMistakes[]` items have `"id"` (kebab-case, unique in their list); testing steps are `{ "id", "text": { "en", "fr" }, "audience" }`.
 - `"essentials": ["wcag:<sc>" | "responsibility:<id>" | "mistake:<id>", …]`: 3 to 5 pointers, each to an item with a design summary.
+- `"keyCriteria": [ { "sc", "reason": { "en", "fr" }, "decidedBy": "claude" | "owner" }, … ]`: 4 to 5 pointers to `wcag[]` items, shown in the Summary view. `reason` is a one-line selection rationale (not displayed, never a new fact). A selection Claude made is `"decidedBy": "claude"` until the owner confirms it in chat.
 - `"illustration": "<key>"` on design-tagged responsibility rows and mistakes (do / don't cards). Keys name generic drawings in the UI (`label`, `icon-label`, `touch-target`, `label-with-role-word`, `icon-unlabeled`, `duplicate-labels`, `label-in-name`, `small-target`, `color-only`); add a drawing to the UI and the checker before using a new key.
 - `"demo": { "type": "<demo key>", … }` (optional): example content for the live web demo (for `button`: `label`, `idle`, `done` with `{n}`). No refs: it is not an accessibility claim.
 - `annotatedExample.mockup`: `{ "type": "<mockup key>", …example texts }` (for `product-page`: `product`, `price`, `sizeLabel`, `sizes`, `addToCart`; elements `back`, `share`, `image`, `title`, `price`, `size-label`, `size-s`, `size-m`, `size-l`, `add-to-cart`).
@@ -193,6 +194,32 @@ Rules:
 - An Interpreted prediction whose French text or hint is split also splits its confidence: `"confidence": { "en": "…", "fr": { "fr-CA": "…", "fr-FR": "…" } }`.
 - When a variant has no evidence (for example no Canadian French source for VoiceOver), never copy the other variant's wording into it: keep the single French text, say so in `"regionalNote": { "en", "fr" }` on the prediction, and set the French confidence to low.
 - The UI shows both texts, labelled "Français (Canada)" and "Français (France)" ("French (Canada)" / "French (France)"), each with its own `lang` attribute, confidence and refs (refs show their locale).
+
+### WCAG criterion pages (`data/wcag/<sc>.json`)
+
+One file per criterion used by at least one component (the checker fails if a component uses a criterion without a file). Same source rules as components. Principle titles and descriptions are in `data/wcag-principles.json`.
+
+```json
+{
+  "sc": "1.4.3", "slug": "contrast-minimum", "principle": "1", "level": "AA",
+  "title": { "en": "", "fr": "" },
+  "refs": [],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/<slug>",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#<slug>",
+  "intent":   { "text": { "en": "", "fr": "" }, "translated": ["fr"], "refs": [] },
+  "benefits": { "items": [ { "en": "", "fr": "" } ], "translated": ["fr"], "refs": [] },
+  "mobile":   { "basis": "wcag2mobile" | "wcag2ict" | null, "text": { "en": "", "fr": "" } | "NOT COVERED BY SOURCES", "translated": ["fr"], "refs": [] },
+  "gaps": [ { "field", "fieldLabel": { "en", "fr" }, "missing": { "en", "fr" } } ],
+  "needsReview": false
+}
+```
+
+- `title`: English from WCAG 2.2, French from the authorized French translation (source 14); `refs` cite both and the level.
+- `intent` and `benefits`: from the Understanding page (source 18), "Intent" and "Benefits" sections, rewritten without adding facts.
+- `mobile`: WCAG2Mobile when it has guidance (`basis: "wcag2mobile"`); otherwise WCAG2ICT, cited as non-web software guidance, never as mobile-specific (`basis: "wcag2ict"`, the text says WCAG2Mobile is a placeholder). Level AAA: `NOT COVERED BY SOURCES` and a gap.
+- `translated`: the languages whose text is Claude's translation because no official source exists in that language. The UI shows "Unofficial translation" / "Traduction non officielle" on those blocks in that language.
+- The list of components concerned is computed by the UI from `data/components/*.json`; component pages link each criterion title to `/wcag/<sc>` and keep the component-specific text.
+- Checker: `npm run check:data` (quotes found word for word, ≤ 25 words, `en` + `fr`, titles and levels match WCAG 2.2 and its French translation).
 
 ## 5. Annotation conventions
 

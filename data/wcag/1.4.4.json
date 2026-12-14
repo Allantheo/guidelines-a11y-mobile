@@ -1,0 +1,150 @@
+{
+  "sc": "1.4.4",
+  "slug": "resize-text",
+  "principle": "1",
+  "level": "AA",
+  "title": {
+    "en": "Resize Text",
+    "fr": "Redimensionnement du texte"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 1.4.4 Resize Text",
+      "page": "",
+      "quote": "Success Criterion 1.4.4 Resize Text",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 1.4.4 Resize Text",
+      "page": "",
+      "quote": "(Level AA)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 1.4.4 Redimensionnement du texte",
+      "page": "",
+      "quote": "Critère de succès 1.4.4 Redimensionnement du texte",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#resize-text",
+  "intent": {
+    "text": {
+      "en": "Text, including text in controls and labels, can be made larger, up to 200 percent, without loss of content or functionality, so that people with milder visual impairments can read it without assistive technology such as a screen magnifier. Scaling is primarily a user agent responsibility; the author’s responsibility is to not prevent it. When the resizing mechanism offers steps between 100% and 200%, no content or functionality is lost at those steps either.",
+      "fr": "Le texte, y compris celui des contrôles et des étiquettes, peut être agrandi jusqu’à 200 % sans perte de contenu ou de fonctionnalité, pour que les personnes ayant une déficience visuelle légère puissent le lire sans technologie d’assistance comme une loupe d’écran. L’agrandissement relève d’abord de l’agent utilisateur ; la responsabilité de l’auteur est de ne pas l’empêcher. Quand le mécanisme d’agrandissement propose des paliers entre 100 % et 200 %, aucun contenu ni aucune fonctionnalité n’est perdu à ces paliers non plus."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 1.4.4 Resize Text",
+        "page": "",
+        "quote": "can be resized without assistive technology up to 200 percent without loss of content or functionality.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/resize-text.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "visually rendered text, including controls and labels using text, can be made larger so that it can be read more easily",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/resize-text.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "without requiring the use of assistive technology (such as a screen magnifier)",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/resize-text.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "The scaling of content is primarily a user agent responsibility.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/resize-text.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "authors must ensure that there is no loss of content or functionality at these incremental steps",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People with low vision, who can increase the text size to read it.",
+        "fr": "Les personnes ayant une basse vision, qui peuvent agrandir le texte pour le lire."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/resize-text.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "This success criterion helps people with low vision by letting them increase text size in content so that they can read it.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: this criterion is problematic to apply directly to non-web software, because not all platforms enlarge all displayed text to 200%. WCAG2ICT recommends a substitute: except for captions and images of text, text can be resized without loss of content or functionality and without assistive technology, up to 200 percent or, if the platform’s text resizing does not reach 200 percent for all text, up to the platform’s text sizing capabilities. The app works with the platform’s text sizing features, keeping the meaning conveyed by differences in text size.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : ce critère est difficile à appliquer directement aux logiciels non web, car toutes les plateformes n’agrandissent pas tout le texte affiché jusqu’à 200 %. WCAG2ICT recommande un critère de substitution : sauf pour les sous-titres et le texte sous forme d’image, le texte peut être agrandi sans perte de contenu ou de fonctionnalité et sans technologie d’assistance, jusqu’à 200 % ou, si l’agrandissement du texte de la plateforme n’atteint pas 200 % pour tout le texte, jusqu’aux capacités d’agrandissement de la plateforme. L’application fonctionne avec les réglages de taille du texte de la plateforme, en préservant le sens porté par les différences de taille."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 1.4.4 Resize Text (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 1.4.4 Resize Text to Non-Web Software",
+        "page": "",
+        "quote": "problematic to apply directly to non-web software because not all platforms provide text enlargement features that increase all displayed text to 200%",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 1.4.4 Resize Text to Non-Web Software",
+        "page": "",
+        "quote": "text can be resized without loss of content or functionality and without assistive technology either up to 200 percent",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 1.4.4 Resize Text to Non-Web Software",
+        "page": "",
+        "quote": "if the platform provides text resizing capabilities but it does not reach 200 percent for all text",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 1.4.4 Resize Text to Non-Web Software",
+        "page": "",
+        "quote": "the non-web software should work with the text sizing features to the extent the platform provides",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

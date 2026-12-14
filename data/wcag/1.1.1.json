@@ -1,0 +1,162 @@
+{
+  "sc": "1.1.1",
+  "slug": "non-text-content",
+  "principle": "1",
+  "level": "A",
+  "title": {
+    "en": "Non-text Content",
+    "fr": "Contenu non textuel"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 1.1.1 Non-text Content",
+      "page": "",
+      "quote": "Success Criterion 1.1.1 Non-text Content",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 1.1.1 Non-text Content",
+      "page": "",
+      "quote": "(Level A)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 1.1.1 Contenu non textuel",
+      "page": "",
+      "quote": "Critère de succès 1.1.1 Contenu non textuel",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#non-text-content",
+  "intent": {
+    "text": {
+      "en": "Information conveyed by non-text content is made accessible through a text alternative. Text can be rendered in any sensory modality (visual, auditory or tactile): for example, people who cannot see a picture can have its text alternative read aloud by synthesized speech. When non-text content is a control or accepts user input, it has a name that describes its purpose, so that the person at least knows what it is and why it is there.",
+      "fr": "L’information transmise par un contenu non textuel est rendue accessible grâce à une alternative textuelle. Le texte peut être restitué dans n’importe quelle modalité sensorielle (visuelle, auditive ou tactile) : par exemple, une personne qui ne voit pas une image peut s’en faire lire l’alternative textuelle par une synthèse vocale. Quand un contenu non textuel est un contrôle ou accepte une saisie de l’utilisateur, il a un nom qui décrit sa fonction, pour que la personne sache au moins de quoi il s’agit et pourquoi il est là."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/non-text-content.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "The intent of this success criterion is to make information conveyed by non-text content accessible through the use of a text alternative.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-content.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "they can be rendered through any sensory modality (for example, visual, auditory or tactile)",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-content.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "people who cannot see a picture can have the text alternative read aloud using synthesized speech",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-content.md",
+        "section": "Intent > Additional information",
+        "page": "",
+        "quote": "a name is provided to describe the purpose of the non-text content so that the person at least knows what the non-text content is",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People who have difficulty perceiving visual content: assistive technology can read text aloud, present it visually or convert it to braille.",
+        "fr": "Les personnes qui ont du mal à percevoir les contenus visuels : les technologies d’assistance peuvent lire le texte à voix haute, l’afficher ou le convertir en braille."
+      },
+      {
+        "en": "Some people who have difficulty understanding the meaning of images, graphs, charts or animations.",
+        "fr": "Certaines personnes qui ont du mal à comprendre le sens d’images, de graphiques, de diagrammes ou d’animations."
+      },
+      {
+        "en": "People who are deaf or hard of hearing, or who have trouble understanding audio information, who can read the text.",
+        "fr": "Les personnes sourdes ou malentendantes, ou qui ont du mal à comprendre une information sonore, qui peuvent lire le texte."
+      },
+      {
+        "en": "People who are deaf-blind, who can read the text in braille.",
+        "fr": "Les personnes sourdaveugles, qui peuvent lire le texte en braille."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/non-text-content.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "This success criterion helps people who have difficulty perceiving visual content.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-content.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Assistive technology can read text aloud, present it visually, or convert it to braille.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-content.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Text alternatives may help some people who have difficulty understanding the meaning of photographs, drawings, and other images",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-content.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People who are deaf, are hard of hearing, or who are having trouble understanding audio information for any reason can read the text presentation.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/non-text-content.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "People who are deaf-blind can read the text in braille.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2mobile",
+    "text": {
+      "en": "WCAG2Mobile: the criterion applies directly as written. Note: not all mobile platforms provide a way to programmatically associate a label with non-text content.",
+      "fr": "WCAG2Mobile : le critère s’applique tel qu’il est rédigé. Remarque : toutes les plateformes mobiles ne permettent pas d’associer par programmation une étiquette à un contenu non textuel."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 1.1.1 Non-text Content (mobile guidance, after the WCAG2ICT block)",
+        "page": "",
+        "quote": "This applies directly as written, and as described in Intent from Understanding Success Criterion 1.1.1.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 1.1.1 Non-text Content (mobile guidance, after the WCAG2ICT block)",
+        "page": "",
+        "quote": "Not all mobile platforms provide a way to programmatically associate a label with non-text content.",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

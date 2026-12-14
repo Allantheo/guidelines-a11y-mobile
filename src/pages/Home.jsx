@@ -26,7 +26,7 @@ export default function Home() {
             <h1
               ref={h1Ref}
               tabIndex={-1}
-              className="mt-6 text-[min(clamp(2.75rem,7vw,5.5rem),12vw,17cqi)] font-extrabold leading-[0.95] tracking-[-0.045em] [overflow-wrap:anywhere]"
+              className="mt-6 text-[clamp(2.75rem,7vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em] [overflow-wrap:anywhere]"
             >
               {t('hero.titleBefore')}{' '}
               <span className="relative inline-block max-w-full sm:whitespace-nowrap">

@@ -1,0 +1,165 @@
+{
+  "sc": "2.4.6",
+  "slug": "headings-and-labels",
+  "principle": "2",
+  "level": "AA",
+  "title": {
+    "en": "Headings and Labels",
+    "fr": "En-têtes et étiquettes"
+  },
+  "refs": [
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.4.6 Headings and Labels",
+      "page": "",
+      "quote": "Success Criterion 2.4.6 Headings and Labels",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22/wcag22.md",
+      "section": "Success Criterion 2.4.6 Headings and Labels",
+      "page": "",
+      "quote": "(Level AA)",
+      "authority": "W3C"
+    },
+    {
+      "file": "w3c-wcag22-fr/wcag22-fr.md",
+      "section": "Critère de succès 2.4.6 En-têtes et étiquettes",
+      "page": "",
+      "quote": "Critère de succès 2.4.6 En-têtes et étiquettes",
+      "authority": "W3C"
+    }
+  ],
+  "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+  "specUrl": "https://www.w3.org/TR/WCAG22/#headings-and-labels",
+  "intent": {
+    "text": {
+      "en": "When headings and labels are provided, they describe their topic or purpose, so that users find information and identify components more easily. They do not need to be long: a word, or even a single character, may suffice. The criterion does not require headings or labels, nor that they are correctly marked up (1.3.1), nor how the accessible name is provided (4.1.2).",
+      "fr": "Quand des en-têtes et des étiquettes sont présents, ils décrivent leur sujet ou leur fonction, pour que les utilisateurs trouvent l’information et identifient les composants plus facilement. Ils n’ont pas besoin d’être longs : un mot, voire un seul caractère, peut suffire. Le critère n’exige pas d’en-têtes ni d’étiquettes, ni qu’ils soient correctement balisés (1.3.1), ni la façon dont le nom accessible est fourni (4.1.2)."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 2.4.6 Headings and Labels",
+        "page": "",
+        "quote": "Headings and labels describe topic or purpose.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/headings-and-labels.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "Descriptive labels help users identify specific components within the content.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/headings-and-labels.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "A word, or even a single character, may suffice if it provides an appropriate cue to finding and navigating content.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/headings-and-labels.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "This success criterion does not require headings or labels",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/headings-and-labels.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "This success criterion also does not require that content acting as a heading or label be correctly marked up or identified",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/headings-and-labels.md",
+        "section": "Intent",
+        "page": "",
+        "quote": "does not take into consideration whether or not alternative methods of providing an accessible name for form controls and inputs have been used",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "en": "People whose disabilities make reading slow, and people with limited short-term memory, who can predict what each section contains.",
+        "fr": "Les personnes dont le handicap ralentit la lecture, et les personnes ayant une mémoire à court terme limitée, qui peuvent prévoir le contenu de chaque section."
+      },
+      {
+        "en": "Users filling in forms, when labels clearly describe what is expected.",
+        "fr": "Les utilisateurs qui remplissent des formulaires, quand les étiquettes décrivent clairement ce qui est attendu."
+      },
+      {
+        "en": "Screen reader users, when headings and labels are also correctly marked up.",
+        "fr": "Les utilisateurs de lecteur d’écran, quand les en-têtes et les étiquettes sont aussi correctement balisés."
+      }
+    ],
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-understanding-wcag22/headings-and-labels.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Descriptive headings are especially helpful for users who have disabilities that make reading slow and for people with limited short-term memory.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/headings-and-labels.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "Form input controls with labels that clearly and accurately describe the content that is expected to be entered",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-understanding-wcag22/headings-and-labels.md",
+        "section": "Benefits",
+        "page": "",
+        "quote": "this success criterion helps people who use screen readers by ensuring that labels and headings are clearer when presented in a different format",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "mobile": {
+    "basis": "wcag2ict",
+    "text": {
+      "en": "WCAG2Mobile has no mobile guidance for this criterion yet (placeholder). WCAG2ICT, which covers non-web software in general, says: the criterion applies directly as written. In non-web software, headings describe sections of content and labels describe controls. Whether a piece of static text is treated as a heading or a label, the requirement is the same: if present, it describes the topic or purpose of what it is associated with.",
+      "fr": "WCAG2Mobile ne donne pas encore de recommandation mobile pour ce critère (texte provisoire). WCAG2ICT, qui couvre les logiciels non web en général, indique : le critère s’applique tel qu’il est rédigé. Dans un logiciel non web, les en-têtes décrivent des sections de contenu et les étiquettes décrivent des contrôles. Qu’un texte statique soit traité comme un en-tête ou comme une étiquette, l’exigence est la même : s’il est présent, il décrit le sujet ou la fonction de ce à quoi il est associé."
+    },
+    "translated": [
+      "fr"
+    ],
+    "refs": [
+      {
+        "file": "w3c-wcag2mobile/wcag2mobile-22.md",
+        "section": "Success Criterion 2.4.6 Headings and Labels (mobile guidance: placeholder)",
+        "page": "",
+        "quote": "Note: Work In Progress",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.4.6 Headings and Labels to Non-Web Documents and Software",
+        "page": "",
+        "quote": "In non-web software, headings and labels are used to describe sections of content and controls respectively.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag2ict/wcag2ict-22.md",
+        "section": "Applying SC 2.4.6 Headings and Labels to Non-Web Documents and Software",
+        "page": "",
+        "quote": "whether treated as a label or a heading, the requirement is the same",
+        "authority": "W3C"
+      }
+    ]
+  },
+  "gaps": [],
+  "needsReview": false
+}

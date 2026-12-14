@@ -232,3 +232,22 @@ Content is otherwise unchanged.
 - `https://m3.material.io/components/carousel/accessibility` — one WebFetch attempt: JavaScript page, no body text returned. Not saved. (SOURCES.md source 7 says not to fetch m3.material.io; the attempt returned nothing.)
 - `https://raw.githubusercontent.com/material-components/material-components-android/master/docs/components/Carousel.md` (HEAD 67afef0) — 200, no accessibility section and no "Show all" guidance. Not saved (not evidence; carousel is not in the component list).
 - Found only second-hand: `local/atomica11y_accessible_android.md` (Atomic A11y, Practitioner), carousel "Usage": "Material recommends adding a Show all button below the carousel, which opens a dedicated vertically-scrolling page of all carousel items."
+
+## w3c-understanding-wcag22 (2026-12-13)
+
+Converted with pandoc `gfm-raw_html` from each page's `<main>` element. The index page https://www.w3.org/WAI/WCAG22/Understanding/ was fetched only to read the page slugs; not saved (hub page, not evidence).
+
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum | -> w3c-understanding-wcag22/contrast-minimum.md (435 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/focus-order | -> w3c-understanding-wcag22/focus-order.md (192 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/focus-visible | -> w3c-understanding-wcag22/focus-visible.md (115 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels | -> w3c-understanding-wcag22/headings-and-labels.md (242 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/keyboard | -> w3c-understanding-wcag22/keyboard.md (168 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/label-in-name | -> w3c-understanding-wcag22/label-in-name.md (354 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/name-role-value | -> w3c-understanding-wcag22/name-role-value.md (414 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/non-text-content | -> w3c-understanding-wcag22/non-text-content.md (429 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast | -> w3c-understanding-wcag22/non-text-contrast.md (749 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation | -> w3c-understanding-wcag22/pointer-cancellation.md (231 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/resize-text | -> w3c-understanding-wcag22/resize-text.md (291 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced | -> w3c-understanding-wcag22/target-size-enhanced.md (250 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum | -> w3c-understanding-wcag22/target-size-minimum.md (322 lines)
+- 200 | https://www.w3.org/WAI/WCAG22/Understanding/use-of-color | -> w3c-understanding-wcag22/use-of-color.md (131 lines)
