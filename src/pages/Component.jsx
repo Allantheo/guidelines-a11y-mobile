@@ -6,7 +6,7 @@ import { usePlatform, SCREEN_READER } from '../lib/platform.jsx'
 import { useView, VIEWS } from '../lib/view.jsx'
 import { goToTarget, resolveHashAlias } from '../lib/useHashTarget.js'
 import { anchors, doDont, getComponent, inView, isNotCovered, needsReviewItems, refsForField } from '../lib/components.js'
-import { Badge, ConflictsContext, DesignText, FieldRow, Flags, PlatformSwitch, Refs, Segmented, Value } from '../components/data-ui.jsx'
+import { Badge, ConflictsContext, DesignText, Dropdown, FieldRow, Flags, PlatformSwitch, Refs, Segmented, Value } from '../components/data-ui.jsx'
 import { DoDontGrid, Essentials, HearsBubble, TryIt } from '../components/design-blocks.jsx'
 import { AnnouncementBody, AnnouncementList, AnnouncementStatus } from '../components/Announcements.jsx'
 import AnnotatedMockup from '../components/AnnotatedMockup.jsx'
@@ -131,11 +131,14 @@ function ComponentContent({ data }) {
     }
   }, [pending, view])
 
-  // Focus stays on the selected radio; the new content is announced through a live region.
+  // Focus stays on the view control; the new content is announced through a live region.
   const changeView = (v) => {
     setView(v)
     const n = sectionsFor(data, v, platform).length
     setAnnounce(tn('view.announce', n, { view: t(`view.${v}`) }))
+  }
+  const announcePlatform = (p) => {
+    setAnnounce(tn('platform.announce', sectionsFor(data, view, p).length, { platform: t(`platform.${p}`) }))
   }
   // "View the full reference": the button disappears with the Summary, so focus moves to the first section heading of All.
   const showFull = () => {
@@ -148,13 +151,14 @@ function ComponentContent({ data }) {
     if (first) goToTarget(first.id)
     setFocusView(false)
   }, [focusView, view])
+  const viewOptions = VIEWS.map((v) => ({ value: v, label: t(`view.${v}`) }))
   const suffix = (s) => (s.reader ? t(`sr.${sr}`) : s.platform ? t(`platform.${platform}`) : null)
 
   return (
     <div className="relative">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(50rem_22rem_at_75%_0%,var(--color-glow),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-transparent"
       />
       <article className="relative mx-auto max-w-5xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
         <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold underline">
@@ -169,10 +173,10 @@ function ComponentContent({ data }) {
             <span>{loc(data.category.label)}</span>
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4">
-            <span className={`inline-flex size-16 shrink-0 items-center justify-center rounded-3xl ${tileClass(data.category.id)}`}>
+            <span className={`inline-flex size-16 shrink-0 items-center justify-center rounded-2xl text-accent ${tileClass(data.category.id)}`}>
               <ComponentIcon name={data.icon} className="size-8" />
             </span>
-            <h1 ref={h1Ref} tabIndex={-1} className="text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em]">
+            <h1 ref={h1Ref} tabIndex={-1} className="text-[clamp(2.25rem,5vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em]">
               {loc(data.name)}
             </h1>
           </div>
@@ -187,14 +191,12 @@ function ComponentContent({ data }) {
           <ReviewList data={data} />
         </header>
 
-        <div className="mt-8 grid gap-4 rounded-[2rem] border border-line bg-white/70 p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_16rem]">
-          <Segmented
-            legend={t('view.legend')}
-            value={view}
-            onChange={changeView}
-            options={VIEWS.map((v) => ({ value: v, label: t(`view.${v}`) }))}
-          />
-          <PlatformSwitch />
+        <div className="mt-8 flex flex-wrap gap-4 rounded-2xl border border-line bg-white/70 p-4 sm:p-5">
+          {/* Platform first, then the view: a dropdown below 768 px, a radio group above. Only one view control is displayed at a time.
+              The two groups wrap onto separate rows when they do not fit side by side (tablet, large text). */}
+          <PlatformSwitch className="w-full min-w-0 md:w-64" onSwitch={announcePlatform} />
+          <Dropdown className="w-full min-w-0 md:hidden" legend={t('view.legend')} value={view} onChange={changeView} options={viewOptions} />
+          <Segmented className="min-w-0 grow basis-[28rem] max-md:hidden" legend={t('view.legend')} value={view} onChange={changeView} options={viewOptions} />
           <output aria-live="polite" className="sr-only">
             {announce}
           </output>
@@ -226,7 +228,7 @@ function ComponentContent({ data }) {
               <li key={s.id}>
                 <Link
                   to={{ hash: `#${s.id}` }}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-white px-4 text-sm font-semibold no-underline hover:border-ink hover:bg-cream"
+                  className="inline-flex min-h-11 items-center rounded-xl border border-line-strong bg-white px-4 text-sm font-semibold no-underline hover:border-ink hover:bg-cream"
                 >
                   {t(`section.${s.key}`)}
                 </Link>
@@ -250,7 +252,7 @@ function ComponentContent({ data }) {
             <button
               type="button"
               onClick={showFull}
-              className="inline-flex min-h-14 max-w-full items-center gap-2 rounded-full border-2 border-ink bg-accent px-6 text-lg font-extrabold text-ink shadow-sm hover:bg-accent-soft [overflow-wrap:anywhere]"
+              className="inline-flex min-h-14 max-w-full items-center gap-2 rounded-xl bg-accent px-6 text-lg font-bold text-on-accent hover:bg-accent-hover [overflow-wrap:anywhere]"
             >
               {t('summary.full')}
               <UiIcon name="chevron" className="size-5 shrink-0" strokeWidth={2.5} />
@@ -273,7 +275,7 @@ function SectionBody({ id, data, view, platform }) {
           <h3 className="eyebrow">{t('overview.native')}</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {data.overview[platform].map((s, i) => (
-              <li key={i} className="min-w-0 max-w-full rounded-full bg-cream px-3 py-1.5 text-sm font-semibold [overflow-wrap:anywhere]">
+              <li key={i} className="min-w-0 max-w-full rounded-lg bg-cream px-3 py-1.5 text-sm font-semibold [overflow-wrap:anywhere]">
                 <Value value={s} />
               </li>
             ))}
@@ -283,7 +285,7 @@ function SectionBody({ id, data, view, platform }) {
       )
     case 'essentials':
       return (
-        <div className="rounded-[1.5rem] border-2 border-accent-edge bg-glow p-4 sm:p-6">
+        <div className="rounded-[0.875rem] border border-line bg-white p-4 sm:p-6">
           <Essentials data={data} view={view} />
         </div>
       )
@@ -385,7 +387,7 @@ function SectionBody({ id, data, view, platform }) {
             <li key={m.id} id={anchors.mistake(m.id)} tabIndex={-1} className="card flex gap-3 p-4 sm:gap-4 sm:p-5">
               <span
                 aria-hidden="true"
-                className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-danger bg-danger-soft text-sm font-extrabold text-danger"
+                className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg border border-danger bg-danger-soft text-sm font-extrabold text-danger"
               >
                 ✕
               </span>
@@ -411,7 +413,7 @@ function SectionBody({ id, data, view, platform }) {
                 <li key={step.id} id={anchors.step(step.id)} tabIndex={-1} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-edge bg-accent text-xs font-extrabold"
+                    className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent text-xs font-extrabold"
                   >
                     {i + 1}
                   </span>
@@ -457,7 +459,7 @@ function ReviewList({ data }) {
   }
   return (
     <details className="group mt-3">
-      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-accent-edge bg-white px-3 text-sm font-bold text-ink max-w-full [overflow-wrap:anywhere]">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-accent-edge bg-white px-3 text-sm font-bold text-ink max-w-full [overflow-wrap:anywhere]">
         <span aria-hidden="true">?</span>
         {tn('review.summary', items.length)}
         <UiIcon name="chevron" className="size-4 transition-transform group-open:rotate-90" strokeWidth={2.5} />

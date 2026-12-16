@@ -20,7 +20,7 @@ export const ANNOTATION_STYLE = {
   state: { color: '#9D174D', glyph: '◐' },
   hint: { color: '#1E3A8A', glyph: 'i' },
   value: { color: '#374151', glyph: '#' },
-  'focus-order': { color: '#1C1A17', glyph: '→' },
+  'focus-order': { color: '#14181F', glyph: '→' },
   grouping: { color: '#374151', glyph: '▣' },
   heading: { color: '#374151', glyph: 'H' },
   'live-region': { color: '#374151', glyph: '◉' },
@@ -97,7 +97,7 @@ export default function AnnotatedMockup({ example, view }) {
         {/* Phone. The side gutters (--gut: 2.25rem, narrower on small screens) hold the focus circles, so they never cover the screen's content. */}
         <figure ref={phoneRef} className="mx-auto w-full min-w-0 max-w-[22rem] lg:sticky lg:top-24">
           <figcaption className="sr-only">{t('example.screen')}</figcaption>
-          <div className="flex min-h-[36rem] flex-col rounded-[2.5rem] border-[3px] border-ink bg-white px-[var(--gut)] pt-4 [--gut:min(2.25rem,6vw)] shadow-[0_20px_40px_-20px_rgb(28_26_23/0.35)]">
+          <div className="flex min-h-[36rem] flex-col rounded-[2.25rem] border border-line-strong bg-white px-[var(--gut)] pt-4 [--gut:min(2.25rem,6vw)] shadow-[0_20px_40px_-20px_rgb(20_24_31/0.3)]">
             <div aria-hidden="true" className="mx-auto h-3 w-20 max-w-full rounded-full bg-ink" />
             <div className="mt-4 flex items-start justify-between">
               <El marker={circle('back')} tags={tags('back')}>
@@ -106,7 +106,7 @@ export default function AnnotatedMockup({ example, view }) {
                 </span>
               </El>
               <El marker={circle('share')} tags={tags('share')}>
-                <span aria-hidden="true" className="inline-flex size-11 items-center justify-center rounded-full border-2 border-ink bg-white">
+                <span aria-hidden="true" className="inline-flex size-11 items-center justify-center rounded-xl border border-line-strong bg-white">
                   <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v7h14v-7" />
                   </svg>
@@ -115,7 +115,7 @@ export default function AnnotatedMockup({ example, view }) {
             </div>
             <El block className="mt-4" marker={circle('image')} tags={tags('image')}>
               <span aria-hidden="true" className="flex h-36 w-full items-center justify-center rounded-3xl bg-tile-content">
-                <svg viewBox="0 0 64 64" className="size-24" fill="#fff" stroke="#1C1A17" strokeWidth="2.5" strokeLinejoin="round">
+                <svg viewBox="0 0 64 64" className="size-24" fill="#fff" stroke="#14181F" strokeWidth="2.5" strokeLinejoin="round">
                   <path d="M22 8h20l14 10-6 10-6-4v32H20V24l-6 4-6-10z" />
                   <path d="M26 8c2 5 10 5 12 0" fill="none" />
                 </svg>
@@ -140,7 +140,7 @@ export default function AnnotatedMockup({ example, view }) {
             <div className="mt-2 flex flex-wrap items-start gap-x-10 gap-y-3 pl-0.5">
               {mk.sizes.map((s) => (
                 <El key={s} marker={circle(`size-${s.toLowerCase()}`)} tags={tags(`size-${s.toLowerCase()}`)}>
-                  <span aria-hidden="true" className="inline-flex size-11 items-center justify-center rounded-xl border-2 border-line-strong text-sm font-bold">
+                  <span aria-hidden="true" className="inline-flex size-11 items-center justify-center rounded-xl border border-line-strong text-sm font-bold">
                     {s}
                   </span>
                 </El>
@@ -188,11 +188,11 @@ export default function AnnotatedMockup({ example, view }) {
                       key={s.n}
                       id={anchors.focusStop(s.n)}
                       tabIndex={-1}
-                      className={`card flex flex-wrap items-center gap-3 px-4 py-3 ${on ? 'border-2 border-accent-edge shadow-[0_0_0_4px_var(--color-accent)]' : ''}`}
+                      className={`card flex flex-wrap items-center gap-3 px-4 py-3 ${on ? 'border-2 border-accent-edge shadow-[0_0_0_4px_var(--color-accent-soft)]' : ''}`}
                     >
                       <span
                         aria-hidden="true"
-                        className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-extrabold text-white"
+                        className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-ink text-sm font-extrabold text-white"
                       >
                         {s.n}
                       </span>
@@ -218,7 +218,7 @@ export default function AnnotatedMockup({ example, view }) {
                         type="button"
                         aria-pressed={on}
                         onClick={() => select(`stop:${s.n}`, 'card')}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-white px-3 text-sm font-bold hover:border-ink aria-pressed:border-2 aria-pressed:border-accent-edge aria-pressed:bg-accent"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line-strong bg-white px-3 text-sm font-bold hover:border-ink aria-pressed:border-2 aria-pressed:border-accent-edge aria-pressed:bg-accent aria-pressed:text-on-accent"
                       >
                         <UiIcon name="focus" className="size-4" />
                         <span className="sr-only">{t('example.showStop', { n: s.n })}</span>
@@ -245,7 +245,7 @@ export default function AnnotatedMockup({ example, view }) {
                       key={a.id}
                       id={anchors.annotation(a.id)}
                       tabIndex={-1}
-                      className={`card p-5 ${on ? 'border-2 border-accent-edge shadow-[0_0_0_4px_var(--color-accent)]' : ''}`}
+                      className={`card p-5 ${on ? 'border-2 border-accent-edge shadow-[0_0_0_4px_var(--color-accent-soft)]' : ''}`}
                     >
                       <div className="flex flex-wrap items-center gap-2">
                         <span
@@ -288,7 +288,7 @@ export default function AnnotatedMockup({ example, view }) {
                         type="button"
                         aria-pressed={on}
                         onClick={() => select(`prop:${a.id}`, 'card')}
-                        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-white px-4 text-sm font-bold hover:border-ink aria-pressed:border-2 aria-pressed:border-accent-edge aria-pressed:bg-accent"
+                        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-line-strong bg-white px-4 text-sm font-bold hover:border-ink aria-pressed:border-2 aria-pressed:border-accent-edge aria-pressed:bg-accent aria-pressed:text-on-accent"
                       >
                         <UiIcon name="focus" className="size-4" />
                         {/* Visible text starts the accessible name (WCAG 2.5.3 Label in Name). */}
@@ -333,7 +333,7 @@ function FocusCircle({ stop, active, onSelect }) {
       aria-pressed={active}
       aria-describedby={`stop-desc-${stop.n}`}
       onClick={onSelect}
-      className={`absolute right-full top-0 z-30 mr-1 inline-flex size-6 items-center justify-center rounded-full bg-ink text-xs font-extrabold text-white shadow-md motion-safe:transition-transform ${active ? 'ring-2 ring-accent-edge ring-offset-1 ring-offset-white' : ''}`}
+      className={`absolute right-full top-0 z-30 mr-1 inline-flex size-6 items-center justify-center rounded-md bg-ink text-xs font-extrabold text-white shadow-md motion-safe:transition-transform ${active ? 'ring-2 ring-accent-edge ring-offset-1 ring-offset-white' : ''}`}
     >
       <span aria-hidden="true">{stop.n}</span>
       <span className="sr-only">{t('example.stop', { n: stop.n, target: loc(stop.target) })}</span>

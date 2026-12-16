@@ -26,7 +26,7 @@ function CriterionContent({ c }) {
     <div className="relative">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] bg-[radial-gradient(50rem_20rem_at_70%_0%,var(--color-glow),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] bg-transparent"
       />
       <article className="relative mx-auto max-w-5xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
         <Link to="/wcag" className="inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-bold underline [overflow-wrap:anywhere]">
@@ -68,7 +68,7 @@ function CriterionContent({ c }) {
             <Translated block={c.benefits} />
             <ul className="grid list-disc gap-2 pl-5">
               {c.benefits.items.map((b, i) => (
-                <li key={i}>{loc(b)}</li>
+                <li key={i} className="min-w-0 [overflow-wrap:anywhere]">{loc(b)}</li>
               ))}
             </ul>
             <Refs refs={c.benefits.refs} />
@@ -106,7 +106,7 @@ function CriterionContent({ c }) {
                     to={`/components/${d.id}#${anchors.wcag(c.sc)}`}
                     className="card flex min-h-11 w-full min-w-0 flex-wrap items-center gap-3 p-4 no-underline hover:border-ink"
                   >
-                    <span aria-hidden="true" className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl ${tileClass(d.category.id)}`}>
+                    <span aria-hidden="true" className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-accent ${tileClass(d.category.id)}`}>
                       <ComponentIcon name={d.icon} className="size-5" />
                     </span>
                     <span className="min-w-0 grow basis-[8rem] font-bold underline decoration-line-strong underline-offset-4 [overflow-wrap:anywhere]">

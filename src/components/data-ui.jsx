@@ -45,7 +45,7 @@ export function Badge({ kind, children, srPrefix }) {
   const [glyph, cls] = BADGE[kind] ?? BADGE.level
   return (
     <span
-      className={`relative inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold [overflow-wrap:anywhere] ${cls}`}
+      className={`relative inline-flex max-w-full items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-bold [overflow-wrap:anywhere] ${cls}`}
     >
       {glyph && <span aria-hidden="true">{glyph}</span>}
       {srPrefix && <span className="sr-only">{srPrefix} </span>}
@@ -89,7 +89,7 @@ export function ConflictPanel({ id }) {
   if (!conflict) return null
   return (
     <details className="group w-full">
-      <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-full border border-danger bg-danger-soft px-2 py-0.5 text-xs font-bold text-danger max-w-full [overflow-wrap:anywhere]">
+      <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-md border border-danger bg-danger-soft px-2 py-0.5 text-xs font-bold text-danger max-w-full [overflow-wrap:anywhere]">
         <span aria-hidden="true">⚠</span>
         {t('badge.conflictExplain')}
         <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
@@ -184,7 +184,7 @@ export function Refs({ refs: all }) {
               <AuthorityBadge authority={r.authority} />
               <code className="break-all font-mono text-xs text-muted">{r.file}</code>
               {r.locale && (
-                <span className="rounded-full border border-line-strong bg-white px-2 py-0.5 text-xs font-bold text-ink">
+                <span className="rounded-md border border-line-strong bg-white px-2 py-0.5 text-xs font-bold text-ink">
                   {t(`region.${r.locale}`)}
                 </span>
               )}
@@ -211,14 +211,15 @@ export function Segmented({ legend, options, value, onChange, className = '', co
       <legend className="eyebrow mb-2 normal-case">{legend}</legend>
       <div
         // More than two options: a wrapping row, so they stay on one line whenever they fit (and wrap at large text sizes).
-        className={`gap-1 rounded-[1.4rem] border border-line-strong bg-cream p-1 ${cols ? `grid ${cols}` : options.length === 2 ? 'grid grid-cols-2' : 'flex flex-wrap'}`}
+        className={`gap-1 rounded-2xl border border-line-strong bg-cream p-1 ${cols ? `grid ${cols}` : options.length === 2 ? 'grid grid-cols-2' : 'flex flex-wrap'}`}
       >
         {options.map((o) => (
           <label
             key={o.value}
             htmlFor={`${name}-${o.value}`}
-            className="relative flex min-h-11 min-w-0 grow cursor-pointer items-center justify-center gap-1.5 rounded-full border-2 border-transparent px-3 text-center text-sm [overflow-wrap:anywhere] font-semibold text-muted has-checked:border-accent-edge has-checked:bg-white has-checked:font-extrabold has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+            className="relative flex min-h-11 min-w-0 grow cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 border-transparent px-3 text-center text-sm [overflow-wrap:anywhere] font-semibold text-muted has-checked:border-accent-edge has-checked:bg-white has-checked:font-extrabold has-checked:text-accent has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
           >
+            {/* The invisible radio covers its whole label, so touch exploration and the screen reader focus frame match what is seen. */}
             {/* No value attribute: the raw key ("dev", "ios"…) must never surface as the name; the name is the visible label. */}
             <input
               id={`${name}-${o.value}`}
@@ -226,7 +227,7 @@ export function Segmented({ legend, options, value, onChange, className = '', co
               name={name}
               checked={value === o.value}
               onChange={() => onChange(o.value)}
-              className="peer sr-only"
+              className="peer absolute -inset-0.5 m-0 cursor-pointer appearance-none opacity-0"
             />
             <UiIcon name="check" className="hidden size-4 shrink-0 peer-checked:block" strokeWidth={3} />
             {o.label}
@@ -237,8 +238,35 @@ export function Segmented({ legend, options, value, onChange, className = '', co
   )
 }
 
-/** iOS / Android switch. */
-export function PlatformSwitch({ className = '' }) {
+/** Dropdown: a native <select>, so phones open their own picker. */
+export function Dropdown({ legend, options, value, onChange, className = '' }) {
+  const id = useId()
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="eyebrow mb-2 block">
+        {legend}
+      </label>
+      <div className="relative">
+        <select
+          id={id}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="min-h-12 w-full cursor-pointer appearance-none rounded-2xl border border-line-strong bg-white py-2 pl-4 pr-11 text-base font-bold text-ink hover:border-ink"
+        >
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+        <UiIcon name="chevron" className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 rotate-90 text-accent" strokeWidth={2.5} />
+      </div>
+    </div>
+  )
+}
+
+/** iOS / Android switch. `onSwitch` lets the page announce what changed. */
+export function PlatformSwitch({ className = '', onSwitch }) {
   const { t } = useI18n()
   const { platform, setPlatform } = usePlatform()
   return (
@@ -246,7 +274,10 @@ export function PlatformSwitch({ className = '' }) {
       className={className}
       legend={t('platform.legend')}
       value={platform}
-      onChange={setPlatform}
+      onChange={(p) => {
+        setPlatform(p)
+        onSwitch?.(p)
+      }}
       options={['ios', 'android'].map((p) => ({ value: p, label: t(`platform.${p}`) }))}
     />
   )

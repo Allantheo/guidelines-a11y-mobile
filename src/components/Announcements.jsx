@@ -25,7 +25,7 @@ export function ConfidenceBadge({ level }) {
   const { t } = useI18n()
   if (!level) return null
   return (
-    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-line-strong bg-white px-2 py-0.5 text-xs font-bold text-ink [overflow-wrap:anywhere]">
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-line-strong bg-white px-2 py-0.5 text-xs font-bold text-ink [overflow-wrap:anywhere]">
       <span aria-hidden="true" className="tracking-tight">
         {CONF_GLYPH[level]}
       </span>

@@ -14,9 +14,9 @@ import { AnnouncementBody, AnnouncementStatus, primaryCase } from './Announcemen
 
 /* ---------- Do / don't illustrations (decorative, aria-hidden) ---------- */
 
-const INK = '#1C1A17'
-const MUTED = '#8C8577'
-const Pill = ({ x = 8, y = 16, w = 48, h = 16, fill = '#F7C948', bar = 20 }) => (
+const INK = '#14181F'
+const MUTED = '#76818F'
+const Pill = ({ x = 8, y = 16, w = 48, h = 16, fill = '#B5D3D5', bar = 20 }) => (
   <>
     <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={fill} stroke={INK} strokeWidth="2" />
     <rect x={x + (w - bar) / 2} y={y + h / 2 - 1.5} width={bar} height="3" rx="1.5" fill={INK} />
@@ -38,7 +38,7 @@ const ILLUSTRATIONS = {
   label: <Pill />,
   'icon-label': (
     <>
-      <circle cx="16" cy="32" r="11" fill="#F7C948" stroke={INK} strokeWidth="2" />
+      <circle cx="16" cy="32" r="11" fill="#B5D3D5" stroke={INK} strokeWidth="2" />
       <ShareGlyph x={10} y={25} />
       <Bubble x={28} y={2}>
         <rect x="7" y="8" width="20" height="3" rx="1.5" fill={INK} />
@@ -48,7 +48,7 @@ const ILLUSTRATIONS = {
   'touch-target': (
     <>
       <rect x="18" y="10" width="28" height="28" rx="6" fill="none" stroke={INK} strokeWidth="1.8" strokeDasharray="3 3" />
-      <circle cx="32" cy="24" r="7" fill="#F7C948" stroke={INK} strokeWidth="2" />
+      <circle cx="32" cy="24" r="7" fill="#B5D3D5" stroke={INK} strokeWidth="2" />
     </>
   ),
   'label-with-role-word': (
@@ -62,7 +62,7 @@ const ILLUSTRATIONS = {
   ),
   'icon-unlabeled': (
     <>
-      <circle cx="16" cy="32" r="11" fill="#F7C948" stroke={INK} strokeWidth="2" />
+      <circle cx="16" cy="32" r="11" fill="#B5D3D5" stroke={INK} strokeWidth="2" />
       <ShareGlyph x={10} y={25} />
       <Bubble x={28} y={2}>
         <text x="17" y="14.5" textAnchor="middle" fontSize="12" fontWeight="800" fill={INK}>
@@ -87,14 +87,14 @@ const ILLUSTRATIONS = {
   ),
   'small-target': (
     <>
-      <circle cx="32" cy="24" r="5" fill="#F7C948" stroke={INK} strokeWidth="2" />
+      <circle cx="32" cy="24" r="5" fill="#B5D3D5" stroke={INK} strokeWidth="2" />
       <rect x="25" y="17" width="14" height="14" rx="2" fill="none" stroke={MUTED} strokeWidth="1.5" />
     </>
   ),
   'color-only': (
     <>
-      <rect x="4" y="16" width="26" height="16" rx="8" fill="#F7C948" stroke={INK} strokeWidth="2" />
-      <rect x="34" y="16" width="26" height="16" rx="8" fill="#E6E0D2" stroke={INK} strokeWidth="2" />
+      <rect x="4" y="16" width="26" height="16" rx="8" fill="#B5D3D5" stroke={INK} strokeWidth="2" />
+      <rect x="34" y="16" width="26" height="16" rx="8" fill="#DDE3E9" stroke={INK} strokeWidth="2" />
     </>
   ),
 }
@@ -119,7 +119,7 @@ export function DoDontCard({ item, kind, id, compact = false, linkTo }) {
     <li
       id={id}
       tabIndex={id ? -1 : undefined}
-      className={`min-w-0 rounded-2xl border-2 ${isDo ? 'border-ok bg-ok-soft' : 'border-danger bg-danger-soft'} ${compact ? 'p-3' : 'p-4'}`}
+      className={`min-w-0 rounded-xl border ${isDo ? 'border-ok bg-ok-soft' : 'border-danger bg-danger-soft'} ${compact ? 'p-3' : 'p-4'}`}
     >
       <p className={`flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-extrabold ${isDo ? 'text-ok' : 'text-danger'}`}>
         <span
@@ -228,7 +228,7 @@ export function Essentials({ data, view, linkBase = '' }) {
         <li key={e.anchor} className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
           <span
             aria-hidden="true"
-            className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-edge bg-accent text-xs font-extrabold"
+            className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent text-xs font-extrabold"
           >
             {i + 1}
           </span>
@@ -256,7 +256,7 @@ export function HearsBubble({ data }) {
   const c = spoken ? null : primaryCase(block)
   return (
     <div className="flex flex-wrap items-start gap-4">
-      <div className="inline-flex max-w-full items-center gap-3 rounded-2xl border-2 border-ink bg-white px-4 py-3 font-bold shadow-sm [overflow-wrap:anywhere]">
+      <div className="inline-flex max-w-full items-center gap-3 rounded-xl border border-line-strong bg-white px-4 py-3 font-bold [overflow-wrap:anywhere]">
         <span className="inline-flex size-8 items-center justify-center rounded-lg bg-ink text-white">
           <UiIcon name="speaker" className="size-5" />
         </span>
@@ -282,7 +282,7 @@ export function HearsBubble({ data }) {
           </>
         ) : (
           <>
-            <span className="rounded-full border border-dashed border-line-strong bg-cream px-2 py-0.5 text-sm text-ink">
+            <span className="rounded-md border border-line-strong bg-cream px-2 py-0.5 text-sm text-ink">
               {t('hears.notTested')}
             </span>
             <p className="pt-2 text-muted">{t('hears.notTestedText')}</p>
@@ -305,7 +305,7 @@ export function TryIt({ demo }) {
   return (
     <div className="card overflow-hidden">
       <div className="flex flex-wrap items-center gap-2 border-b border-line bg-cream px-4 py-3 text-sm sm:px-6">
-        <span className="rounded-full border border-ink bg-white px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide">
+        <span className="rounded-md border border-line-strong bg-white px-2 py-0.5 text-xs font-bold">
           {t('try.badge')}
         </span>
         {/* Disclosure: the panel stays in the DOM order right after its button. */}
@@ -329,7 +329,7 @@ export function TryIt({ demo }) {
           ref={buttonRef}
           type="button"
           onClick={() => setCount((c) => c + 1)}
-          className="min-h-12 max-w-full rounded-full border-2 border-ink bg-accent px-5 py-1 text-lg font-extrabold [overflow-wrap:anywhere] sm:px-8 shadow-[0_4px_0_0_var(--color-ink)] hover:bg-accent-soft motion-safe:transition-transform motion-safe:active:translate-y-1 motion-safe:active:shadow-none"
+          className="min-h-12 max-w-full rounded-xl bg-accent px-5 py-1 text-lg font-bold text-on-accent [overflow-wrap:anywhere] sm:px-8 hover:bg-accent-hover motion-safe:transition-transform motion-safe:active:translate-y-1 motion-safe:active:shadow-none"
         >
           {loc(demo.label)}
         </button>

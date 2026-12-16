@@ -61,7 +61,7 @@ export default function Catalog() {
   }, [query, category, lang, loc])
 
   return (
-    <section aria-labelledby="catalog-title" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    <section aria-labelledby="catalog-title" className="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b border-line pb-6">
         <h2 id="catalog-title" className="flex items-baseline gap-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
           <span className="text-sm font-bold text-muted">{t('catalog.number')}</span>
@@ -86,7 +86,7 @@ export default function Catalog() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('catalog.searchPlaceholder')}
-              className="min-h-12 w-full rounded-full border border-line-strong bg-white py-2 pl-11 pr-4 text-base placeholder:text-muted"
+              className="min-h-12 w-full rounded-xl border border-line-strong bg-white py-2 pl-11 pr-4 text-base placeholder:text-muted"
             />
           </div>
 
@@ -99,7 +99,7 @@ export default function Catalog() {
               aria-expanded={showAll}
               aria-controls={chipsId}
               onClick={() => setShowAll((v) => !v)}
-              className="float-right mb-1 inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink md:hidden"
+              className="float-right mb-1 inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink md:hidden"
             >
               {t(showAll ? 'catalog.showLess' : 'catalog.showAll')}
               <UiIcon name="chevron" className={`size-4 ${showAll ? '-rotate-90' : 'rotate-90'}`} strokeWidth={2.5} />
@@ -116,7 +116,8 @@ export default function Catalog() {
                 const documented = inCat.filter((i) => i.data).length
                 return (
                   <li key={c.id} className="min-w-0 max-w-full shrink-0">
-                    <label htmlFor={`${catId}-${c.id}`} className="relative flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink hover:border-ink has-checked:border-accent-edge has-checked:bg-accent has-checked:font-extrabold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus md:border-transparent md:bg-transparent md:hover:bg-white">
+                    <label htmlFor={`${catId}-${c.id}`} className="relative flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-xl border border-line-strong bg-white px-4 text-sm font-semibold text-ink hover:border-ink has-checked:border-accent-edge has-checked:bg-accent has-checked:text-on-accent has-checked:font-extrabold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus md:border-transparent md:bg-transparent md:hover:bg-white">
+                      {/* The invisible radio covers its whole label (touch exploration, screen reader focus frame). */}
                       {/* No value attribute: the category key must never surface as the name. */}
                       <input
                         id={`${catId}-${c.id}`}
@@ -124,11 +125,11 @@ export default function Catalog() {
                         name="catalog-category"
                         checked={category === c.id}
                         onChange={() => setCategory(c.id)}
-                        className="peer sr-only"
+                        className="peer absolute -inset-px m-0 cursor-pointer appearance-none opacity-0"
                       />
                       <UiIcon name="check" className="hidden size-4 peer-checked:block" strokeWidth={3} />
                       <span className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${showAll ? '' : 'whitespace-nowrap'}`}>{c.id === 'all' ? t('catalog.all') : loc(c.label)}</span>
-                      <span aria-hidden="true" className="rounded-full bg-white/80 px-2 text-xs font-bold text-ink">
+                      <span aria-hidden="true" className="rounded-md bg-white px-1.5 text-xs font-bold text-ink">
                         {documented}/{inCat.length}
                       </span>
                       <span className="sr-only">, {t('catalog.docCount', { documented, total: inCat.length })}</span>
@@ -169,7 +170,7 @@ function HelpCard({ className }) {
   const id = useId()
   return (
     <aside aria-labelledby={id} className={`card p-5 ${className}`}>
-      <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg border border-accent-edge bg-accent">
+      <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg bg-accent text-on-accent">
         <UiIcon name="help" className="size-5" />
       </span>
       <h3 id={id} className="mt-3 font-extrabold">
@@ -189,17 +190,17 @@ function TileBody({ item }) {
   const d = item.data
   return (
     <>
-      <span aria-hidden="true" className={`inline-flex size-12 shrink-0 items-center justify-center rounded-2xl ${tileClass(item.category)}`}>
+      <span aria-hidden="true" className={`inline-flex size-12 shrink-0 items-center justify-center rounded-xl text-accent ${tileClass(item.category)}`}>
         <ComponentIcon name={item.icon} />
       </span>
       <span className="flex min-w-0 flex-1 basis-[9rem] flex-col">
         <span className="pr-8 text-lg font-extrabold leading-tight">{loc(item.name)}</span>
         <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <span className="eyebrow max-w-full rounded-full border border-line-strong px-2 py-0.5 text-[0.7rem] [overflow-wrap:anywhere]">
+          <span className="eyebrow max-w-full rounded-md border border-line bg-cream px-2 py-0.5 text-xs [overflow-wrap:anywhere]">
             {loc(categoryLabel(item.category))}
           </span>
           {!d && (
-            <span className="eyebrow rounded-full border border-dashed border-ink bg-cream px-2 py-0.5 text-[0.7rem] text-ink">
+            <span className="eyebrow rounded-md border border-line-strong bg-white px-2 py-0.5 text-xs text-ink">
               {t('catalog.comingSoon')}
             </span>
           )}
@@ -210,7 +211,7 @@ function TileBody({ item }) {
             <span>{tn('catalog.criteria', d.wcag.length)}</span>
             <span className="flex flex-wrap gap-1">
               {platformsOf(d).map((p) => (
-                <span key={p} className="rounded-md border border-line-strong bg-cream px-1.5 py-0.5 font-bold text-ink">
+                <span key={p} className="rounded-md border border-line bg-cream px-1.5 py-0.5 font-bold text-ink">
                   {t(`platform.${p}`)}
                 </span>
               ))}
@@ -236,7 +237,7 @@ function Tile({ item }) {
         <TileBody item={item} />
         <span
           aria-hidden="true"
-          className="absolute bottom-4 right-4 inline-flex size-9 items-center justify-center rounded-full border border-ink bg-white group-hover:bg-accent"
+          className="absolute bottom-4 right-4 inline-flex size-9 items-center justify-center rounded-lg border border-line-strong bg-white group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"
         >
           <UiIcon name="arrow" className="size-4" />
         </span>
@@ -248,7 +249,7 @@ function Tile({ item }) {
 /** Not written yet: visible, not interactive, clearly marked. */
 function ComingSoon({ item }) {
   return (
-    <li className="relative flex flex-wrap gap-4 rounded-[1.5rem] border-2 border-dashed border-line-strong bg-white/60 p-5">
+    <li className="relative flex flex-wrap gap-4 rounded-[0.875rem] border border-line bg-white/50 p-5">
       <TileBody item={item} />
     </li>
   )

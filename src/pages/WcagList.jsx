@@ -16,11 +16,11 @@ export default function WcagList() {
     <div className="relative">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] bg-[radial-gradient(50rem_20rem_at_70%_0%,var(--color-glow),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] bg-transparent"
       />
       <article className="relative mx-auto max-w-5xl px-4 pb-20 pt-12 sm:px-6 lg:px-8">
         <p className="eyebrow">{t('wcagPage.eyebrow')}</p>
-        <h1 ref={h1Ref} tabIndex={-1} className="mt-3 text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em]">
+        <h1 ref={h1Ref} tabIndex={-1} className="mt-3 text-[clamp(2.25rem,5vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em]">
           {t('wcagPage.listTitle')}
         </h1>
         <p className="mt-6 max-w-3xl text-lg text-muted">{tn('wcagPage.listIntro', criteria.length)}</p>

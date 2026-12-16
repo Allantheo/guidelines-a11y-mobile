@@ -74,13 +74,13 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <a
         href="#contenu"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:shadow-lg"
       >
         {t('nav.skip')}
       </a>
 
       {/* Preliminary release notice: a labelled region (no heading before the <h1>, CLAUDE.md §10), not a modal, not dismissible. */}
-      <section aria-labelledby="prelim-label" className="border-b border-accent-edge bg-glow">
+      <section aria-labelledby="prelim-label" className="border-b border-line bg-glow">
         <p className="mx-auto max-w-7xl px-4 py-2 text-sm text-ink sm:px-6 lg:px-8">
           <strong id="prelim-label" className="font-extrabold">
             {t('prelim.label')}
@@ -94,10 +94,10 @@ export default function Layout() {
         Sticky header, one row at every width (about 56 px on mobile). Below 768 px the main navigation
         collapses behind a "Menu" disclosure button; the nav landmark is always present.
       */}
-      <header ref={headerRef} className={`group/header ${stuck ? 'sticky top-0' : 'relative'} z-40 border-b border-line bg-cream/95 backdrop-blur`}>
+      <header ref={headerRef} className={`group/header ${stuck ? 'sticky top-0' : 'relative'} z-40 border-b border-line bg-white/95 backdrop-blur`}>
         <div className="mx-auto flex max-w-7xl items-center gap-1.5 px-4 py-1.5 group-data-[wrap]/header:flex-wrap group-data-[compact]/header:gap-1 sm:px-6 md:gap-x-4 md:py-0 lg:px-8">
           <Link to="/" className="mr-auto inline-flex min-h-11 min-w-0 max-w-full shrink-0 items-center gap-2 md:grow md:basis-0 text-sm font-extrabold no-underline">
-            <span data-logo aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-edge bg-accent text-xs">
+            <span data-logo aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-accent text-xs text-on-accent">
               ✦
             </span>
             <span className="min-w-0 [overflow-wrap:anywhere] group-data-[hide-name]/header:sr-only">{t('site.name')}</span>
@@ -109,14 +109,14 @@ export default function Layout() {
               aria-expanded={menuOpen}
               aria-controls="main-menu"
               onClick={() => setMenuOpen((o) => !o)}
-              className="inline-flex min-h-11 max-w-full shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong px-2.5 text-sm font-bold hover:border-ink group-data-[compact]/header:gap-1 group-data-[compact]/header:px-1.5 md:hidden"
+              className="inline-flex min-h-11 max-w-full shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-line-strong px-2.5 text-sm font-bold hover:border-ink group-data-[compact]/header:gap-1 group-data-[compact]/header:px-1.5 md:hidden"
             >
               <UiIcon name={menuOpen ? 'close' : 'menu'} className="size-5" strokeWidth={2.2} />
               {t('nav.menu')}
             </button>
             <ul
               id="main-menu"
-              className={`${menuOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col border-b border-line bg-cream px-4 pb-3 shadow-[0_12px_24px_-16px_rgb(28_26_23/0.35)] sm:px-6 md:static md:flex md:flex-row md:justify-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+              className={`${menuOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col border-b border-line bg-white px-4 pb-3 shadow-[0_12px_24px_-16px_rgb(20_24_31/0.25)] sm:px-6 md:static md:flex md:flex-row md:justify-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
             >
               {items.map((item) => (
                 <li key={item.to}>
@@ -140,7 +140,7 @@ export default function Layout() {
               type="button"
               lang={other}
               onClick={() => setLang(other)}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-transparent px-3 text-sm font-bold hover:border-ink group-data-[compact]/header:px-1.5 md:px-4"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-line-strong bg-transparent px-3 text-sm font-bold hover:border-ink group-data-[compact]/header:px-1.5 md:px-4"
             >
               <span aria-hidden="true" className="text-xs font-extrabold uppercase md:text-muted">
                 {other}

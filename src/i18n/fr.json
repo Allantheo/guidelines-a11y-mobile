@@ -36,6 +36,8 @@
   "platform.legend": "Plateforme",
   "platform.ios": "iOS",
   "platform.android": "Android",
+  "platform.announce.one": "{platform} : {n} section affichée.",
+  "platform.announce.other": "{platform} : {n} sections affichées.",
   "platform.all": "Les deux plateformes",
   "page.eyebrow": "Fiche composant",
   "page.back": "Tous les composants",
