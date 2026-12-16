@@ -27,7 +27,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      # Single-page app: GitHub Pages serves 404.html for unknown paths, so deep links load the app.
+      # Known routes get their own index.html (scripts/route-pages.mjs, run by npm run build); 404.html covers unknown paths.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
