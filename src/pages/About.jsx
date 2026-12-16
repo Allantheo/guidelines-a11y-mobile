@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { usePage } from '../lib/usePage.js'
 import { collectNotApplicable, collectRefs, components } from '../lib/components.js'
-import { AuthorityBadge, Badge, ConflictsContext, Refs } from '../components/data-ui.jsx'
+import { AuthorityBadge, Badge, ConflictsContext, Refs, SourceName } from '../components/data-ui.jsx'
 
 const AUTHORITIES = ['W3C', 'Platform', 'Practitioner', 'Observed', 'Interpreted']
 const FIELD_KEY = { navigationFocus: 'field', screenReader: 'field' }
@@ -257,7 +257,7 @@ function SourcesTable() {
       rows={rows.map((r) => ({
         key: r.file,
         cells: [
-          { content: <code className="break-all font-mono text-xs">{r.file}</code>, header: true, className: 'font-normal' },
+          { content: <SourceName file={r.file} className="text-sm" />, header: true, className: 'font-normal' },
           { content: <AuthorityBadge authority={r.authority} /> },
           { content: r.count },
         ],

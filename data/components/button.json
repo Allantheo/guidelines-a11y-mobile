@@ -142,6 +142,86 @@
       "decidedBy": "claude"
     }
   ],
+  "platformDifferences": [
+    {
+      "id": "disabled-state",
+      "aspect": {
+        "en": "Disabled state wording",
+        "fr": "Formulation de l’état désactivé"
+      },
+      "source": "screenReader.state",
+      "reason": {
+        "en": "The disabled state is announced “Dimmed” by VoiceOver and as disabled by TalkBack.",
+        "fr": "L’état désactivé est annoncé « Dimmed » par VoiceOver et comme désactivé par TalkBack."
+      },
+      "decidedBy": "claude"
+    },
+    {
+      "id": "hint",
+      "aspect": {
+        "en": "Hint",
+        "fr": "Indice"
+      },
+      "source": "screenReader.hint",
+      "reason": {
+        "en": "TalkBack has a generic default hint, changed through an action label (onClickLabel); on iOS, standard controls have system hints and a custom control sets its own.",
+        "fr": "TalkBack a un indice générique par défaut, modifié par un libellé d’action (onClickLabel) ; sur iOS, les contrôles standard ont des indices système et un contrôle personnalisé définit le sien."
+      },
+      "decidedBy": "claude"
+    },
+    {
+      "id": "target-size",
+      "aspect": {
+        "en": "Recommended target size",
+        "fr": "Taille de cible recommandée"
+      },
+      "source": "thresholds.2.5.8.platform-recommendation",
+      "reason": {
+        "en": "Apple and Google recommend different minimum sizes (44 × 44 pt and 48 × 48 dp).",
+        "fr": "Apple et Google recommandent des tailles minimales différentes (44 × 44 pt et 48 × 48 dp)."
+      },
+      "decidedBy": "claude"
+    },
+    {
+      "id": "label-api",
+      "aspect": {
+        "en": "Label API (icon-only button)",
+        "fr": "API du nom (bouton icône seule)"
+      },
+      "source": "responsibility.icon-label.api",
+      "reason": {
+        "en": "Each platform has its own API for the accessible name.",
+        "fr": "Chaque plateforme a sa propre API pour le nom accessible."
+      },
+      "decidedBy": "claude"
+    },
+    {
+      "id": "role-api",
+      "aspect": {
+        "en": "Role API",
+        "fr": "API du rôle"
+      },
+      "source": "responsibility.role.api",
+      "reason": {
+        "en": "Each platform has its own API for the role.",
+        "fr": "Chaque plateforme a sa propre API pour le rôle."
+      },
+      "decidedBy": "claude"
+    },
+    {
+      "id": "state-api",
+      "aspect": {
+        "en": "State API",
+        "fr": "API de l’état"
+      },
+      "source": "responsibility.state.api",
+      "reason": {
+        "en": "Each platform has its own API for the disabled and selected states.",
+        "fr": "Chaque plateforme a sa propre API pour les états désactivé et sélectionné."
+      },
+      "decidedBy": "claude"
+    }
+  ],
   "demo": {
     "type": "button",
     "label": {
@@ -1548,8 +1628,8 @@
       "level": "AA",
       "kind": "wcag-requirement",
       "mobileApplication": {
-        "en": "The button’s target must be at least 24 by 24 CSS pixels, unless an exception applies (spacing, equivalent control, inline, platform-determined size, essential). WCAG2ICT says CSS pixels map to pt on iOS and dp on Android, so the AA minimum is 24 × 24 pt / dp. Platform guidelines recommend more (44 × 44 pt on iOS, 48 × 48 dp on Android). WCAG2Mobile has no mobile guidance yet (placeholder).",
-        "fr": "La cible du bouton doit mesurer au moins 24 × 24 pixels CSS, sauf exception (espacement, contrôle équivalent, en ligne, taille déterminée par la plateforme, essentiel). WCAG2ICT indique que les pixels CSS correspondent aux pt sur iOS et aux dp sur Android : le minimum AA est donc de 24 × 24 pt / dp. Les recommandations des plateformes vont plus loin (44 × 44 pt sur iOS, 48 × 48 dp sur Android). WCAG2Mobile n’a pas encore de recommandation mobile (espace réservé)."
+        "en": "The button’s target must be at least 24 by 24 CSS pixels, unless an exception applies (spacing, equivalent control, inline, platform-determined size, essential). WCAG2ICT says CSS pixels map to pt on iOS and dp on Android, so the AA minimum is 24 × 24 CSS px, i.e. 24 × 24 pt on iOS / dp on Android (WCAG2ICT). Platform guidelines recommend more (44 × 44 pt on iOS, 48 × 48 dp on Android). WCAG2Mobile has no mobile guidance yet (placeholder).",
+        "fr": "La cible du bouton doit mesurer au moins 24 × 24 pixels CSS, sauf exception (espacement, contrôle équivalent, en ligne, taille déterminée par la plateforme, essentiel). WCAG2ICT indique que les pixels CSS correspondent aux pt sur iOS et aux dp sur Android : le minimum AA est donc de 24 × 24 px CSS, soit 24 × 24 pt sur iOS / dp sur Android (WCAG2ICT). Les recommandations des plateformes vont plus loin (44 × 44 pt sur iOS, 48 × 48 dp sur Android). WCAG2Mobile n’a pas encore de recommandation mobile (espace réservé)."
       },
       "needsReview": false,
       "thresholds": [
@@ -1557,8 +1637,8 @@
           "kind": "wcag-requirement",
           "platform": "all",
           "value": {
-            "en": "At least 24 × 24 CSS pixels, i.e. 24 × 24 pt on iOS and 24 × 24 dp on Android (WCAG2ICT), unless an exception applies.",
-            "fr": "Au moins 24 × 24 pixels CSS, soit 24 × 24 pt sur iOS et 24 × 24 dp sur Android (WCAG2ICT), sauf exception."
+            "en": "At least 24 × 24 CSS px, i.e. 24 × 24 pt on iOS / dp on Android (WCAG2ICT), unless an exception applies.",
+            "fr": "Au moins 24 × 24 px CSS, soit 24 × 24 pt sur iOS / dp sur Android (WCAG2ICT), sauf exception."
           },
           "refs": [
             {
@@ -1581,8 +1661,8 @@
           ],
           "designSummary": {
             "text": {
-              "en": "WCAG: at least 24 × 24 pt / dp, with exceptions.",
-              "fr": "WCAG : au moins 24 × 24 pt / dp, avec des exceptions."
+              "en": "WCAG: at least 24 × 24 CSS px, i.e. 24 × 24 pt on iOS / dp on Android (WCAG2ICT), with exceptions.",
+              "fr": "WCAG : au moins 24 × 24 px CSS, soit 24 × 24 pt sur iOS / dp sur Android (WCAG2ICT), avec des exceptions."
             },
             "refs": [
               {
@@ -1907,8 +1987,8 @@
       ],
       "designSummary": {
         "text": {
-          "en": "Touch target of at least 24 × 24 pt / dp, except in a few cases. iOS and Android guidelines ask for more (44 pt, 48 dp).",
-          "fr": "Zone tactile d’au moins 24 × 24 pt / dp, sauf dans quelques cas. Les recommandations iOS et Android demandent davantage (44 pt, 48 dp)."
+          "en": "Touch target of at least 24 × 24 CSS px, i.e. 24 × 24 pt on iOS / dp on Android (WCAG2ICT), except in a few cases. iOS and Android guidelines ask for more (44 pt, 48 dp).",
+          "fr": "Zone tactile d’au moins 24 × 24 px CSS, soit 24 × 24 pt sur iOS / dp sur Android (WCAG2ICT), sauf dans quelques cas. Les recommandations iOS et Android demandent davantage (44 pt, 48 dp)."
         },
         "refs": [
           {
@@ -4719,12 +4799,12 @@
       },
       "developer": {
         "ios": {
-          "en": "Give every button a hit region of at least 44 × 44 pt, with about 12 pt of padding around elements that have a bezel. The WCAG AA floor is 24 × 24 pt.",
-          "fr": "Donner à chaque bouton une zone d’interaction d’au moins 44 × 44 pt, avec environ 12 pt de marge autour des éléments qui ont un contour. Le seuil WCAG AA est de 24 × 24 pt."
+          "en": "Give every button a hit region of at least 44 × 44 pt, with about 12 pt of padding around elements that have a bezel. The WCAG AA floor is 24 × 24 CSS px, i.e. 24 × 24 pt on iOS (WCAG2ICT).",
+          "fr": "Donner à chaque bouton une zone d’interaction d’au moins 44 × 44 pt, avec environ 12 pt de marge autour des éléments qui ont un contour. Le seuil WCAG AA est de 24 × 24 px CSS, soit 24 × 24 pt sur iOS (WCAG2ICT)."
         },
         "android": {
-          "en": "Give custom clickable elements at least 48 × 48 dp (IconButton handles it; otherwise use sizeIn). The WCAG AA floor is 24 × 24 dp.",
-          "fr": "Donner aux éléments cliquables personnalisés au moins 48 × 48 dp (IconButton s’en charge ; sinon utiliser sizeIn). Le seuil WCAG AA est de 24 × 24 dp."
+          "en": "Give custom clickable elements at least 48 × 48 dp (IconButton handles it; otherwise use sizeIn). The WCAG AA floor is 24 × 24 CSS px, i.e. 24 × 24 dp on Android (WCAG2ICT).",
+          "fr": "Donner aux éléments cliquables personnalisés au moins 48 × 48 dp (IconButton s’en charge ; sinon utiliser sizeIn). Le seuil WCAG AA est de 24 × 24 px CSS, soit 24 × 24 dp sur Android (WCAG2ICT)."
         }
       },
       "ios_api": "NOT COVERED BY SOURCES",
@@ -4737,12 +4817,12 @@
       "designSummary": {
         "text": {
           "ios": {
-            "en": "Hit region of at least 44 × 44 pt, with about 12 pt of padding around bezeled elements. WCAG minimum: 24 × 24 pt.",
-            "fr": "Zone d’interaction d’au moins 44 × 44 pt, avec environ 12 pt de marge autour des éléments à contour. Minimum WCAG : 24 × 24 pt."
+            "en": "Hit region of at least 44 × 44 pt, with about 12 pt of padding around bezeled elements. WCAG minimum: 24 × 24 CSS px, i.e. 24 × 24 pt on iOS (WCAG2ICT).",
+            "fr": "Zone d’interaction d’au moins 44 × 44 pt, avec environ 12 pt de marge autour des éléments à contour. Minimum WCAG : 24 × 24 px CSS, soit 24 × 24 pt sur iOS (WCAG2ICT)."
           },
           "android": {
-            "en": "At least 48 × 48 dp for custom clickable elements. WCAG minimum: 24 × 24 dp.",
-            "fr": "Au moins 48 × 48 dp pour les éléments cliquables personnalisés. Minimum WCAG : 24 × 24 dp."
+            "en": "At least 48 × 48 dp for custom clickable elements. WCAG minimum: 24 × 24 CSS px, i.e. 24 × 24 dp on Android (WCAG2ICT).",
+            "fr": "Au moins 48 × 48 dp pour les éléments cliquables personnalisés. Minimum WCAG : 24 × 24 px CSS, soit 24 × 24 dp sur Android (WCAG2ICT)."
           }
         },
         "refs": [
@@ -4793,6 +4873,13 @@
             "section": "Applying “CSS pixel” to Non-Web Documents and Software",
             "page": "",
             "quote": "Examples of platform-defined density-independent pixel measurements include: points (pt) for iOS and macOS, density-independent pixels (dp) for Android",
+            "authority": "W3C"
+          },
+          {
+            "file": "w3c-wcag22/wcag22.md",
+            "section": "Success Criterion 2.5.8 Target Size (Minimum)",
+            "page": "",
+            "quote": "is at least 24 by 24 CSS pixels, except when:",
             "authority": "W3C"
           }
         ]
@@ -4845,6 +4932,13 @@
           "section": "Applying “CSS pixel” to Non-Web Documents and Software",
           "page": "",
           "quote": "Examples of platform-defined density-independent pixel measurements include: points (pt) for iOS and macOS, density-independent pixels (dp) for Android",
+          "authority": "W3C"
+        },
+        {
+          "file": "w3c-wcag22/wcag22.md",
+          "section": "Success Criterion 2.5.8 Target Size (Minimum)",
+          "page": "",
+          "quote": "is at least 24 by 24 CSS pixels, except when:",
           "authority": "W3C"
         }
       ]
@@ -5838,12 +5932,12 @@
         },
         "spec": {
           "ios": {
-            "en": "Hit region of at least 44 × 44 pt, even though the icon is drawn smaller. WCAG 2.5.8 AA requires at least 24 × 24 pt.",
-            "fr": "Zone d’interaction d’au moins 44 × 44 pt, même si l’icône est dessinée plus petite. Le critère WCAG 2.5.8 AA exige au moins 24 × 24 pt."
+            "en": "Hit region of at least 44 × 44 pt, even though the icon is drawn smaller. WCAG 2.5.8 AA requires at least 24 × 24 CSS px, i.e. 24 × 24 pt on iOS (WCAG2ICT).",
+            "fr": "Zone d’interaction d’au moins 44 × 44 pt, même si l’icône est dessinée plus petite. Le critère WCAG 2.5.8 AA exige au moins 24 × 24 px CSS, soit 24 × 24 pt sur iOS (WCAG2ICT)."
           },
           "android": {
-            "en": "Touch target of at least 48 × 48 dp, even though the icon is drawn smaller. WCAG 2.5.8 AA requires at least 24 × 24 dp.",
-            "fr": "Zone tactile d’au moins 48 × 48 dp, même si l’icône est dessinée plus petite. Le critère WCAG 2.5.8 AA exige au moins 24 × 24 dp."
+            "en": "Touch target of at least 48 × 48 dp, even though the icon is drawn smaller. WCAG 2.5.8 AA requires at least 24 × 24 CSS px, i.e. 24 × 24 dp on Android (WCAG2ICT).",
+            "fr": "Zone tactile d’au moins 48 × 48 dp, même si l’icône est dessinée plus petite. Le critère WCAG 2.5.8 AA exige au moins 24 × 24 px CSS, soit 24 × 24 dp sur Android (WCAG2ICT)."
           }
         },
         "ios": "NOT COVERED BY SOURCES",
@@ -5858,12 +5952,12 @@
         "designSummary": {
           "text": {
             "ios": {
-              "en": "Touch area of at least 44 × 44 pt, larger than the drawn icon. WCAG minimum: 24 × 24 pt.",
-              "fr": "Zone tactile d’au moins 44 × 44 pt, plus grande que l’icône dessinée. Minimum WCAG : 24 × 24 pt."
+              "en": "Touch area of at least 44 × 44 pt, larger than the drawn icon. WCAG minimum: 24 × 24 CSS px, i.e. 24 × 24 pt on iOS (WCAG2ICT).",
+              "fr": "Zone tactile d’au moins 44 × 44 pt, plus grande que l’icône dessinée. Minimum WCAG : 24 × 24 px CSS, soit 24 × 24 pt sur iOS (WCAG2ICT)."
             },
             "android": {
-              "en": "Touch area of at least 48 × 48 dp, larger than the drawn icon. WCAG minimum: 24 × 24 dp.",
-              "fr": "Zone tactile d’au moins 48 × 48 dp, plus grande que l’icône dessinée. Minimum WCAG : 24 × 24 dp."
+              "en": "Touch area of at least 48 × 48 dp, larger than the drawn icon. WCAG minimum: 24 × 24 CSS px, i.e. 24 × 24 dp on Android (WCAG2ICT).",
+              "fr": "Zone tactile d’au moins 48 × 48 dp, plus grande que l’icône dessinée. Minimum WCAG : 24 × 24 px CSS, soit 24 × 24 dp sur Android (WCAG2ICT)."
             }
           },
           "refs": [

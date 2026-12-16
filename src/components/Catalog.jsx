@@ -132,7 +132,7 @@ export default function Catalog() {
                       <span aria-hidden="true" className="rounded-md bg-white px-1.5 text-xs font-bold text-ink">
                         {documented}/{inCat.length}
                       </span>
-                      <span className="sr-only">, {t('catalog.docCount', { documented, total: inCat.length })}</span>
+                      <span className="sr-only">, {tn('catalog.docCount', documented, { total: inCat.length })}</span>
                     </label>
                   </li>
                 )

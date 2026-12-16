@@ -3,6 +3,7 @@
  * catalog.json for categories and the priority list. Adding a JSON file adds a page and a card.
  */
 import catalog from '/data/catalog.json'
+import sourceMeta from '/data/sources.json'
 
 const modules = import.meta.glob('/data/components/*.json', { eager: true, import: 'default' })
 
@@ -55,6 +56,12 @@ export const forPlatform = (v, platform) => (isPlatformSplit(v) ? v[platform] : 
 export function quoteLang(file = '') {
   return /(\.fr\.md$|-fr\.md$|\/fr\/|wcag22-fr\/|\.fr(-rCA)?\.xml\.md$|research\/(fabernovel|disic)-)/.test(file) ? 'fr' : 'en'
 }
+
+/**
+ * Public description of a source file: { title, author, url, lang } (data/sources.json, built by
+ * scripts/build-source-meta.mjs from each file's header). The internal path stays in the data, never in the UI.
+ */
+export const sourceInfo = (file) => sourceMeta[file] ?? null
 
 /** Refs that support one field of a block (field-level attribution, CLAUDE.md §4). */
 export const refsForField = (block, field) => (block.refs ?? []).filter((r) => r.fields?.includes(field))

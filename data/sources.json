@@ -1,0 +1,494 @@
+{
+  "android-dev/codelabs_jetpack-compose-accessibility.en.md": {
+    "title": "Accessibility in Jetpack Compose",
+    "author": "Google",
+    "url": "https://developer.android.com/codelabs/jetpack-compose-accessibility?hl=en",
+    "lang": "en"
+  },
+  "android-dev/develop_ui_compose_accessibility_api-defaults.en.md": {
+    "title": "API defaults",
+    "author": "Google",
+    "url": "https://developer.android.com/develop/ui/compose/accessibility/api-defaults?hl=en",
+    "lang": "en"
+  },
+  "android-dev/develop_ui_compose_accessibility_merging-clearing.en.md": {
+    "title": "Merging and clearing",
+    "author": "Google",
+    "url": "https://developer.android.com/develop/ui/compose/accessibility/merging-clearing?hl=en",
+    "lang": "en"
+  },
+  "android-dev/develop_ui_compose_accessibility_semantics.en.md": {
+    "title": "Semantics",
+    "author": "Google",
+    "url": "https://developer.android.com/develop/ui/compose/accessibility/semantics?hl=en",
+    "lang": "en"
+  },
+  "android-dev/develop_ui_compose_accessibility_traversal.en.md": {
+    "title": "Modify traversal order",
+    "author": "Google",
+    "url": "https://developer.android.com/develop/ui/compose/accessibility/traversal?hl=en",
+    "lang": "en"
+  },
+  "android-dev/guide_topics_ui_accessibility_apps.en.md": {
+    "title": "Make apps more accessible",
+    "author": "Google",
+    "url": "https://developer.android.com/guide/topics/ui/accessibility/apps?hl=en",
+    "lang": "en"
+  },
+  "android-dev/guide_topics_ui_accessibility_principles.en.md": {
+    "title": "Principles for improving app accessibility",
+    "author": "Google",
+    "url": "https://developer.android.com/guide/topics/ui/accessibility/principles?hl=en",
+    "lang": "en"
+  },
+  "apple-accessibility/swiftui__view__accessibilityhint___.md": {
+    "title": "accessibilityHint(_:)",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:)",
+    "lang": "en"
+  },
+  "apple-accessibility/swiftui__view__accessibilitylabel___.md": {
+    "title": "accessibilityLabel(_:)",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)",
+    "lang": "en"
+  },
+  "apple-accessibility/uikit__supporting-voiceover-in-your-app.md": {
+    "title": "Supporting VoiceOver in your app",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app",
+    "lang": "en"
+  },
+  "apple-accessibility/uikit__uiaccessibilityelement__accessibilityhint.md": {
+    "title": "accessibilityHint",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityelement/accessibilityhint",
+    "lang": "en"
+  },
+  "apple-accessibility/uikit__uiaccessibilityelement__accessibilitylabel.md": {
+    "title": "accessibilityLabel",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityelement/accessibilitylabel",
+    "lang": "en"
+  },
+  "apple-accessibility/uikit__uiaccessibilityelement__accessibilitytraits.md": {
+    "title": "accessibilityTraits",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityelement/accessibilitytraits",
+    "lang": "en"
+  },
+  "apple-accessibility/uikit__uiaccessibilityelement__isaccessibilityelement.md": {
+    "title": "isAccessibilityElement",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityelement/isaccessibilityelement",
+    "lang": "en"
+  },
+  "apple-accessibility/uikit__uiaccessibilitytraits__button.md": {
+    "title": "button",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/button",
+    "lang": "en"
+  },
+  "apple-accessibility/uikit__uiaccessibilitytraits__notenabled.md": {
+    "title": "notEnabled",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/notenabled",
+    "lang": "en"
+  },
+  "apple-accessibility/uikit__uiaccessibilitytraits__selected.md": {
+    "title": "selected",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected",
+    "lang": "en"
+  },
+  "apple-accessibility/uikit__uibutton.md": {
+    "title": "UIButton",
+    "author": "Apple",
+    "url": "https://developer.apple.com/documentation/uikit/uibutton",
+    "lang": "en"
+  },
+  "apple-hig/accessibility.md": {
+    "title": "Accessibility",
+    "author": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "lang": "en"
+  },
+  "apple-hig/buttons.md": {
+    "title": "Buttons",
+    "author": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+    "lang": "en"
+  },
+  "apple-hig/voiceover.md": {
+    "title": "VoiceOver",
+    "author": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/voiceover",
+    "lang": "en"
+  },
+  "atomica11y/button.md": {
+    "title": "Button",
+    "author": "Atomic A11y",
+    "url": "https://www.atomica11y.com/accessible-design/button/",
+    "lang": "en"
+  },
+  "local/Atomic_A11y_iOS.md": {
+    "title": "Atomic A11y: Accessible iOS",
+    "author": "Atomic A11y",
+    "url": "https://www.atomica11y.com/accessible-ios",
+    "lang": "en"
+  },
+  "local/atomica11y_accessible_android.md": {
+    "title": "Atomic A11y: Accessible Android",
+    "author": "Atomic A11y",
+    "url": "https://www.atomica11y.com/accessible-android",
+    "lang": "en"
+  },
+  "local/cvs-health-ios-swiftui-accessibility-techniques-4069efe0d0cbbf8f.txt": {
+    "title": "iOS SwiftUI Accessibility Techniques",
+    "author": "CVS Health",
+    "url": null,
+    "lang": "en"
+  },
+  "local/github-annotation-toolkit-8a5edab282632443.txt": {
+    "title": "Annotation Toolkit",
+    "author": "GitHub",
+    "url": "https://github.com/github/annotation-toolkit",
+    "lang": "en"
+  },
+  "magentaa11y/controls__button.md": {
+    "title": "button",
+    "author": "T-Mobile (MagentaA11y)",
+    "url": "https://www.magentaa11y.com/#/native-criteria/controls/button",
+    "lang": "en"
+  },
+  "material-android/CommonButton.md": {
+    "title": "CommonButton (Material Components for Android)",
+    "author": "Google (Material Components for Android)",
+    "url": "https://github.com/material-components/material-components-android/blob/67afef0e27938ac5bba2d51e4fb0a6420a971eb8/docs/components/CommonButton.md",
+    "lang": "en"
+  },
+  "material-android/FloatingActionButton.md": {
+    "title": "FloatingActionButton (Material Components for Android)",
+    "author": "Google (Material Components for Android)",
+    "url": "https://github.com/material-components/material-components-android/blob/67afef0e27938ac5bba2d51e4fb0a6420a971eb8/docs/components/FloatingActionButton.md",
+    "lang": "en"
+  },
+  "orange-guidelines/en/android/design/general-navigation.md": {
+    "title": "Android design - General navigation",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/a11y-guidelines/blob/053aca974abbd0920f86cc9d0a0ba42df7288cbe/src/en/mobile/android/design/general-navigation.md",
+    "lang": "en"
+  },
+  "orange-guidelines/en/android/development/vocal-navigation.md": {
+    "title": "Android develop - Vocal navigation",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/a11y-guidelines/blob/053aca974abbd0920f86cc9d0a0ba42df7288cbe/src/en/mobile/android/development/vocal-navigation.md",
+    "lang": "en"
+  },
+  "orange-guidelines/en/android/test/manual-testing.md": {
+    "title": "Android - Manual tests: use cases",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/a11y-guidelines/blob/053aca974abbd0920f86cc9d0a0ba42df7288cbe/src/en/mobile/android/test/manual-testing.md",
+    "lang": "en"
+  },
+  "orange-guidelines/en/ios/design.md": {
+    "title": "iOS design criteria",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/a11y-guidelines/blob/053aca974abbd0920f86cc9d0a0ba42df7288cbe/src/en/mobile/ios/design.md",
+    "lang": "en"
+  },
+  "orange-guidelines/en/ios/development.md": {
+    "title": "iOS developer guide",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/a11y-guidelines/blob/053aca974abbd0920f86cc9d0a0ba42df7288cbe/src/en/mobile/ios/development.md",
+    "lang": "en"
+  },
+  "orange-guidelines/fr/android/conception/navigation-generale.md": {
+    "title": "Android designer - Navigation générale",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/a11y-guidelines/blob/053aca974abbd0920f86cc9d0a0ba42df7288cbe/src/fr/mobile/android/conception/navigation-generale.md",
+    "lang": "fr"
+  },
+  "orange-guidelines/fr/android/test/test-manuel.md": {
+    "title": "Android - Les tests manuels : mise en situation",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/a11y-guidelines/blob/053aca974abbd0920f86cc9d0a0ba42df7288cbe/src/fr/mobile/android/test/test-manuel.md",
+    "lang": "fr"
+  },
+  "orange-guidelines/fr/ios/conception.md": {
+    "title": "Les critères de conception iOS",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/a11y-guidelines/blob/053aca974abbd0920f86cc9d0a0ba42df7288cbe/src/fr/mobile/ios/conception.md",
+    "lang": "fr"
+  },
+  "orange-guidelines/fr/ios/developpement.md": {
+    "title": "Guide pour les développeurs iOS",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/a11y-guidelines/blob/053aca974abbd0920f86cc9d0a0ba42df7288cbe/src/fr/mobile/ios/developpement.md",
+    "lang": "fr"
+  },
+  "research/apple-forums-736723.md": {
+    "title": "Can I enable (at least in VoiceOver) a subcomponent, when the parent container has been disabled? (Apple Developer Forums, thread 736723)",
+    "author": "forum user \"ARandomDev\"",
+    "url": "https://developer.apple.com/forums/thread/736723",
+    "lang": "en"
+  },
+  "research/apple-forums-770219.md": {
+    "title": "Accessibility Localization Questions (Apple Developer Forums, thread 770219)",
+    "author": "forum user \"below\" (question); Ziqiao Chen, Apple Worldwide Developer Relations (accepted answer)",
+    "url": "https://developer.apple.com/forums/thread/770219",
+    "lang": "en"
+  },
+  "research/apple-techtalk-111433.md": {
+    "title": "Prepare your app for Accessibility Nutrition Labels (Tech Talk 111433, transcript)",
+    "author": "Apple",
+    "url": "https://developer.apple.com/videos/play/tech-talks/111433/",
+    "lang": "en"
+  },
+  "research/disic-guide-lecteurs-ecran-button.md": {
+    "title": "Button - Guide sur les lecteurs d'écran",
+    "author": "DISIC (French government digital service), Guide sur les lecteurs d'écran",
+    "url": "https://disic.github.io/guide-lecteurs_ecran/6-button.html",
+    "lang": "fr"
+  },
+  "research/fabernovel-accessibilite-ios-2017.md": {
+    "title": "L'accessibilité des applications iOS",
+    "author": "Pierre Felgines (Fabernovel)",
+    "url": "https://www.fabernovel.com/contenu/laccessibilite-des-applications-ios",
+    "lang": "fr"
+  },
+  "talkback-help/6006598.en.md": {
+    "title": "Navigate your device with TalkBack",
+    "author": "Google",
+    "url": "https://support.google.com/accessibility/android/answer/6006598?hl=en",
+    "lang": "en"
+  },
+  "talkback-help/6151827.en.md": {
+    "title": "Use TalkBack gestures",
+    "author": "Google",
+    "url": "https://support.google.com/accessibility/android/answer/6151827?hl=en",
+    "lang": "en"
+  },
+  "talkback-help/6151827.fr.md": {
+    "title": "Utiliser les gestes TalkBack",
+    "author": "Google",
+    "url": "https://support.google.com/accessibility/android/answer/6151827?hl=fr",
+    "lang": "fr"
+  },
+  "talkback-source/AccessibilityFocusHint.java.md": {
+    "title": "TalkBack source — AccessibilityFocusHint.java",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/java/com/google/android/accessibility/talkback/compositor/hint/AccessibilityFocusHint.java",
+    "lang": "en"
+  },
+  "talkback-source/AccessibilityNodeFeedbackUtils.java.md": {
+    "title": "TalkBack source — AccessibilityNodeFeedbackUtils.java",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/java/com/google/android/accessibility/talkback/compositor/AccessibilityNodeFeedbackUtils.java",
+    "lang": "en"
+  },
+  "talkback-source/CompositorUtils.java.md": {
+    "title": "TalkBack source — CompositorUtils.java",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/java/com/google/android/accessibility/talkback/compositor/CompositorUtils.java",
+    "lang": "en"
+  },
+  "talkback-source/EventTypeWindowContentChangedFeedbackRule.java.md": {
+    "title": "TalkBack source — EventTypeWindowContentChangedFeedbackRule.java",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/java/com/google/android/accessibility/talkback/compositor/rule/EventTypeWindowContentChangedFeedbackRule.java",
+    "lang": "en"
+  },
+  "talkback-source/GestureShortcutMapping.java.md": {
+    "title": "TalkBack source — GestureShortcutMapping.java",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/java/com/google/android/accessibility/talkback/gesture/GestureShortcutMapping.java",
+    "lang": "en"
+  },
+  "talkback-source/Role.java.md": {
+    "title": "TalkBack source — Role.java",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/utils/src/main/java/com/google/android/accessibility/utils/Role.java",
+    "lang": "en"
+  },
+  "talkback-source/RoleDescriptionExtractor.java.md": {
+    "title": "TalkBack source — RoleDescriptionExtractor.java",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/java/com/google/android/accessibility/talkback/compositor/roledescription/RoleDescriptionExtractor.java",
+    "lang": "en"
+  },
+  "talkback-source/TreeNodesDescription.java.md": {
+    "title": "TalkBack source — TreeNodesDescription.java",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/java/com/google/android/accessibility/talkback/compositor/roledescription/TreeNodesDescription.java",
+    "lang": "en"
+  },
+  "talkback-source/donottranslate.xml.md": {
+    "title": "TalkBack source — donottranslate.xml",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/res/values/donottranslate.xml",
+    "lang": "en"
+  },
+  "talkback-source/strings_compositor.en.xml.md": {
+    "title": "TalkBack source — strings_compositor.xml",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/res/values/strings_compositor.xml",
+    "lang": "en"
+  },
+  "talkback-source/strings_compositor.fr-rCA.xml.md": {
+    "title": "TalkBack source — strings_compositor.xml",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/res/values-fr-rCA/strings_compositor.xml",
+    "lang": "fr"
+  },
+  "talkback-source/strings_compositor.fr.xml.md": {
+    "title": "TalkBack source — strings_compositor.xml",
+    "author": "Google",
+    "url": "https://github.com/google/talkback/blob/229212fdf5842191d0a93fc95d9ca1423b346866/talkback/src/main/res/values-fr/strings_compositor.xml",
+    "lang": "fr"
+  },
+  "va11ydette/criteres-wcag-android-en.md": {
+    "title": "La Va11ydette — criteres-wcag-android-en",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/La-Va11ydette/blob/91d62682a23fe3ac31f497621d236615ea4901af/json/criteres-wcag-android-en.json",
+    "lang": "en"
+  },
+  "va11ydette/criteres-wcag-android-fr.md": {
+    "title": "La Va11ydette — criteres-wcag-android-fr",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/La-Va11ydette/blob/91d62682a23fe3ac31f497621d236615ea4901af/json/criteres-wcag-android-fr.json",
+    "lang": "fr"
+  },
+  "va11ydette/criteres-wcag-ios-en.md": {
+    "title": "La Va11ydette — criteres-wcag-ios-en",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/La-Va11ydette/blob/91d62682a23fe3ac31f497621d236615ea4901af/json/criteres-wcag-ios-en.json",
+    "lang": "en"
+  },
+  "va11ydette/criteres-wcag-ios-fr.md": {
+    "title": "La Va11ydette — criteres-wcag-ios-fr",
+    "author": "Orange",
+    "url": "https://github.com/Orange-OpenSource/La-Va11ydette/blob/91d62682a23fe3ac31f497621d236615ea4901af/json/criteres-wcag-ios-fr.json",
+    "lang": "fr"
+  },
+  "voiceover-guide/use-voiceover-gestures-iph3e2e2281.en.md": {
+    "title": "Use VoiceOver gestures on iPhone",
+    "author": "Apple",
+    "url": "https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/ios",
+    "lang": "en"
+  },
+  "voiceover-guide/use-voiceover-gestures-iph3e2e2281.fr.md": {
+    "title": "Utiliser les gestes VoiceOver sur l’iPhone",
+    "author": "Apple",
+    "url": "https://support.apple.com/fr-fr/guide/iphone/iph3e2e2281/ios",
+    "lang": "fr"
+  },
+  "w3c-understanding-wcag22/contrast-minimum.md": {
+    "title": "Understanding Success Criterion 1.4.3: Contrast (Minimum)",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/focus-order.md": {
+    "title": "Understanding Success Criterion 2.4.3: Focus Order",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/focus-visible.md": {
+    "title": "Understanding Success Criterion 2.4.7: Focus Visible",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/headings-and-labels.md": {
+    "title": "Understanding Success Criterion 2.4.6: Headings and Labels",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/keyboard.md": {
+    "title": "Understanding Success Criterion 2.1.1: Keyboard",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/label-in-name.md": {
+    "title": "Understanding Success Criterion 2.5.3: Label in Name",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/name-role-value.md": {
+    "title": "Understanding Success Criterion 4.1.2: Name, Role, Value",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/non-text-content.md": {
+    "title": "Understanding Success Criterion 1.1.1: Non-text Content",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/non-text-contrast.md": {
+    "title": "Understanding Success Criterion 1.4.11: Non-text Contrast",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/pointer-cancellation.md": {
+    "title": "Understanding Success Criterion 2.5.2: Pointer Cancellation",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/resize-text.md": {
+    "title": "Understanding Success Criterion 1.4.4: Resize Text",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/target-size-enhanced.md": {
+    "title": "Understanding Success Criterion 2.5.5: Target Size (Enhanced)",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/target-size-minimum.md": {
+    "title": "Understanding Success Criterion 2.5.8: Target Size (Minimum)",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+    "lang": "en"
+  },
+  "w3c-understanding-wcag22/use-of-color.md": {
+    "title": "Understanding Success Criterion 1.4.1: Use of Color",
+    "author": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+    "lang": "en"
+  },
+  "w3c-wcag22-fr/wcag22-fr.md": {
+    "title": "Règles pour l’accessibilité des contenus web (WCAG) 2.2",
+    "author": "W3C",
+    "url": "https://www.w3.org/Translations/WCAG22-fr-20260922/",
+    "lang": "fr"
+  },
+  "w3c-wcag22/wcag22.md": {
+    "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+    "author": "W3C",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "lang": "en"
+  },
+  "w3c-wcag2ict/wcag2ict-22.md": {
+    "title": "Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)",
+    "author": "W3C",
+    "url": "https://www.w3.org/TR/wcag2ict-22/",
+    "lang": "en"
+  },
+  "w3c-wcag2mobile/wcag2mobile-22.md": {
+    "title": "Guidance on Applying WCAG 2.2 to Mobile Applications (WCAG2Mobile)",
+    "author": "W3C",
+    "url": "https://www.w3.org/TR/wcag2mobile-22/",
+    "lang": "en"
+  }
+}

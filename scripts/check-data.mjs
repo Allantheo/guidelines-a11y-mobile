@@ -14,6 +14,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { cellsIncomplete, resolveDifference } from '../src/lib/platform-differences.js'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const SOURCES = join(ROOT, 'sources')
@@ -45,7 +46,12 @@ const sourceText = (file) => {
   return fileCache.get(file)
 }
 
+// Public title, author and link of each source file (the UI never shows the internal path).
+const sourceMeta = JSON.parse(readFileSync(join(ROOT, 'data/sources.json'), 'utf8'))
+
 function checkRef(where, r) {
+  const m = sourceMeta[r.file]
+  if (!m?.title || !m?.author) err(where, `${r.file} has no title or author in data/sources.json (run npm run sources:meta)`)
   for (const k of ['file', 'section', 'quote', 'authority']) if (!r[k]) err(where, `ref without ${k}`)
   if (r.authority && !AUTHORITIES.includes(r.authority)) err(where, `ref authority "${r.authority}" is not one of ${AUTHORITIES.join(', ')}`)
   if (!r.file || !r.quote) return
@@ -129,6 +135,20 @@ for (const f of readdirSync(compDir).filter((f) => f.endsWith('.json'))) {
     if (!['claude', 'owner'].includes(k.decidedBy)) err(where, `keyCriteria ${k.sc}: decidedBy must be "claude" or "owner"`)
   }
   if (d.keyCriteria && (d.keyCriteria.length < 4 || d.keyCriteria.length > 5)) err(where, `keyCriteria must have 4 to 5 items`)
+  // iOS / Android differences: each pointer resolves to a value on both platforms, each with refs.
+  const diffIds = new Set()
+  for (const r of d.platformDifferences ?? []) {
+    const w = `platformDifferences ${r.id}`
+    if (!r.id || diffIds.has(r.id)) err(where, `${w}: missing or duplicate id`)
+    diffIds.add(r.id)
+    if (!r.aspect?.en || !r.aspect?.fr) err(where, `${w}: aspect needs en and fr`)
+    if (!r.reason?.en || !r.reason?.fr) err(where, `${w}: no reason`)
+    if (!['claude', 'owner'].includes(r.decidedBy)) err(where, `${w}: decidedBy must be "claude" or "owner"`)
+    const cells = resolveDifference(d, r.source ?? '')
+    if (!cells) err(where, `${w}: source "${r.source}" does not resolve`)
+    else if (cellsIncomplete(cells)) err(where, `${w}: a platform is NOT COVERED or not applicable (not a confirmed difference)`)
+    else for (const [pl, list] of Object.entries(cells)) list.forEach((c, i) => { if (!c.refs.length) err(where, `${w}: ${pl} cell ${i + 1} has no refs`) })
+  }
   for (const p of d.essentials ?? []) {
     const [kind, key] = p.split(':')
     const list = kind === 'wcag' ? d.wcag.map((c) => c.sc) : kind === 'responsibility' ? d.responsibility.map((r) => r.id) : kind === 'mistake' ? d.commonMistakes.map((m) => m.id) : []

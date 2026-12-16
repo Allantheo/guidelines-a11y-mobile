@@ -13,6 +13,7 @@ import AnnotatedMockup from '../components/AnnotatedMockup.jsx'
 import { ComponentIcon, UiIcon } from '../components/Icons.jsx'
 import { formatDate, tileClass } from '../components/Catalog.jsx'
 import { criterionPath, getCriterion } from '../lib/wcag.js'
+import { PLATFORMS, platformDifferences } from '../lib/platform-differences.js'
 import NotFound from './NotFound.jsx'
 
 const NAV_FIELDS = ['reach', 'activate', 'focusOrder', 'focusOnAppear', 'focusOnDismiss', 'customActions']
@@ -20,6 +21,8 @@ const SR_FIELDS = ['name', 'role', 'state', 'value', 'hint', 'exampleAnnouncemen
 const designish = (v) => v === 'design' || v === 'all'
 /** Sections of the Summary view, in display order. */
 const SUMMARY_ORDER = ['try', 'essentials', 'hears', 'key-criteria']
+/** Heading id of the iOS / Android differences, shown when the platform selector is on "Both". */
+const DIFFS_ID = 'platform-differences'
 const criterionVisible = (c, v) => inView(c.audience, v) || (c.thresholds ?? []).some((t) => inView(t.audience, v))
 const visibleMistakes = (d, v, p) =>
   d.commonMistakes.filter((m) => (!m.platforms || m.platforms.includes(p)) && inView(m.audience, v))
@@ -91,8 +94,12 @@ export default function ComponentPage() {
 
 function ComponentContent({ data }) {
   const { t, tn, loc, lang } = useI18n()
-  const { platform } = usePlatform()
+  const { platform, selection, setPlatform } = usePlatform()
   const { view, setView } = useView()
+  // "Both" (third platform option): the page shows only the iOS / Android differences table.
+  const hasDiffs = platformDifferences(data).length > 0
+  const both = selection === 'both' && hasDiffs
+  const [focusDiffs, setFocusDiffs] = useState(false)
   const h1Ref = usePage(loc(data.name), loc(data.tagline))
   const { hash, key } = useLocation()
   const [announce, setAnnounce] = useState('')
@@ -103,8 +110,10 @@ function ComponentContent({ data }) {
   const visible = sectionsFor(data, view, platform)
 
   // Every component page opens on Summary (the page is keyed by component id, so this runs on each open).
+  // Never on the differences-only view either: "Both" left on another page returns to its single platform.
   useLayoutEffect(() => {
     setView('summary')
+    if (selection === 'both') setPlatform(platform)
     setReady(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -116,6 +125,15 @@ function ComponentContent({ data }) {
     const target = decodeURIComponent(hash.slice(1))
     if (resolveHashAlias(target) !== target) return // old id: redirected by useHashTarget first
     if (document.getElementById(target)) return
+    // A link never opens the differences-only view: "Both" is chosen with the selector or the Summary button.
+    if (target === DIFFS_ID) return
+    // Under Both, an item of the reference is not displayed: return to the last single platform.
+    if (both) {
+      setPlatform(platform)
+      if (view !== 'all') setView('all')
+      setPending(target)
+      return
+    }
     const card = target.replace(/^resp-/, 'do-').replace(/^mistake-/, 'dont-')
     if (card !== target && goToTarget(card)) return
     if (view !== 'all') {
@@ -129,7 +147,7 @@ function ComponentContent({ data }) {
       goToTarget(pending)
       setPending(null)
     }
-  }, [pending, view])
+  }, [pending, view, selection])
 
   // Focus stays on the view control; the new content is announced through a live region.
   const changeView = (v) => {
@@ -138,8 +156,19 @@ function ComponentContent({ data }) {
     setAnnounce(tn('view.announce', n, { view: t(`view.${v}`) }))
   }
   const announcePlatform = (p) => {
-    setAnnounce(tn('platform.announce', sectionsFor(data, view, p).length, { platform: t(`platform.${p}`) }))
+    const n = p === 'both' ? 1 : sectionsFor(data, view, p).length
+    setAnnounce(tn('platform.announce', n, { platform: t(`platform.${p}`) }))
   }
+  // "Compare iOS and Android" (Summary): the button disappears with the Summary content, so focus moves to the table's heading.
+  const compare = () => {
+    setPlatform('both')
+    setFocusDiffs(true)
+  }
+  useLayoutEffect(() => {
+    if (!focusDiffs) return
+    goToTarget(DIFFS_ID)
+    setFocusDiffs(false)
+  }, [focusDiffs, selection])
   // "View the full reference": the button disappears with the Summary, so focus moves to the first section heading of All.
   const showFull = () => {
     changeView('all')
@@ -180,7 +209,10 @@ function ComponentContent({ data }) {
               {loc(data.name)}
             </h1>
           </div>
-          <p className="mt-5 max-w-3xl text-lg text-muted">{loc(data.overview.description)}</p>
+          {/* One intro under the title: the tagline in Summary (content.md §3.9), the full sourced description elsewhere. */}
+          <p className="mt-5 max-w-3xl text-lg text-muted">
+            {loc(view === 'summary' && data.overview.tagline ? data.overview.tagline : data.overview.description)}
+          </p>
           <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
             <span className="font-semibold text-ink">{tn('page.criteria', data.wcag.length)}</span>
             <span>{t('catalog.updated', { date: formatDate(data.updated, lang) })}</span>
@@ -194,14 +226,25 @@ function ComponentContent({ data }) {
         <div className="mt-8 flex flex-wrap gap-4 rounded-2xl border border-line bg-white/70 p-4 sm:p-5">
           {/* Platform first, then the view: a dropdown below 768 px, a radio group above. Only one view control is displayed at a time.
               The two groups wrap onto separate rows when they do not fit side by side (tablet, large text). */}
-          <PlatformSwitch className="w-full min-w-0 md:w-64" onSwitch={announcePlatform} />
-          <Dropdown className="w-full min-w-0 md:hidden" legend={t('view.legend')} value={view} onChange={changeView} options={viewOptions} />
-          <Segmented className="min-w-0 grow basis-[28rem] max-md:hidden" legend={t('view.legend')} value={view} onChange={changeView} options={viewOptions} />
+          <PlatformSwitch className="w-full min-w-0 md:w-80" onSwitch={announcePlatform} withBoth={hasDiffs} />
+          {/* Under Both there is only the differences table: no view to choose. */}
+          {!both && (
+            <>
+              <Dropdown className="w-full min-w-0 md:hidden" legend={t('view.legend')} value={view} onChange={changeView} options={viewOptions} />
+              <Segmented className="min-w-0 grow basis-[28rem] max-md:hidden" legend={t('view.legend')} value={view} onChange={changeView} options={viewOptions} />
+            </>
+          )}
           <output aria-live="polite" className="sr-only">
             {announce}
           </output>
         </div>
 
+{both ? (
+          <Section id={DIFFS_ID} title={t('diff.heading')}>
+            <PlatformDifferences data={data} />
+          </Section>
+        ) : (
+          <>
         {/* Table of contents: a collapsed disclosure below 768 px (content starts sooner), pills above. Only one list is displayed at a time. */}
         <nav aria-label={t('toc.label')} className="mt-6">
           <details className="group rounded-2xl border border-line-strong bg-white md:hidden">
@@ -237,10 +280,6 @@ function ComponentContent({ data }) {
           </ul>
         </nav>
 
-        {view === 'summary' && data.overview.tagline && (
-          <p className="mt-12 max-w-3xl text-2xl font-bold [overflow-wrap:anywhere]">{loc(data.overview.tagline)}</p>
-        )}
-
         {visible.map((s) => (
           <Section key={s.id} id={s.id} title={t(`section.${s.key}`)} suffix={suffix(s)}>
             <SectionBody id={s.id} data={data} view={view} platform={platform} />
@@ -248,7 +287,7 @@ function ComponentContent({ data }) {
         ))}
 
         {view === 'summary' && (
-          <div className="mt-16">
+          <div className="mt-16 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={showFull}
@@ -257,7 +296,19 @@ function ComponentContent({ data }) {
               {t('summary.full')}
               <UiIcon name="chevron" className="size-5 shrink-0" strokeWidth={2.5} />
             </button>
+            {/* Selects "Both" in the platform selector, then focus moves to the differences heading. */}
+            {hasDiffs && (
+              <button
+                type="button"
+                onClick={compare}
+                className="inline-flex min-h-14 max-w-full items-center rounded-xl border-2 border-ink bg-white px-6 text-lg font-bold text-ink hover:bg-cream [overflow-wrap:anywhere]"
+              >
+                {t('summary.differences')}
+              </button>
+            )}
           </div>
+        )}
+          </>
         )}
       </article>
     </div>
@@ -429,6 +480,71 @@ function SectionBody({ id, data, view, platform }) {
     default:
       return null
   }
+}
+
+/**
+ * iOS / Android differences: only the aspects that differ (data: platformDifferences), each cell being the
+ * existing data field with its refs. Ignores the platform selector. Below 768 px the table reflows into
+ * stacked rows; as in the thresholds table, the native roles are restated because changing the display of
+ * table elements drops their semantics in WebKit.
+ */
+function PlatformDifferences({ data }) {
+  const { t, loc } = useI18n()
+  const captionId = useId()
+  const rows = platformDifferences(data)
+  return (
+    <>
+      <p className="max-w-3xl text-muted">{t('diff.intro')}</p>
+      <div className="relative mt-5 rounded-2xl border border-line bg-white">
+        <table role="table" aria-labelledby={captionId} className="block w-full border-collapse text-left text-sm md:table md:table-fixed">
+          {/* Visually hidden: the h2 above says the same; the caption still names the table for screen readers. */}
+          <caption id={captionId} className="sr-only">
+            {t('diff.caption', { name: loc(data.name) })}
+          </caption>
+          <thead role="rowgroup" className="sr-only left-0 top-0 block md:not-sr-only md:table-header-group">
+            <tr role="row" className="border-b border-line-strong">
+              <th role="columnheader" scope="col" className="eyebrow p-3 md:w-1/5 md:px-4">
+                {t('diff.col.aspect')}
+              </th>
+              {PLATFORMS.map((p) => (
+                <th key={p} role="columnheader" scope="col" className="eyebrow p-3 md:px-4">
+                  {t(`platform.${p}`)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody role="rowgroup" className="block md:table-row-group">
+            {rows.map((r) => (
+              <tr role="row" key={r.id} id={`diff-${r.id}`} className="block border-b border-line px-3 py-3 align-top last:border-b-0 md:table-row md:p-0">
+                <th role="rowheader" scope="row" className="block pb-1 font-bold [overflow-wrap:anywhere] md:table-cell md:p-3 md:px-4">
+                  {loc(r.aspect)}
+                </th>
+                {PLATFORMS.map((p) => (
+                  <td key={p} role="cell" className="block min-w-0 py-1 [overflow-wrap:anywhere] md:table-cell md:p-3 md:px-4">
+                    {/* Column name shown in the stacked layout only; assistive technologies get it from the column header. */}
+                    <span aria-hidden="true" className="eyebrow mb-1 block md:hidden">
+                      {t(`platform.${p}`)}
+                    </span>
+                    {r.cells[p].map((c, i) => (
+                      <div key={i} className={i > 0 ? 'mt-3' : undefined}>
+                        {c.kind && (
+                          <span className="mb-1 block">
+                            <Badge kind={c.kind}>{t(`badge.kind.${c.kind}`)}</Badge>
+                          </span>
+                        )}
+                        <Value value={c.value} code={c.code} platform={p} />
+                        <Refs refs={c.refs} platform={p} />
+                      </div>
+                    ))}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
 }
 
 function Section({ id, title, suffix, children }) {

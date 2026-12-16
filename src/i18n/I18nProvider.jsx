@@ -45,8 +45,9 @@ export function I18nProvider({ lang, children }) {
     [lang],
   )
 
-  /** Plural helper: uses "<key>.one" / "<key>.other". */
-  const tn = useCallback((key, n, vars) => t(`${key}.${n === 1 ? "one" : "other"}`, { ...vars, n }), [t])
+  /** Plural helper: "<key>.one" / "<key>.other", by the language's rules (French: 0 and 1 are singular). */
+  const plural = useMemo(() => new Intl.PluralRules(lang), [lang])
+  const tn = useCallback((key, n, vars) => t(`${key}.${plural.select(n) === 'one' ? 'one' : 'other'}`, { ...vars, n }), [t, plural])
 
   /** Picks the active language from a localized { en, fr } field. */
   const loc = useCallback((field) => (field && typeof field === 'object' ? field[lang] : field), [lang])

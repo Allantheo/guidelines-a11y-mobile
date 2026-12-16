@@ -10,6 +10,7 @@ import {
   isNotCovered,
   practitionerOnly,
   quoteLang,
+  sourceInfo,
 } from '../lib/components.js'
 import { UiIcon } from './Icons.jsx'
 
@@ -117,10 +118,11 @@ export function ConflictPanel({ id }) {
 }
 
 /** One data value: localized text, platform split, code, NOT COVERED or NOT_APPLICABLE. */
-export function Value({ value, code = false }) {
+/** `platform` overrides the platform selector (the iOS / Android differences table shows both). */
+export function Value({ value, code = false, platform: fixed }) {
   const { t, loc } = useI18n()
-  const { platform } = usePlatform()
-  const v = forPlatform(value, platform)
+  const { platform: selected } = usePlatform()
+  const v = forPlatform(value, fixed ?? selected)
   if (v === undefined || v === null) return null
   if (isNotCovered(v)) return <Badge kind="notCovered">{t('badge.notCovered')}</Badge>
   if (isNotApplicable(v)) return <NotApplicable value={v} />
@@ -165,9 +167,10 @@ function NotApplicable({ value }) {
 }
 
 /** Discreet, collapsed list of sources. Quotes keep their own language. */
-export function Refs({ refs: all }) {
+export function Refs({ refs: all, platform: fixed }) {
   const { tn, t } = useI18n()
-  const { platform } = usePlatform()
+  const { platform: selected } = usePlatform()
+  const platform = fixed ?? selected
   // A ref tagged with a platform is hidden on the other platform.
   const refs = all?.filter((r) => !r.platform || r.platform === platform)
   if (!refs?.length) return null
@@ -182,7 +185,7 @@ export function Refs({ refs: all }) {
           <li key={i}>
             <div className="flex flex-wrap items-center gap-2">
               <AuthorityBadge authority={r.authority} />
-              <code className="break-all font-mono text-xs text-muted">{r.file}</code>
+              <SourceName file={r.file} />
               {r.locale && (
                 <span className="rounded-md border border-line-strong bg-white px-2 py-0.5 text-xs font-bold text-ink">
                   {t(`region.${r.locale}`)}
@@ -200,6 +203,29 @@ export function Refs({ refs: all }) {
         ))}
       </ul>
     </details>
+  )
+}
+
+/**
+ * A source's public title (linked to its original when known) and its author or organization.
+ * The internal file path is never shown (data/sources.json, scripts/build-source-meta.mjs).
+ */
+export function SourceName({ file, className = '' }) {
+  const s = sourceInfo(file)
+  if (!s) return null
+  return (
+    <span className={`min-w-0 text-xs [overflow-wrap:anywhere] ${className}`}>
+      {s.url ? (
+        <a href={s.url} lang={s.lang} className="font-semibold text-ink underline">
+          {s.title}
+        </a>
+      ) : (
+        <span lang={s.lang} className="font-semibold text-ink">
+          {s.title}
+        </span>
+      )}
+      <span className="text-muted"> · {s.author}</span>
+    </span>
   )
 }
 
@@ -266,19 +292,20 @@ export function Dropdown({ legend, options, value, onChange, className = '' }) {
 }
 
 /** iOS / Android switch. `onSwitch` lets the page announce what changed. */
-export function PlatformSwitch({ className = '', onSwitch }) {
+/** iOS / Android, plus "Both" (the differences table) when the component has differences to show. */
+export function PlatformSwitch({ className = '', onSwitch, withBoth = false }) {
   const { t } = useI18n()
-  const { platform, setPlatform } = usePlatform()
+  const { platform, selection, setPlatform } = usePlatform()
   return (
     <Segmented
       className={className}
       legend={t('platform.legend')}
-      value={platform}
+      value={withBoth ? selection : platform}
       onChange={(p) => {
         setPlatform(p)
         onSwitch?.(p)
       }}
-      options={['ios', 'android'].map((p) => ({ value: p, label: t(`platform.${p}`) }))}
+      options={(withBoth ? ['ios', 'android', 'both'] : ['ios', 'android']).map((p) => ({ value: p, label: t(`platform.${p}`) }))}
     />
   )
 }
