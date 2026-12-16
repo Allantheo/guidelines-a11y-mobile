@@ -5,8 +5,8 @@ import Catalog from '../components/Catalog.jsx'
 import { UiIcon } from '../components/Icons.jsx'
 
 export default function Home() {
-  const h1Ref = usePage(null)
   const { t } = useI18n()
+  const h1Ref = usePage(null, t('hero.subtitle'))
 
   return (
     <>

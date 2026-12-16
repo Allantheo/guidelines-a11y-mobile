@@ -1,5 +1,6 @@
 {
   "site.name": "Mobile a11y guide",
+  "site.description": "Mobile accessibility, component by component: WCAG 2.2, VoiceOver and TalkBack, with sources.",
   "nav.skip": "Skip to content",
   "nav.main": "Main",
   "nav.components": "Components",

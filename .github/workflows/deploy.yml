@@ -27,8 +27,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      # Known routes get their own index.html (scripts/route-pages.mjs, run by npm run build); 404.html covers unknown paths.
-      - run: cp dist/index.html dist/404.html
+      # npm run build prerenders every page in English and French (scripts/prerender.mjs) and writes 404.html for unknown paths.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

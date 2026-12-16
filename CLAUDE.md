@@ -42,7 +42,8 @@ When I don't say the mode, pick the lightest one that fits and tell me which one
 - The app is bilingual English / French:
   - accessibility content comes from the localized fields in `./data/components/*.json` (`docs/rules/content.md`, section 4);
   - UI strings (navigation, labels, buttons, legend titles, the translated `NOT COVERED BY SOURCES` marker) live in translation files, for example `./src/i18n/en.json` and `./src/i18n/fr.json`, never hard-coded in components;
-  - the user can switch language at any time; the choice is kept between visits and the current page stays the same;
+  - the URL sets the language: English at the site root, French under `/fr/` (every page is prerendered in both, `scripts/prerender.mjs`);
+  - the language switch is a link to the same page in the other language; it saves the choice, whose only use is to redirect the English home (`/`) to `/fr/` when French was saved (no other page redirects, and the browser language is never used);
   - every translation key must exist in both files.
 - Code, identifiers, file names and commit messages: English.
 

@@ -1,22 +1,25 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App.jsx'
-import { I18nProvider } from './i18n/I18nProvider.jsx'
-import { PlatformProvider } from './lib/platform.jsx'
-import { ViewProvider } from './lib/view.jsx'
+import Providers from './Providers.jsx'
+import { langFromPath } from './i18n/I18nProvider.jsx'
 import './index.css'
 
-createRoot(document.getElementById('root')).render(
+// English at the site root, French under /fr/: the router basename carries the language, so every link stays in it.
+const { lang, basename } = langFromPath(window.location.pathname)
+
+const app = (
   <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
-      <I18nProvider>
-        <PlatformProvider>
-          <ViewProvider>
-            <App />
-          </ViewProvider>
-        </PlatformProvider>
-      </I18nProvider>
+    <BrowserRouter basename={basename}>
+      <Providers lang={lang}>
+        <App />
+      </Providers>
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 )
+
+// Known routes are prerendered at build time (scripts/prerender.mjs): hydrate them. 404.html is an empty shell.
+const root = document.getElementById('root')
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

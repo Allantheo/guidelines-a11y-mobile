@@ -76,10 +76,7 @@ for (const lang of LANGS) {
     for (const [width, zoom] of SIZES) {
       for (const layer of path.includes('/components/') ? ['focus', 'both'] : [null]) {
         await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: false })
-        await send('Page.navigate', { url: `${BASE}/` })
-        await sleep(300)
-        await evaluate(`localStorage.setItem('lang', '${lang}')`)
-        await send('Page.navigate', { url: BASE + path })
+        await send('Page.navigate', { url: BASE + (lang === 'fr' ? `/fr${path}` : path) })
         await sleep(900)
         // Text zoom: the UI is sized in rem, so a larger root font size behaves like the browser's text-size setting.
         if (zoom !== 1) await evaluate(`document.documentElement.style.fontSize = '${zoom * 100}%'`)

@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { useI18n } from '../i18n/I18nProvider.jsx'
+import { LANG_KEY, pathInLang, useI18n } from '../i18n/I18nProvider.jsx'
 import { useHashTarget } from '../lib/useHashTarget.js'
+import { FOCUS_AFTER_SWITCH } from '../lib/usePage.js'
 import { UiIcon } from './Icons.jsx'
 
 export default function Layout() {
-  const { t, lang, setLang } = useI18n()
+  const { t, lang } = useI18n()
   const { pathname } = useLocation()
   const other = lang === 'en' ? 'fr' : 'en'
   useHashTarget()
@@ -135,18 +136,27 @@ export default function Layout() {
             </ul>
           </nav>
           <div className="flex shrink-0 justify-end md:grow md:basis-0">
-            {/* Mobile shows only the code ("EN"); the accessible name stays "English" / "Français", which contains it (2.5.3). */}
-            <button
-              type="button"
+            {/* A link to the same page in the other language (a page load: each language has its own URL).
+                Mobile shows only the code ("EN"); the accessible name stays "English" / "Français", which contains it (2.5.3). */}
+            <a
+              href={pathInLang(other, pathname)}
+              hrefLang={other}
               lang={other}
-              onClick={() => setLang(other)}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-line-strong bg-transparent px-3 text-sm font-bold hover:border-ink group-data-[compact]/header:px-1.5 md:px-4"
+              onClick={() => {
+                try {
+                  localStorage.setItem(LANG_KEY, other)
+                  sessionStorage.setItem(FOCUS_AFTER_SWITCH, '1')
+                } catch {
+                  /* storage unavailable: the new page loads without moving focus, and the choice is not saved */
+                }
+              }}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-line-strong bg-transparent px-3 text-sm font-bold text-ink no-underline hover:border-ink group-data-[compact]/header:px-1.5 md:px-4"
             >
               <span aria-hidden="true" className="text-xs font-extrabold uppercase md:text-muted">
                 {other}
               </span>
               <span className="max-md:sr-only">{t('lang.switch')}</span>
-            </button>
+            </a>
           </div>
         </div>
       </header>

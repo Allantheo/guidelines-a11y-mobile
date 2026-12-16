@@ -18,7 +18,7 @@ export default function WcagCriterion() {
 
 function CriterionContent({ c }) {
   const { t, loc } = useI18n()
-  const h1Ref = usePage(`${c.sc} ${loc(c.title)}`)
+  const h1Ref = usePage(`${c.sc} ${loc(c.title)}`, loc(c.intent?.text))
   const principle = principles.find((p) => p.n === c.principle)
   const used = componentsUsing(c.sc)
 

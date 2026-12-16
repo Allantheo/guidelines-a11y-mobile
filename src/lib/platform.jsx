@@ -1,27 +1,29 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState } from 'react'
 
 const KEY = 'platform'
 const PlatformContext = createContext(null)
 
 /** Selected platform (iOS / Android), shared by the catalog preview and component pages, kept between visits. */
 export function PlatformProvider({ children }) {
-  const [platform, setPlatform] = useState(() => {
+  // Prerendered pages show iOS; the stored choice is applied during hydration, before the first paint.
+  const [platform, setPlatformState] = useState('ios')
+  useLayoutEffect(() => {
     try {
       const v = localStorage.getItem(KEY)
-      if (v === 'ios' || v === 'android') return v
+      if (v === 'ios' || v === 'android') setPlatformState(v)
     } catch {
       /* storage unavailable */
     }
-    return 'ios'
-  })
-  useEffect(() => {
+  }, [])
+  const setPlatform = useCallback((v) => {
+    setPlatformState(v)
     try {
-      localStorage.setItem(KEY, platform)
+      localStorage.setItem(KEY, v)
     } catch {
       /* ignore */
     }
-  }, [platform])
-  const value = useMemo(() => ({ platform, setPlatform }), [platform])
+  }, [])
+  const value = useMemo(() => ({ platform, setPlatform }), [platform, setPlatform])
   return <PlatformContext.Provider value={value}>{children}</PlatformContext.Provider>
 }
 

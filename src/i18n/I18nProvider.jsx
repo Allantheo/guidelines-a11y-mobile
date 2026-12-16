@@ -1,31 +1,35 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo } from 'react'
 import en from './en.json'
 import fr from './fr.json'
 
 const DICTS = { en, fr }
-const STORAGE_KEY = 'lang'
 const I18nContext = createContext(null)
 
-function initialLang() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved === 'en' || saved === 'fr') return saved
-  } catch {
-    /* storage unavailable: fall back to the browser language */
-  }
-  return navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en'
+export const LANGS = ['en', 'fr']
+/** localStorage key of the language chosen with the switch. Its only use: the English home redirects to /fr/ when it is "fr" (scripts/prerender.mjs). */
+export const LANG_KEY = 'lang'
+const BASE = import.meta.env.BASE_URL // "/" or "/<repo>/", always with a trailing slash
+
+/**
+ * The language is part of the URL: English at the site root, French under /fr/.
+ * Returns the language and the router basename for a full pathname (BASE included).
+ */
+export function langFromPath(pathname) {
+  const rest = pathname.startsWith(BASE) ? pathname.slice(BASE.length) : ''
+  const lang = rest === 'fr' || rest.startsWith('fr/') ? 'fr' : 'en'
+  const root = BASE.replace(/\/$/, '')
+  return { lang, basename: lang === 'fr' ? `${root}/fr` : root || '/' }
 }
 
-export function I18nProvider({ children }) {
-  const [lang, setLangState] = useState(initialLang)
+/** Full URL path of a router pathname ("/wcag/1.4.3") in a language, with a trailing slash. */
+export function pathInLang(lang, pathname) {
+  const rest = pathname.replace(/^\/+/, '').replace(/\/*$/, '')
+  return `${BASE}${lang === 'fr' ? 'fr/' : ''}${rest ? `${rest}/` : ''}`
+}
 
+export function I18nProvider({ lang, children }) {
   useEffect(() => {
     document.documentElement.lang = lang
-    try {
-      localStorage.setItem(STORAGE_KEY, lang)
-    } catch {
-      /* ignore */
-    }
   }, [lang])
 
   const t = useCallback(
@@ -47,7 +51,7 @@ export function I18nProvider({ children }) {
   /** Picks the active language from a localized { en, fr } field. */
   const loc = useCallback((field) => (field && typeof field === 'object' ? field[lang] : field), [lang])
 
-  const value = useMemo(() => ({ lang, setLang: setLangState, t, tn, loc }), [lang, t, tn, loc])
+  const value = useMemo(() => ({ lang, t, tn, loc }), [lang, t, tn, loc])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 

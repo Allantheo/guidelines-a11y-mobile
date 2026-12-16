@@ -7,7 +7,7 @@ import { Badge } from '../components/data-ui.jsx'
 /** /wcag: the criteria used by the documented components, grouped by WCAG 2.2 principle. */
 export default function WcagList() {
   const { t, tn, loc } = useI18n()
-  const h1Ref = usePage(t('wcagPage.listTitle'))
+  const h1Ref = usePage(t('wcagPage.listTitle'), tn('wcagPage.listIntro', criteria.length))
   const groups = principles
     .map((p) => ({ ...p, items: criteria.filter((c) => c.principle === p.n) }))
     .filter((g) => g.items.length > 0)

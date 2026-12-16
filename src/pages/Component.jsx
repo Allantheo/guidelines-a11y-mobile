@@ -93,7 +93,7 @@ function ComponentContent({ data }) {
   const { t, tn, loc, lang } = useI18n()
   const { platform } = usePlatform()
   const { view, setView } = useView()
-  const h1Ref = usePage(loc(data.name))
+  const h1Ref = usePage(loc(data.name), loc(data.tagline))
   const { hash, key } = useLocation()
   const [announce, setAnnounce] = useState('')
   const [pending, setPending] = useState(null)

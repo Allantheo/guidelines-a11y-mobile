@@ -1,5 +1,6 @@
 {
   "site.name": "Guide a11y mobile",
+  "site.description": "L’accessibilité mobile, composant par composant : WCAG 2.2, VoiceOver et TalkBack, avec leurs sources.",
   "nav.skip": "Aller au contenu",
   "nav.main": "Principale",
   "nav.components": "Composants",

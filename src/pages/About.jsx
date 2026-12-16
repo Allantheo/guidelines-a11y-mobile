@@ -10,7 +10,7 @@ const FIELD_KEY = { navigationFocus: 'field', screenReader: 'field' }
 
 export default function About() {
   const { t } = useI18n()
-  const h1Ref = usePage(t('about.title'))
+  const h1Ref = usePage(t('about.title'), t('about.intro'))
 
   return (
     <div className="relative">
