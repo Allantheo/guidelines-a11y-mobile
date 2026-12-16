@@ -1,40 +1,112 @@
 import { useI18n } from '../i18n/I18nProvider.jsx'
-import { UiIcon } from './Icons.jsx'
 
-/** Decorative phone illustration: hidden from assistive technologies, no information of its own. */
+/* One phone-sized layer, drawn flat and laid down by an isometric projection. */
+const W = 172
+const H = 312
+const COS = 0.866
+const LEFT = 234 - ((W - H) * COS) / 2
+const iso = (y) => `matrix(${COS} 0.5 ${-COS} 0.5 ${LEFT} ${y})`
+
+function Layer({ y, fill, side, depth, children }) {
+  return (
+    <>
+      {Array.from({ length: depth }, (_, i) => (
+        <rect key={i} width={W} height={H} rx="26" fill={side} transform={iso(y + depth - i)} />
+      ))}
+      <g transform={iso(y)}>
+        <rect width={W} height={H} rx="26" fill={fill} />
+        {children}
+      </g>
+    </>
+  )
+}
+
+function Label({ y, title, text }) {
+  const x = LEFT + W * COS
+  const cy = y + W / 2
+  return (
+    <g fill="var(--color-ink)">
+      <path d={`M${x + 4} ${cy}h30`} stroke="var(--color-ink)" strokeWidth="1.6" />
+      <circle cx={x + 4} cy={cy} r="4" />
+      <text x={x + 42} y={cy + 1} fontSize="19" fontWeight="650">
+        {title}
+      </text>
+      <text className="max-xl:hidden" x={x + 42} y={cy + 23} fontSize="16" fill="var(--color-muted)">
+        {text}
+      </text>
+    </g>
+  )
+}
+
+/**
+ * Decorative illustration: a mobile screen split into layers, with accessibility as the base
+ * ("accessible by design"). Hidden from assistive technologies, no information of its own.
+ * The labels need room: titles from 1024 px, second lines from 1280 px; below, the layers are centred alone.
+ */
 export default function HeroIllustration() {
   const { t } = useI18n()
+  const muted = 'var(--color-line-strong)'
+  const accent = 'var(--color-accent)'
   return (
-    <div aria-hidden="true" className="relative mx-auto aspect-[5/4] w-full max-w-[34rem] select-none">
-      <svg viewBox="0 0 500 400" className="absolute inset-0 size-full" fill="none">
-        <ellipse cx="250" cy="200" rx="200" ry="150" stroke="var(--color-line)" strokeWidth="1" />
-        <ellipse cx="250" cy="200" rx="140" ry="185" stroke="var(--color-line)" strokeWidth="1" />
-        <path d="M425 70c10-8 18-6 22 2m-6-12 8 10-12 4" stroke="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <div aria-hidden="true" className="mx-auto w-full max-w-[40rem] select-none">
+      <svg viewBox="0 0 640 560" className="block h-auto w-full" fill="none" focusable="false">
+        <defs>
+          <filter id="hero-blur" filterUnits="userSpaceOnUse" x="-40" y="-40" width="720" height="680">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+          <clipPath id="hero-panel">
+            <rect width="640" height="560" rx="28" />
+          </clipPath>
+        </defs>
+        <rect width="640" height="560" rx="28" fill="var(--color-glow)" />
+        <g clipPath="url(#hero-panel)">
+          <g className="max-lg:translate-x-[85px]">
+            <g filter="url(#hero-blur)" opacity="0.28">
+              <rect width={W} height={H} rx="26" fill="var(--color-ink)" transform={iso(330)} />
+            </g>
+
+            {/* Base: accessibility */}
+            <Layer y={296} fill={accent} side="#063c42" depth={16}>
+              <circle cx="86" cy="234" r="64" stroke="#fff" strokeWidth="7" />
+              <g transform="translate(86 236) scale(0.7)" stroke="#fff" strokeWidth="17" strokeLinecap="round">
+                <circle cy="-57" r="15.5" fill="#fff" stroke="none" />
+                <path d="M-60-27Q0-11 60-27M-8.5 12-24 63M8.5 12 24 63" />
+                <path d="M-17-22h34v38h-34z" fill="#fff" stroke="none" />
+              </g>
+            </Layer>
+
+            {/* Structure: wireframe */}
+            <Layer y={162} fill="#fff" side="#b7cdd1" depth={7}>
+              <g stroke={accent} strokeWidth="2.2" strokeDasharray="7 5">
+                <rect x="16" y="20" width="140" height="84" rx="10" />
+                <rect x="16" y="122" width="140" height="20" rx="6" />
+                <rect x="16" y="154" width="98" height="20" rx="6" />
+                <rect x="16" y="192" width="140" height="38" rx="10" />
+                <rect x="16" y="250" width="140" height="42" rx="12" />
+              </g>
+            </Layer>
+
+            {/* Interface: finished screen */}
+            <Layer y={28} fill="#fff" side="var(--color-ink)" depth={12}>
+              <rect x="16" y="20" width="140" height="84" rx="10" fill="#b9d6d8" />
+              <circle cx="122" cy="48" r="13" fill="#e4673a" />
+              <path d="M16 94V84l38-34 32 30 18-14 52 32v-4a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10z" fill={accent} />
+              <rect x="16" y="124" width="124" height="14" rx="7" fill="var(--color-ink)" />
+              <rect x="16" y="150" width="92" height="10" rx="5" fill="#9aa5b3" />
+              <rect x="16" y="192" width="140" height="38" rx="10" stroke={muted} strokeWidth="2" />
+              <rect x="28" y="206" width="64" height="10" rx="5" fill="#9aa5b3" />
+              <rect x="16" y="250" width="140" height="42" rx="12" fill={accent} />
+              <rect x="56" y="266" width="60" height="10" rx="5" fill="#fff" />
+            </Layer>
+          </g>
+
+          <g className="max-lg:hidden">
+            <Label y={28} title={t('hero.layer.interface')} text={t('hero.layer.interfaceText')} />
+            <Label y={162} title={t('hero.layer.structure')} text={t('hero.layer.structureText')} />
+            <Label y={296} title={t('hero.layer.accessibility')} text={t('hero.layer.accessibilityText')} />
+          </g>
+        </g>
       </svg>
-
-      {/* Phone */}
-      <div className="absolute left-1/2 top-1/2 h-[86%] w-[42%] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border border-line-strong bg-white p-[7%] shadow-[0_24px_48px_-28px_rgb(20_24_31/0.35)]">
-        <div className="mx-auto h-3 w-1/3 rounded-full bg-ink" />
-        <p className="mt-[16%] text-[clamp(0.65rem,1.6vw,0.95rem)] font-extrabold">{t('hero.phone.title')}</p>
-        <div className="mt-[10%] h-[11%] rounded-lg border border-line-strong" />
-        <div className="mt-[7%] h-[11%] rounded-lg border border-line-strong" />
-        <div className="mt-[12%] flex h-[11%] items-center justify-center rounded-lg bg-accent text-on-accent text-[clamp(0.55rem,1.3vw,0.8rem)] font-extrabold">
-          {t('hero.phone.button')}
-        </div>
-      </div>
-
-      {/* Floating chips */}
-      <div className="absolute left-0 top-[18%] flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-[clamp(0.6rem,1.4vw,0.85rem)] font-bold shadow-[0_8px_20px_-12px_rgb(20_24_31/0.35)]">
-        <span className="inline-flex size-6 items-center justify-center rounded-md bg-ink text-white">
-          <UiIcon name="speaker" className="size-4" />
-        </span>
-        {t('hero.chip.voiceover')}
-        <span className="rounded-md bg-ok-soft px-1.5 text-[0.85em] text-ok">{t('hero.chip.on')}</span>
-      </div>
-      <div className="absolute bottom-[22%] right-0 flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-[clamp(0.6rem,1.4vw,0.85rem)] font-bold shadow-[0_8px_20px_-12px_rgb(20_24_31/0.35)]">
-        <span className="inline-block size-5 rounded-md border-2 border-focus" />
-        {t('hero.chip.focus')}
-      </div>
     </div>
   )
 }
