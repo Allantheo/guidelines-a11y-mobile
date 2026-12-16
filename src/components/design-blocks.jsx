@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { usePlatform, SCREEN_READER } from '../lib/platform.jsx'
@@ -299,6 +299,8 @@ export function TryIt({ demo }) {
   const { t, loc } = useI18n()
   const [count, setCount] = useState(0)
   const buttonRef = useRef(null)
+  const [infoOpen, setInfoOpen] = useState(false)
+  const infoId = useId()
   if (demo?.type !== 'button') return null
   return (
     <div className="card overflow-hidden">
@@ -306,7 +308,21 @@ export function TryIt({ demo }) {
         <span className="rounded-full border border-ink bg-white px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide">
           {t('try.badge')}
         </span>
-        <span className="text-muted">{t('try.note')}</span>
+        {/* Disclosure: the panel stays in the DOM order right after its button. */}
+        <button
+          type="button"
+          aria-expanded={infoOpen}
+          aria-controls={infoId}
+          onClick={() => setInfoOpen((o) => !o)}
+          className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full px-2 text-sm font-bold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink [overflow-wrap:anywhere]"
+        >
+          <UiIcon name="help" className="size-4 shrink-0" />
+          {t('try.info')}
+          <UiIcon name="chevron" className={`size-3.5 shrink-0 motion-safe:transition-transform ${infoOpen ? 'rotate-90' : ''}`} strokeWidth={2.5} />
+        </button>
+        <p id={infoId} hidden={!infoOpen} className="w-full text-muted">
+          {t('try.note')}
+        </p>
       </div>
       <div className="flex flex-col items-center gap-4 px-4 py-10 sm:px-6">
         <button
