@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { usePlatform } from '../lib/platform.jsx'
 import { anchors, forPlatform, inView } from '../lib/components.js'
-import { Badge, DesignText, Flags, Refs, Segmented, Value } from './data-ui.jsx'
+import { Badge, DesignText, Flags, ContextLabel, ItemScope, Refs, Segmented, Value } from './data-ui.jsx'
 import { UiIcon } from './Icons.jsx'
 
 /*
@@ -166,6 +166,7 @@ export default function AnnotatedMockup({ example, view }) {
                 {t('layer.focus')} <span className="font-semibold text-muted">· {t(`platform.${platform}`)}</span>
               </h3>
               <div className="card mt-3 p-5">
+                <ItemScope value={t('layer.focus')}>
                 <DesignText
                   design={design}
                   summary={fo.designSummary}
@@ -179,6 +180,7 @@ export default function AnnotatedMockup({ example, view }) {
                   }
                 />
                 <Flags node={fo} />
+                </ItemScope>
               </div>
               <ol className="mt-3 grid gap-2">
                 {fo.stops.map((s) => {
@@ -236,13 +238,13 @@ export default function AnnotatedMockup({ example, view }) {
                 {t('layer.properties')} <span className="font-semibold text-muted">· {t(`platform.${platform}`)}</span>
               </h3>
               <ul className="mt-3 grid gap-3">
-                {props.map((a) => {
+                {props.map((a, i) => {
                   const st = ANNOTATION_STYLE[a.type] ?? ANNOTATION_STYLE.value
                   const on = active === `prop:${a.id}`
                   const shownText = design && a.designSummary ? a.designSummary.text : a.spec
                   return (
+                    <ItemScope key={a.id} value={`${t('layer.properties')}, ${i + 1}`}>
                     <li
-                      key={a.id}
                       id={anchors.annotation(a.id)}
                       tabIndex={-1}
                       className={`card p-5 ${on ? 'border-2 border-accent-edge shadow-[0_0_0_4px_var(--color-accent-soft)]' : ''}`}
@@ -267,7 +269,7 @@ export default function AnnotatedMockup({ example, view }) {
                         <details className="group mt-2">
                           <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink max-w-full [overflow-wrap:anywhere]">
                             <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
-                            {t('details')}
+                            <ContextLabel label={t('details')} />
                           </summary>
                           <div className="mt-2 rounded-2xl border border-line bg-white p-3 text-sm">
                             <p>
@@ -296,6 +298,7 @@ export default function AnnotatedMockup({ example, view }) {
                         <span className="sr-only">{t('example.showPropSuffix', { type: typeLabel(a), target: loc(a.target) })}</span>
                       </button>
                     </li>
+                    </ItemScope>
                   )
                 })}
               </ul>

@@ -6,7 +6,7 @@ import { usePlatform, SCREEN_READER } from '../lib/platform.jsx'
 import { useView, VIEWS } from '../lib/view.jsx'
 import { goToTarget, resolveHashAlias } from '../lib/useHashTarget.js'
 import { anchors, doDont, getComponent, inView, isNotCovered, needsReviewItems, refsForField } from '../lib/components.js'
-import { Badge, ConflictsContext, DesignText, Dropdown, FieldRow, Flags, PlatformSwitch, Refs, Segmented, Value } from '../components/data-ui.jsx'
+import { Badge, ConflictsContext, DesignText, Dropdown, FieldRow, Flags, ItemScope, PlatformSwitch, Refs, Segmented, Value } from '../components/data-ui.jsx'
 import { DoDontGrid, Essentials, HearsBubble, TryIt } from '../components/design-blocks.jsx'
 import { AnnouncementBody, AnnouncementList, AnnouncementStatus } from '../components/Announcements.jsx'
 import AnnotatedMockup from '../components/AnnotatedMockup.jsx'
@@ -322,6 +322,7 @@ function SectionBody({ id, data, view, platform }) {
   switch (id) {
     case 'overview':
       return (
+        <ItemScope value={t('overview.native')}>
         <div className="card p-4 sm:p-6">
           <h3 className="eyebrow">{t('overview.native')}</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
@@ -333,6 +334,7 @@ function SectionBody({ id, data, view, platform }) {
           </ul>
           <Refs refs={data.overview.refs} />
         </div>
+        </ItemScope>
       )
     case 'essentials':
       return (
@@ -399,11 +401,12 @@ function SectionBody({ id, data, view, platform }) {
       )
     case 'responsibility':
       return (
-        <div className="grid gap-4 md:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2">
           {data.responsibility
             .filter((r) => inView(r.audience, view))
-            .map((r) => (
-              <div key={r.id} id={anchors.responsibility(r.id)} tabIndex={-1} className="card p-4 sm:p-6">
+            .map((r, i) => (
+              <ItemScope key={r.id} value={`${t('section.responsibility')}, ${i + 1}`}>
+              <li id={anchors.responsibility(r.id)} tabIndex={-1} className="card p-4 sm:p-6">
                 <h3 className="text-lg font-extrabold">{loc(r.aspect)}</h3>
                 <dl className="mt-3 space-y-3 text-sm">
                   <div>
@@ -427,15 +430,17 @@ function SectionBody({ id, data, view, platform }) {
                 </dl>
                 <Flags node={r} />
                 <Refs refs={r.refs} />
-              </div>
+              </li>
+              </ItemScope>
             ))}
-        </div>
+        </ul>
       )
     case 'mistakes':
       return (
         <ul className="grid gap-3">
-          {visibleMistakes(data, view, platform).map((m) => (
-            <li key={m.id} id={anchors.mistake(m.id)} tabIndex={-1} className="card flex gap-3 p-4 sm:gap-4 sm:p-5">
+          {visibleMistakes(data, view, platform).map((m, i) => (
+            <ItemScope key={m.id} value={`${t('section.commonMistakes')}, ${i + 1}`}>
+            <li id={anchors.mistake(m.id)} tabIndex={-1} className="card flex gap-3 p-4 sm:gap-4 sm:p-5">
               <span
                 aria-hidden="true"
                 className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg border border-danger bg-danger-soft text-sm font-extrabold text-danger"
@@ -450,6 +455,7 @@ function SectionBody({ id, data, view, platform }) {
                 <Refs refs={m.refs} />
               </div>
             </li>
+            </ItemScope>
           ))}
         </ul>
       )
@@ -474,7 +480,9 @@ function SectionBody({ id, data, view, platform }) {
                 </li>
               ))}
           </ol>
-          <Refs refs={data.testing.refs} />
+          <ItemScope value={t('testing.with', { sr: t(`sr.${sr}`) })}>
+            <Refs refs={data.testing.refs} />
+          </ItemScope>
         </div>
       )
     default:
@@ -526,7 +534,8 @@ function PlatformDifferences({ data }) {
                       {t(`platform.${p}`)}
                     </span>
                     {r.cells[p].map((c, i) => (
-                      <div key={i} className={i > 0 ? 'mt-3' : undefined}>
+                      <ItemScope key={i} value={`${loc(r.aspect)}, ${t(`platform.${p}`)}`}>
+                      <div className={i > 0 ? 'mt-3' : undefined}>
                         {c.kind && (
                           <span className="mb-1 block">
                             <Badge kind={c.kind}>{t(`badge.kind.${c.kind}`)}</Badge>
@@ -535,6 +544,7 @@ function PlatformDifferences({ data }) {
                         <Value value={c.value} code={c.code} platform={p} />
                         <Refs refs={c.refs} platform={p} />
                       </div>
+                      </ItemScope>
                     ))}
                   </td>
                 ))}
@@ -652,6 +662,7 @@ function Criterion({ c, platform, view }) {
   const design = view === 'design'
   const rows = (c.thresholds ?? []).filter((r) => (r.platform === 'all' || r.platform === platform) && inView(r.audience, view))
   return (
+    <ItemScope value={`${c.sc} ${loc(c.title)}`}>
     <div className="card min-w-0 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h3 id={anchors.wcag(c.sc)} tabIndex={-1} className="min-w-0 text-xl font-extrabold [overflow-wrap:anywhere]">
@@ -722,6 +733,7 @@ function Criterion({ c, platform, view }) {
                     <span aria-hidden="true" className="eyebrow mb-1 block sm:hidden">
                       {t('wcag.col.value')}
                     </span>
+                    <ItemScope value={`${c.sc}, ${i + 1}`}>
                     <DesignText
                       design={design}
                       summary={r.designSummary}
@@ -738,6 +750,7 @@ function Criterion({ c, platform, view }) {
                       }
                     />
                     <Flags node={r} />
+                    </ItemScope>
                   </td>
                   <td role="cell" className="block py-1 sm:table-cell sm:p-3">
                     {r.comparedToWcag && (
@@ -754,5 +767,6 @@ function Criterion({ c, platform, view }) {
         </div>
       )}
     </div>
+    </ItemScope>
   )
 }

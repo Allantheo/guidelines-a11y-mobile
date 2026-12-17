@@ -28,18 +28,8 @@ export default function Home() {
               tabIndex={-1}
               className="mt-6 text-[clamp(2.5rem,5.5vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.04em] [overflow-wrap:anywhere]"
             >
-              {t('hero.titleBefore')}{' '}
-              <span className="relative inline-block max-w-full sm:whitespace-nowrap">
-                <span className="relative z-10">{t('hero.titleHighlight')}</span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 300 24"
-                  preserveAspectRatio="none"
-                  className="hidden"
-                >
-                  <path d="M4 15c60-9 140-12 292-6l-2 9C150 11 70 14 6 22z" fill="var(--color-accent)" />
-                </svg>
-              </span>
+              {/* One text node: an inline-block or element inside the heading makes VoiceOver on iOS stop twice. */}
+              {`${t('hero.titleBefore')} ${t('hero.titleHighlight')}`}
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted">{t('hero.subtitle')}</p>
           </div>

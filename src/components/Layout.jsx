@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { LANG_KEY, pathInLang, useI18n } from '../i18n/I18nProvider.jsx'
 import { useHashTarget } from '../lib/useHashTarget.js'
 import { FOCUS_AFTER_SWITCH } from '../lib/usePage.js'
+import { releasePointerFocus } from '../lib/focus.js'
 import { UiIcon } from './Icons.jsx'
 
 export default function Layout() {
@@ -26,7 +27,7 @@ export default function Layout() {
       const rowEl = el.firstElementChild
       /*
        * Fit the one-row mobile header without ever clipping a control (large text, narrow screens):
-       * 1. hide the site name text (it stays the link's accessible name), 2. tighten the buttons,
+       * 1. hide the site name text (the link's aria-label keeps it), 2. tighten the buttons,
        * 3. as a last resort, let the row wrap. Same steps from md up (inline navigation instead of "Menu").
        */
       const steps = ['hideName', 'compact', 'wrap']
@@ -97,11 +98,14 @@ export default function Layout() {
       */}
       <header ref={headerRef} className={`group/header ${stuck ? 'sticky top-0' : 'relative'} z-40 border-b border-line bg-white/95 backdrop-blur`}>
         <div className="mx-auto flex max-w-7xl items-center gap-1.5 px-4 py-1.5 group-data-[wrap]/header:flex-wrap group-data-[compact]/header:gap-1 sm:px-6 md:gap-x-4 md:py-0 lg:px-8">
-          <Link to="/" className="mr-auto inline-flex min-h-11 min-w-0 max-w-full shrink-0 items-center gap-2 md:grow md:basis-0 text-sm font-extrabold no-underline">
+          {/* Name from aria-label (it starts with the visible site name, 2.5.3); when the name is hidden to fit, the link shrinks to the logo. */}
+          <Link to="/" aria-label={t('nav.home')} className="mr-auto inline-flex min-h-11 min-w-11 max-w-full shrink-0 items-center gap-2 md:grow md:basis-0 text-sm font-extrabold no-underline">
             <span data-logo aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-accent text-xs text-on-accent">
               ✦
             </span>
-            <span className="min-w-0 [overflow-wrap:anywhere] group-data-[hide-name]/header:sr-only">{t('site.name')}</span>
+            <span aria-hidden="true" className="min-w-0 [overflow-wrap:anywhere] group-data-[hide-name]/header:hidden">
+              {t('site.name')}
+            </span>
           </Link>
           <nav aria-label={t('nav.main')} className="order-last shrink-0 md:order-none">
             <button
@@ -109,7 +113,10 @@ export default function Layout() {
               type="button"
               aria-expanded={menuOpen}
               aria-controls="main-menu"
-              onClick={() => setMenuOpen((o) => !o)}
+              onClick={(e) => {
+                setMenuOpen((o) => !o)
+                releasePointerFocus(e)
+              }}
               className="inline-flex min-h-11 max-w-full shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-line-strong px-2.5 text-sm font-bold hover:border-ink group-data-[compact]/header:gap-1 group-data-[compact]/header:px-1.5 md:hidden"
             >
               <UiIcon name={menuOpen ? 'close' : 'menu'} className="size-5" strokeWidth={2.2} />

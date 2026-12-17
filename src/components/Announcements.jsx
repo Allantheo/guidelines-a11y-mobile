@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n/I18nProvider.jsx'
-import { Badge, REGIONS, Refs, isRegional, pickRegion } from './data-ui.jsx'
+import { Badge, ContextLabel, ItemScope, REGIONS, Refs, isRegional, pickRegion } from './data-ui.jsx'
 
 /*
  * Screen reader announcements (CLAUDE.md §2 scoped exception, §3 item 15).
@@ -121,7 +121,7 @@ export function AnnouncementBody({ c, large = false }) {
       {it.regionalNote && <p className="mt-2 text-sm">{loc(it.regionalNote)}</p>}
       <details className="group mt-2">
         <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-sm font-semibold underline decoration-line-strong underline-offset-4">
-          {t('ann.why')}
+          <ContextLabel label={t('ann.why')} />
         </summary>
         <div className="mt-2 space-y-2 rounded-2xl bg-cream p-3 text-sm">
           <p>{loc(it.reasoning)}</p>
@@ -148,7 +148,7 @@ export function AnnouncementList({ block, headingId }) {
       </h3>
       <p className="mt-1 text-sm text-muted">{t('ann.intro')}</p>
       <ul className="mt-4 space-y-5">
-        {cases.map((c) => (
+        {cases.map((c, i) => (
           <li key={c.id} className="border-t border-line pt-4 first:border-t-0 first:pt-0">
             <p className="font-bold">
               {loc(c.case)}
@@ -157,7 +157,9 @@ export function AnnouncementList({ block, headingId }) {
               <AnnouncementStatus c={c} />
             </div>
             <div className="mt-2">
-              <AnnouncementBody c={c} />
+              <ItemScope value={`${t('ann.title')}, ${i + 1}`}>
+                <AnnouncementBody c={c} />
+              </ItemScope>
             </div>
           </li>
         ))}

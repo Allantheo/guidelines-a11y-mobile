@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { usePage } from '../lib/usePage.js'
 import { collectNotApplicable, collectRefs, components } from '../lib/components.js'
-import { AuthorityBadge, Badge, ConflictsContext, Refs, SourceName } from '../components/data-ui.jsx'
+import { AuthorityBadge, Badge, ConflictsContext, ItemScope, Refs, SourceName } from '../components/data-ui.jsx'
 
 const AUTHORITIES = ['W3C', 'Platform', 'Practitioner', 'Observed', 'Interpreted']
 const FIELD_KEY = { navigationFocus: 'field', screenReader: 'field' }
@@ -127,7 +127,9 @@ function Conflicts() {
                     {cl.kind && <Badge kind={cl.kind}>{t(`badge.kind.${cl.kind}`)}</Badge>}
                   </p>
                   <p className="mt-1">{loc(cl.text)}</p>
-                  <Refs refs={cl.refs} />
+                  <ItemScope value={`${loc(conflict.fieldLabel)}, ${t('conflict.claim', { n: i + 1 })}`}>
+                    <Refs refs={cl.refs} />
+                  </ItemScope>
                 </li>
               ))}
             </ol>

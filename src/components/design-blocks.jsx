@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { usePlatform, SCREEN_READER } from '../lib/platform.jsx'
 import { anchors, doDont, forPlatform, observedAnnouncement, resolveEssential } from '../lib/components.js'
-import { Flags, Refs, Value } from './data-ui.jsx'
+import { Flags, ContextLabel, ItemScope, Refs, Value } from './data-ui.jsx'
 import { UiIcon } from './Icons.jsx'
 import { AnnouncementBody, AnnouncementStatus, primaryCase } from './Announcements.jsx'
 
@@ -110,12 +110,13 @@ function Illustration({ name }) {
 
 /* ---------- Do / don't ---------- */
 
-export function DoDontCard({ item, kind, id, compact = false, linkTo }) {
+export function DoDontCard({ item, kind, n, id, compact = false, linkTo }) {
   const { t } = useI18n()
   const { platform } = usePlatform()
   const isDo = kind === 'do'
   const text = forPlatform(item.designSummary.text, platform)
   return (
+    <ItemScope value={`${t(isDo ? 'doDont.do' : 'doDont.dont')}, ${n}`}>
     <li
       id={id}
       tabIndex={id ? -1 : undefined}
@@ -152,7 +153,7 @@ export function DoDontCard({ item, kind, id, compact = false, linkTo }) {
               <details className="group mt-2">
                 <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-ink underline decoration-line-strong underline-offset-4">
                   <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
-                  {t('details')}
+                  <ContextLabel label={t('details')} />
                 </summary>
                 <div className="mt-2 rounded-xl bg-white p-3">
                   {isDo ? (
@@ -175,6 +176,7 @@ export function DoDontCard({ item, kind, id, compact = false, linkTo }) {
         </div>
       </div>
     </li>
+    </ItemScope>
   )
 }
 
@@ -186,10 +188,11 @@ export function DoDontGrid({ data, compact = false, limit, linkBase }) {
   return (
     <div className={`grid gap-3 ${compact ? '' : 'md:grid-cols-2'}`}>
       <ul className="grid min-w-0 content-start gap-3">
-        {d.map((r) => (
+        {d.map((r, i) => (
           <DoDontCard
             key={r.id}
             item={r}
+            n={i + 1}
             kind="do"
             compact={compact}
             id={compact ? undefined : anchors.do(r.id)}
@@ -198,10 +201,11 @@ export function DoDontGrid({ data, compact = false, limit, linkBase }) {
         ))}
       </ul>
       <ul className="grid min-w-0 content-start gap-3">
-        {n.map((m) => (
+        {n.map((m, i) => (
           <DoDontCard
             key={m.id}
             item={m}
+            n={i + 1}
             kind="dont"
             compact={compact}
             id={compact ? undefined : anchors.dont(m.id)}
@@ -277,7 +281,9 @@ export function HearsBubble({ data }) {
               <AnnouncementStatus c={c} />
             </div>
             <div className="mt-2">
-              <AnnouncementBody c={c} large />
+              <ItemScope value={t('section.hears')}>
+                <AnnouncementBody c={c} large />
+              </ItemScope>
             </div>
           </>
         ) : (

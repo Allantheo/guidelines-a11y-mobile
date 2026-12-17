@@ -18,6 +18,43 @@ import { UiIcon } from './Icons.jsx'
 export const ConflictsContext = createContext([])
 
 /*
+ * Context for repeated controls ("Sources (2)", "Details", "Why?", "Conflict between sources"): inside an item,
+ * each control keeps its visible label first and adds a short context, "<section or item title>, <n>", so every
+ * control on the page has a unique name (e.g. "Sources: Common mistakes, 3 (2)").
+ */
+const ItemContext = createContext(null)
+
+/** Provides the item name (a plain string or a localized / per-platform data value) to the controls inside. */
+export function ItemScope({ value, children }) {
+  const { loc } = useI18n()
+  const { platform } = usePlatform()
+  const v = forPlatform(value, platform)
+  const name = typeof v === 'string' ? v : v && typeof v === 'object' ? loc(v) : null
+  return <ItemContext.Provider value={typeof name === 'string' ? name : null}>{children}</ItemContext.Provider>
+}
+
+/**
+ * A control's visible label plus the item context. The full name is one visually hidden string, and the visible
+ * label is aria-hidden (not focusable, the name starts with it), so the separator is exact in each language
+ * ("Sources: …", "Sources : …") instead of the extra space browsers add around a hidden span.
+ */
+export function ContextLabel({ label, suffix = '' }) {
+  const { t } = useI18n()
+  const name = useContext(ItemContext)
+  if (!name) return <>{label}{suffix}</>
+  return (
+    <>
+      <span aria-hidden="true">
+        {label}
+        {suffix}
+      </span>
+      {/* A label ending with "?" needs no colon: "Why? Announcements by case, 2". */}
+      <span className="sr-only">{`${label}${/[?？]\s*$/.test(label) ? ' ' : t('label.contextSep')}${name}${suffix}`}</span>
+    </>
+  )
+}
+
+/*
  * Badges: own text AND own glyph, never colour alone (CLAUDE.md §5–6).
  * Text is ink / danger / ok on white or light tints: all >= 5.6:1.
  */
@@ -92,7 +129,7 @@ export function ConflictPanel({ id }) {
     <details className="group w-full">
       <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-md border border-danger bg-danger-soft px-2 py-0.5 text-xs font-bold text-danger max-w-full [overflow-wrap:anywhere]">
         <span aria-hidden="true">⚠</span>
-        {t('badge.conflictExplain')}
+        <ContextLabel label={t('badge.conflictExplain')} />
         <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
       </summary>
       <div className="mt-2 rounded-2xl border border-danger/40 bg-white p-4 text-sm">
@@ -103,7 +140,9 @@ export function ConflictPanel({ id }) {
               <p>
                 <span className="font-semibold">{t('conflict.claim', { n: i + 1 })}</span> — {loc(cl.text)}
               </p>
-              <Refs refs={cl.refs} />
+              <ItemScope value={`${loc(conflict.fieldLabel)}, ${t('conflict.claim', { n: i + 1 })}`}>
+                <Refs refs={cl.refs} />
+              </ItemScope>
             </li>
           ))}
         </ol>
@@ -178,7 +217,7 @@ export function Refs({ refs: all, platform: fixed }) {
     <details className="group mt-2">
       <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink max-w-full [overflow-wrap:anywhere]">
         <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
-        {tn('refs.summary', refs.length)}
+        <ContextLabel label={tn('refs.label', refs.length)} suffix={` (${refs.length})`} />
       </summary>
       <ul className="mt-2 space-y-3 rounded-2xl bg-cream p-3 text-sm">
         {refs.map((r, i) => (
@@ -233,8 +272,12 @@ export function SourceName({ file, className = '' }) {
 export function Segmented({ legend, options, value, onChange, className = '', cols }) {
   const name = useId()
   return (
-    <fieldset className={className}>
-      <legend className="eyebrow mb-2 normal-case">{legend}</legend>
+    // Same pattern as the catalog chips: visible texts aria-hidden, names through aria-labelledby, so VoiceOver
+    // on iOS makes one stop per option (name + radio state) and none for the legend.
+    <fieldset aria-labelledby={`${name}-legend`} className={className}>
+      <legend id={`${name}-legend`} aria-hidden="true" className="eyebrow mb-2 normal-case">
+        {legend}
+      </legend>
       <div
         // More than two options: a wrapping row, so they stay on one line whenever they fit (and wrap at large text sizes).
         className={`gap-1 rounded-2xl border border-line-strong bg-cream p-1 ${cols ? `grid ${cols}` : options.length === 2 ? 'grid grid-cols-2' : 'flex flex-wrap'}`}
@@ -251,12 +294,15 @@ export function Segmented({ legend, options, value, onChange, className = '', co
               id={`${name}-${o.value}`}
               type="radio"
               name={name}
+              aria-labelledby={`${name}-${o.value}-label`}
               checked={value === o.value}
               onChange={() => onChange(o.value)}
               className="peer absolute -inset-0.5 m-0 cursor-pointer appearance-none opacity-0"
             />
             <UiIcon name="check" className="hidden size-4 shrink-0 peer-checked:block" strokeWidth={3} />
-            {o.label}
+            <span id={`${name}-${o.value}-label`} aria-hidden="true">
+              {o.label}
+            </span>
           </label>
         ))}
       </div>
@@ -325,7 +371,7 @@ export function DesignText({ summary, design, full, className = '' }) {
       <details className="group mt-2">
         <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink max-w-full [overflow-wrap:anywhere]">
           <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
-          {t('details')}
+          <ContextLabel label={t('details')} />
         </summary>
         <div className="mt-2 rounded-2xl border border-line bg-white p-3 text-sm">{full}</div>
       </details>
@@ -346,6 +392,7 @@ export function FieldRow({ icon, label, value, refs, conflictIds, node, code, id
         {label}
       </dt>
       <dd className={`mt-1 min-w-0 text-ink ${icon ? 'pl-12' : ''}`}>
+        <ItemScope value={label}>
         <DesignText
           design={design}
           summary={summary}
@@ -359,6 +406,7 @@ export function FieldRow({ icon, label, value, refs, conflictIds, node, code, id
           }
         />
         <Flags node={node} refs={refs ?? []} conflictIds={conflictIds ?? []} />
+        </ItemScope>
       </dd>
     </div>
   )

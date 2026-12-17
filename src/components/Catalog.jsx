@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { catalogItems, categories, categoryLabel, lastUpdated, publishedItems } from '../lib/components.js'
 import { ComponentIcon, UiIcon } from './Icons.jsx'
+import { releasePointerFocus } from '../lib/focus.js'
 
 const TILE = {
   actions: 'bg-tile-actions',
@@ -64,7 +65,7 @@ export default function Catalog() {
     <section aria-labelledby="catalog-title" className="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b border-line pb-6">
         <h2 id="catalog-title" className="flex items-baseline gap-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-          <span className="text-sm font-bold text-muted">{t('catalog.number')}</span>
+          <span aria-hidden="true" className="text-sm font-bold text-muted">{t('catalog.number')}</span>
           {t('catalog.title')}
         </h2>
         <p className="text-sm text-muted">
@@ -90,15 +91,23 @@ export default function Catalog() {
             />
           </div>
 
-          <fieldset className="mt-6 min-w-0">
-            {/* Legend and toggle share one line: a floated legend is laid out like a normal box (still the group's label). */}
-            <legend className="eyebrow float-left mb-1 flex min-h-11 items-center normal-case md:mb-3 md:min-h-0">{t('catalog.categories')}</legend>
+          {/*
+            VoiceOver on iOS reads a legend or a label's text as stops of their own. So the visible texts are
+            aria-hidden and give the names through aria-labelledby (which reads hidden text): the group is named
+            "Catégories", and each chip is one stop with its name, count and radio state.
+          */}
+          <fieldset aria-labelledby={`${catId}-legend`} className="mt-6 min-w-0">
+            {/* Legend and toggle share one line: a floated legend is laid out like a normal box. */}
+            <legend id={`${catId}-legend`} aria-hidden="true" className="eyebrow float-left mb-1 flex min-h-11 items-center normal-case md:mb-3 md:min-h-0">{t('catalog.categories')}</legend>
             {/* Mobile only: from md up the categories are already a vertical list. */}
             <button
               type="button"
               aria-expanded={showAll}
               aria-controls={chipsId}
-              onClick={() => setShowAll((v) => !v)}
+              onClick={(e) => {
+                setShowAll((v) => !v)
+                releasePointerFocus(e)
+              }}
               className="float-right mb-1 inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink md:hidden"
             >
               {t(showAll ? 'catalog.showLess' : 'catalog.showAll')}
@@ -123,16 +132,21 @@ export default function Catalog() {
                         id={`${catId}-${c.id}`}
                         type="radio"
                         name="catalog-category"
+                        aria-labelledby={`${catId}-${c.id}-name ${catId}-${c.id}-count`}
                         checked={category === c.id}
                         onChange={() => setCategory(c.id)}
                         className="peer absolute -inset-px m-0 cursor-pointer appearance-none opacity-0"
                       />
                       <UiIcon name="check" className="hidden size-4 peer-checked:block" strokeWidth={3} />
-                      <span className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${showAll ? '' : 'whitespace-nowrap'}`}>{c.id === 'all' ? t('catalog.all') : loc(c.label)}</span>
+                      <span id={`${catId}-${c.id}-name`} aria-hidden="true" className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${showAll ? '' : 'whitespace-nowrap'}`}>
+                        {c.id === 'all' ? t('catalog.all') : loc(c.label)}
+                      </span>
                       <span aria-hidden="true" className="rounded-md bg-white px-1.5 text-xs font-bold text-ink">
                         {documented}/{inCat.length}
                       </span>
-                      <span className="sr-only">, {tn('catalog.docCount', documented, { total: inCat.length })}</span>
+                      <span id={`${catId}-${c.id}-count`} aria-hidden="true" className="sr-only">
+                        , {tn('catalog.docCount', documented, { total: inCat.length })}
+                      </span>
                     </label>
                   </li>
                 )
@@ -165,21 +179,24 @@ export default function Catalog() {
   )
 }
 
+/** One action, so the whole card is the link (one focus stop, heading inside it); the complementary landmark is named by its title. */
 function HelpCard({ className }) {
   const { t } = useI18n()
   const id = useId()
   return (
-    <aside aria-labelledby={id} className={`card p-5 ${className}`}>
-      <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg bg-accent text-on-accent">
-        <UiIcon name="help" className="size-5" />
-      </span>
-      <h3 id={id} className="mt-3 font-extrabold">
-        {t('catalog.help.title')}
-      </h3>
-      <p className="mt-1 text-sm text-muted">{t('catalog.help.text')}</p>
-      <Link to="/about" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-bold underline max-w-full [overflow-wrap:anywhere]">
-        {t('catalog.help.link')}
-        <UiIcon name="arrow" className="size-4" />
+    <aside aria-labelledby={id} className={className}>
+      <Link to="/about" className="card group block p-5 no-underline hover:border-ink">
+        <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg bg-accent text-on-accent">
+          <UiIcon name="help" className="size-5" />
+        </span>
+        <h3 id={id} className="mt-3 font-extrabold">
+          {t('catalog.help.title')}
+        </h3>
+        <span className="mt-1 block text-sm text-muted">{t('catalog.help.text')}</span>
+        <span className="mt-3 flex max-w-full items-center gap-1 text-sm font-bold underline [overflow-wrap:anywhere] group-hover:decoration-2">
+          {t('catalog.help.link')}
+          <UiIcon name="arrow" className="size-4 shrink-0" />
+        </span>
       </Link>
     </aside>
   )
