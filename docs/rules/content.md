@@ -211,6 +211,7 @@ One file per criterion used by at least one component (the checker fails if a co
   "sc": "1.4.3", "slug": "contrast-minimum", "principle": "1", "level": "AA",
   "title": { "en": "", "fr": "" },
   "refs": [],
+  "officialText": { "refs": [ <WCAG 2.2 ref>, <WCAG22-fr ref> ] },
   "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/<slug>",
   "specUrl": "https://www.w3.org/TR/WCAG22/#<slug>",
   "intent":   { "text": { "en": "", "fr": "" }, "translated": ["fr"], "refs": [] },
@@ -222,6 +223,8 @@ One file per criterion used by at least one component (the checker fails if a co
 ```
 
 - `title`: English from WCAG 2.2, French from the authorized French translation (source 14); `refs` cite both and the level.
+- `officialText`: the criterion's own wording, shown under the page title in the page's language: one quote (≤ 25 words, word for word, from the criterion's section) from each of WCAG 2.2 and the French translation. A quote cut mid-sentence is shown with an ellipsis.
+- Refs to WCAG 2.2 and its French translation link to the criterion's anchor (the slug, shared by both). A panel lists each source once; a quote that only repeats its section title is shown as "Section only".
 - `intent` and `benefits`: from the Understanding page (source 18), "Intent" and "Benefits" sections, rewritten without adding facts.
 - `mobile`: WCAG2Mobile when it has guidance (`basis: "wcag2mobile"`); otherwise WCAG2ICT, cited as non-web software guidance, never as mobile-specific (`basis: "wcag2ict"`, the text says WCAG2Mobile is a placeholder). Level AAA: `NOT COVERED BY SOURCES` and a gap.
 - `translated`: the languages whose text is Claude's translation because no official source exists in that language. The UI shows "Unofficial translation" / "Traduction non officielle" on those blocks in that language.
@@ -238,7 +241,7 @@ One file per criterion used by at least one component (the checker fails if a co
 - The legend shows, for each property: type, target element, required spec, the selected platform's implementation, and source; for the focus order: the rule with its sources, then each stop (number, element, kind, owner decision if any).
 - Legend text follows the platform selector: a spec that differs by platform is stored as `{ "ios", "android" }`, and platform-specific refs carry `"platform"`, so the iOS legend never mentions Android values (and vice versa).
 - The example must use realistic content (real labels, real states), not "Lorem ipsum" or "Button".
-- The annotated example is an interactive mockup: an illustrated screen in a phone frame (drawings and example texts hidden from assistive technologies) with real `<button>` markers placed inside each element's wrapper, so their DOM order follows the screen's reading order. Each marker's accessible name gives its number (focus stops) or type (properties) and its target; its description is its legend text. Selecting a marker highlights its legend item and vice versa (shape cue as well as colour).
+- The annotated example is an interactive mockup: an illustrated screen in a phone frame (drawings and example texts hidden from assistive technologies) with real `<button>` markers placed inside each element's wrapper, so their DOM order follows the screen's reading order. Each marker's accessible name gives its number (focus stops) or type (properties) and its target; its description is its legend text. Selecting a marker highlights its legend item (shape cue as well as colour); property legend items also have a "Show on the screen" button, while focus stop legend items have none, so each stop has one focusable control (its marker).
 - The legend also follows the audience view: items not tagged for the view are not shown.
 
 ## Verification checklist (Workflow step 3)

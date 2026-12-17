@@ -30,6 +30,24 @@
       "authority": "W3C"
     }
   ],
+  "officialText": {
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 4.1.2 Name, Role, Value",
+        "page": "",
+        "quote": "the name and role can be programmatically determined",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "Critère de succès 4.1.2 Nom, rôle et valeur",
+        "page": "",
+        "quote": "le nom et le rôle peuvent être déterminés par un programme informatique",
+        "authority": "W3C"
+      }
+    ]
+  },
   "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
   "specUrl": "https://www.w3.org/TR/WCAG22/#name-role-value",
   "intent": {

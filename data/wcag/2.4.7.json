@@ -30,6 +30,24 @@
       "authority": "W3C"
     }
   ],
+  "officialText": {
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 2.4.7 Focus Visible",
+        "page": "",
+        "quote": "Any keyboard operable user interface has a mode of operation where the keyboard focus indicator is visible.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "Critère de succès 2.4.7 Visibilité du focus",
+        "page": "",
+        "quote": "Toute interface utilisable au clavier comporte un mode de fonctionnement où l’indicateur de focus est visible.",
+        "authority": "W3C"
+      }
+    ]
+  },
   "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
   "specUrl": "https://www.w3.org/TR/WCAG22/#focus-visible",
   "intent": {

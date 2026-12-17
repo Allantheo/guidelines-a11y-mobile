@@ -13,6 +13,7 @@ import {
   sourceInfo,
 } from '../lib/components.js'
 import { UiIcon } from './Icons.jsx'
+import { getCriterion } from '../lib/wcag.js'
 
 /** Conflicts of the component being displayed, so items can show their explanation. */
 export const ConflictsContext = createContext([])
@@ -213,31 +214,28 @@ export function Refs({ refs: all, platform: fixed }) {
   // A ref tagged with a platform is hidden on the other platform.
   const refs = all?.filter((r) => !r.platform || r.platform === platform)
   if (!refs?.length) return null
+  const groups = groupRefs(refs)
   return (
     <details className="group mt-2">
       <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1 text-xs font-semibold text-muted underline decoration-line-strong underline-offset-4 hover:text-ink max-w-full [overflow-wrap:anywhere]">
         <UiIcon name="chevron" className="size-3.5 transition-transform group-open:rotate-90" strokeWidth={2.5} />
-        <ContextLabel label={tn('refs.label', refs.length)} suffix={` (${refs.length})`} />
+        <ContextLabel label={tn('refs.label', groups.length)} suffix={` (${groups.length})`} />
       </summary>
       <ul className="mt-2 space-y-3 rounded-2xl bg-cream p-3 text-sm">
-        {refs.map((r, i) => (
-          <li key={i}>
+        {groups.map((g) => (
+          <li key={g.key}>
             <div className="flex flex-wrap items-center gap-2">
-              <AuthorityBadge authority={r.authority} />
-              <SourceName file={r.file} />
-              {r.locale && (
+              <AuthorityBadge authority={g.authority} />
+              <SourceName file={g.file} anchor={g.entries.map(sourceAnchor).find(Boolean)} />
+              {g.locale && (
                 <span className="rounded-md border border-line-strong bg-white px-2 py-0.5 text-xs font-bold text-ink">
-                  {t(`region.${r.locale}`)}
+                  {t(`region.${g.locale}`)}
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-muted [overflow-wrap:anywhere]">
-              {t('label.section')} <span lang={quoteLang(r.file)}>{r.section}</span>
-              {r.page ? ` · ${t('label.page', { page: r.page })}` : ''}
-            </p>
-            <blockquote lang={quoteLang(r.file)} className="mt-1 border-l-2 border-accent-edge pl-3">
-              {r.quote}
-            </blockquote>
+            {g.entries.map((r, i) => (
+              <RefEntry key={i} r={r} />
+            ))}
           </li>
         ))}
       </ul>
@@ -245,17 +243,71 @@ export function Refs({ refs: all, platform: fixed }) {
   )
 }
 
+/** Section, page and quote of one ref. A quote that only repeats its section title is shown as "Section only". */
+function RefEntry({ r }) {
+  const { t } = useI18n()
+  const lang = sourceInfo(r.file)?.lang ?? quoteLang(r.file)
+  return (
+    <>
+      <p className="mt-1 text-xs text-muted [overflow-wrap:anywhere]">
+        {t('label.section')} <span lang={lang}>{r.section}</span>
+        {r.page ? ` · ${t('label.page', { page: r.page })}` : ''}
+      </p>
+      {isSectionOnly(r) ? (
+        <p className="mt-1 text-xs font-semibold text-ink">{t('refs.sectionOnly')}</p>
+      ) : (
+        <blockquote lang={lang} className="mt-1 border-l-2 border-accent-edge pl-3">
+          {r.quote}
+        </blockquote>
+      )}
+    </>
+  )
+}
+
+const flat = (s = '') => s.replace(/\s+/g, ' ').trim().toLowerCase()
+/** The quote is only the section title (or its last level): it verifies nothing beyond the heading. */
+const isSectionOnly = (r) => {
+  const q = flat(r.quote)
+  return !q || q === flat(r.section) || q === flat(r.section.split(' > ').pop())
+}
+
+/**
+ * One entry per source in a panel: refs to the same file (and locale) are merged, exact repeats are dropped, and
+ * a "section only" ref is dropped when the same section also has a real quote.
+ */
+function groupRefs(refs) {
+  const groups = []
+  for (const r of refs) {
+    const key = `${r.file}|${r.locale ?? ''}`
+    let g = groups.find((x) => x.key === key)
+    if (!g) groups.push((g = { key, file: r.file, locale: r.locale, authority: r.authority, entries: [] }))
+    if (!g.entries.some((e) => e.section === r.section && flat(e.quote) === flat(r.quote))) g.entries.push(r)
+  }
+  for (const g of groups)
+    g.entries = g.entries.filter((e) => !isSectionOnly(e) || !g.entries.some((o) => o !== e && o.section === e.section && !isSectionOnly(o)))
+  return groups
+}
+
+/** WCAG 2.2 and its French translation share the criterion anchors (#non-text-content…). */
+const WCAG_FILES = ['w3c-wcag22/wcag22.md', 'w3c-wcag22-fr/wcag22-fr.md']
+export function sourceAnchor(r) {
+  if (!WCAG_FILES.includes(r.file)) return null
+  const sc = r.section.match(/\b(\d+\.\d+\.\d+)\b/)?.[1]
+  return (sc && getCriterion(sc)?.slug) || null
+}
+
 /**
  * A source's public title (linked to its original when known) and its author or organization.
  * The internal file path is never shown (data/sources.json, scripts/build-source-meta.mjs).
  */
-export function SourceName({ file, className = '' }) {
+export function SourceName({ file, anchor, className = '' }) {
   const s = sourceInfo(file)
   if (!s) return null
+  const href = s.url && anchor ? `${s.url.split('#')[0]}#${anchor}` : s.url
   return (
     <span className={`min-w-0 text-xs [overflow-wrap:anywhere] ${className}`}>
-      {s.url ? (
-        <a href={s.url} lang={s.lang} className="font-semibold text-ink underline">
+      {href ? (
+        <a href={href} lang={s.lang} className="font-semibold text-ink underline">
           {s.title}
         </a>
       ) : (

@@ -30,6 +30,24 @@
       "authority": "W3C"
     }
   ],
+  "officialText": {
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 2.5.2 Pointer Cancellation",
+        "page": "",
+        "quote": "For functionality that can be operated using a single pointer, at least one of the following is true:",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "Critère de succès 2.5.2 Annulation de l’action du pointeur",
+        "page": "",
+        "quote": "Pour une fonctionnalité qui peut être activée avec un pointeur unique, au moins une des conditions suivantes est vraie :",
+        "authority": "W3C"
+      }
+    ]
+  },
   "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation",
   "specUrl": "https://www.w3.org/TR/WCAG22/#pointer-cancellation",
   "intent": {

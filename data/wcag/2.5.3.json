@@ -30,6 +30,24 @@
       "authority": "W3C"
     }
   ],
+  "officialText": {
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 2.5.3 Label in Name",
+        "page": "",
+        "quote": "For user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "Critère de succès 2.5.3 Étiquette dans le nom",
+        "page": "",
+        "quote": "dont les étiquettes contiennent du texte ou du texte sous forme d’image, le nom contient le texte qui est présenté visuellement.",
+        "authority": "W3C"
+      }
+    ]
+  },
   "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
   "specUrl": "https://www.w3.org/TR/WCAG22/#label-in-name",
   "intent": {

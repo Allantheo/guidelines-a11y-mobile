@@ -30,6 +30,24 @@
       "authority": "W3C"
     }
   ],
+  "officialText": {
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 1.4.3 Contrast (Minimum)",
+        "page": "",
+        "quote": "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1, except for the following:",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "Critère de succès 1.4.3 Contraste (minimum)",
+        "page": "",
+        "quote": "La présentation visuelle du texte et du texte sous forme d’image a un rapport de contraste d’au moins 4,5:1, sauf dans les cas suivants :",
+        "authority": "W3C"
+      }
+    ]
+  },
   "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
   "specUrl": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
   "intent": {

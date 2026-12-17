@@ -216,15 +216,7 @@ export default function AnnotatedMockup({ example, view }) {
                           </span>
                         )}
                       </span>
-                      <button
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => select(`stop:${s.n}`, 'card')}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line-strong bg-white px-3 text-sm font-bold hover:border-ink aria-pressed:border-2 aria-pressed:border-accent-edge aria-pressed:bg-accent aria-pressed:text-on-accent"
-                      >
-                        <UiIcon name="focus" className="size-4" />
-                        <span className="sr-only">{t('example.showStop', { n: s.n })}</span>
-                      </button>
+                      {/* No button here: the marker on the screen is the one control for this stop (one focusable set). */}
                     </li>
                   )
                 })}

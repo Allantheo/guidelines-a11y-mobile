@@ -30,6 +30,24 @@
       "authority": "W3C"
     }
   ],
+  "officialText": {
+    "refs": [
+      {
+        "file": "w3c-wcag22/wcag22.md",
+        "section": "Success Criterion 2.4.3 Focus Order",
+        "page": "",
+        "quote": "focusable components receive focus in an order that preserves meaning and operability.",
+        "authority": "W3C"
+      },
+      {
+        "file": "w3c-wcag22-fr/wcag22-fr.md",
+        "section": "Critère de succès 2.4.3 Parcours du focus",
+        "page": "",
+        "quote": "les éléments reçoivent le focus dans un ordre qui préserve la signification et l’opérabilité.",
+        "authority": "W3C"
+      }
+    ]
+  },
   "understandingUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order",
   "specUrl": "https://www.w3.org/TR/WCAG22/#focus-order",
   "intent": {

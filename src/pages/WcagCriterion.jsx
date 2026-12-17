@@ -3,7 +3,8 @@ import { useI18n } from '../i18n/I18nProvider.jsx'
 import { usePage } from '../lib/usePage.js'
 import { anchors } from '../lib/components.js'
 import { componentsUsing, getCriterion, principles } from '../lib/wcag.js'
-import { Badge, Refs, Value } from '../components/data-ui.jsx'
+import { Badge, ItemScope, Refs, SourceName, Value, sourceAnchor } from '../components/data-ui.jsx'
+import { quoteLang, sourceInfo } from '../lib/components.js'
 import { ComponentIcon, UiIcon } from '../components/Icons.jsx'
 import { tileClass } from '../components/Catalog.jsx'
 import NotFound from './NotFound.jsx'
@@ -45,13 +46,19 @@ function CriterionContent({ c }) {
             )}
           </p>
           <h1 ref={h1Ref} tabIndex={-1} className="mt-4 text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-tight tracking-[-0.03em] [overflow-wrap:anywhere]">
-            <span className="text-muted">{c.sc}</span> {loc(c.title)}
+            {/* One text node after the number, so the accessible name keeps the space ("1.1.1 Non-text Content"). */}
+            <span className="text-muted">{c.sc}</span>
+            {` ${loc(c.title)}`}
           </h1>
           <p className="mt-4 flex flex-wrap items-center gap-3">
             <Badge kind="level">{t('wcag.level', { level: c.level })}</Badge>
           </p>
-          <Refs refs={c.refs} />
+          <ItemScope value={`${c.sc} ${loc(c.title)}`}>
+            <Refs refs={c.refs} />
+          </ItemScope>
         </header>
+
+        <OfficialText c={c} />
 
         <Section id="intent" title={t('wcagPage.intent')}>
           <div className="card p-4 sm:p-6">
@@ -59,7 +66,9 @@ function CriterionContent({ c }) {
             <p className="max-w-3xl text-lg">
               <Value value={c.intent.text} />
             </p>
-            <Refs refs={c.intent.refs} />
+            <ItemScope value={t('wcagPage.intent')}>
+              <Refs refs={c.intent.refs} />
+            </ItemScope>
           </div>
         </Section>
 
@@ -71,7 +80,9 @@ function CriterionContent({ c }) {
                 <li key={i} className="min-w-0 [overflow-wrap:anywhere]">{loc(b)}</li>
               ))}
             </ul>
-            <Refs refs={c.benefits.refs} />
+            <ItemScope value={t('wcagPage.benefits')}>
+              <Refs refs={c.benefits.refs} />
+            </ItemScope>
           </div>
         </Section>
 
@@ -93,7 +104,9 @@ function CriterionContent({ c }) {
                   {loc(g.missing)}
                 </p>
               ))}
-            <Refs refs={c.mobile.refs} />
+            <ItemScope value={t('wcagPage.mobile')}>
+              <Refs refs={c.mobile.refs} />
+            </ItemScope>
           </div>
         </Section>
 
@@ -138,6 +151,37 @@ function CriterionContent({ c }) {
         </Section>
       </article>
     </div>
+  )
+}
+
+/**
+ * The success criterion's own wording, quoted from WCAG 2.2 (English) or its authorized French translation,
+ * with its source deep-linked to the criterion. A quote that starts or stops mid-sentence gets an ellipsis.
+ */
+function OfficialText({ c }) {
+  const { t, lang } = useI18n()
+  const r = c.officialText?.refs?.find((x) => quoteLang(x.file) === lang)
+  if (!r) return null
+  const qLang = sourceInfo(r.file)?.lang ?? lang
+  const before = /^\p{Ll}/u.test(r.quote) ? '…' : ''
+  const after = /[.!?]$/.test(r.quote) ? '' : ' …'
+  return (
+    <section aria-labelledby="official-text" className="card mt-8 p-4 sm:p-6">
+      <h2 id="official-text" className="eyebrow">
+        {t('wcagPage.officialText')}
+      </h2>
+      <figure className="mt-3">
+        <blockquote lang={qLang} className="max-w-3xl border-l-4 border-accent-edge pl-4 text-lg font-semibold [overflow-wrap:anywhere]">
+          {before}
+          {r.quote}
+          {after}
+        </blockquote>
+        <figcaption className="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-muted">
+          {t('wcagPage.officialSource')}
+          <SourceName file={r.file} anchor={sourceAnchor(r)} />
+        </figcaption>
+      </figure>
+    </section>
   )
 }
 

@@ -108,6 +108,12 @@ for (const f of readdirSync(wcagDir).filter((f) => f.endsWith('.json'))) {
   const level = at >= 0 ? wcag22.slice(at, at + 600).match(/\(Level (A{1,3})\)/)?.[1] : null
   if (level && level !== c.level) err(where, `level ${c.level} differs from WCAG 2.2 (${level})`)
   if (!wcag22fr.includes(`Critère de succès ${c.sc} ${norm(c.title?.fr ?? '')}`)) err(where, `French title not found in the authorized translation: "${c.title?.fr}"`)
+  // Official text: one quote from WCAG 2.2 and one from the authorized French translation, in this criterion's section.
+  for (const [file, head] of [['w3c-wcag22/wcag22.md', 'Success Criterion'], ['w3c-wcag22-fr/wcag22-fr.md', 'Critère de succès']]) {
+    const r = c.officialText?.refs?.find((x) => x.file === file)
+    if (!r) err(where, `officialText has no quote from ${file}`)
+    else if (!r.section.startsWith(`${head} ${c.sc} `)) err(where, `officialText quote from ${file} is not in the section of ${c.sc}`)
+  }
   if (!existsSync(join(SOURCES, 'w3c-understanding-wcag22', `${c.slug}.md`))) err(where, `Understanding page not saved: ${c.slug}.md`)
   for (const field of ['intent', 'benefits', 'mobile']) {
     const block = c[field]
